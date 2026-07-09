@@ -1,0 +1,93 @@
+﻿@model QLNT.Models.ConsumedregularlyValidation
+<script src="~/Content/assets/Chonse/chosen.jquery.js"></script>
+<link href="~/Content/assets/Chonse/chosen.css" rel="stylesheet" />
+<script src="@Url.Content("~/Scripts/jquery.validate.min.js")" type="text/javascript"></script>
+<script src="@Url.Content("~/Scripts/jquery.validate.unobtrusive.min.js")" type="text/javascript"></script>
+@using (Html.BeginForm("Create", "Consumedregularly", FormMethod.Post, new { enctype = "multipart/form-data" }))
+{
+    @Html.AntiForgeryToken()
+    <div class="modal-dialog" id="form">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 id="ModalTitle"></h5>
+                <a href="#" class="close" data-dismiss="modal">&times;</a>
+            </div>
+            <div class="modal-body">
+                <div class="form-row">
+                    <div class="col-md-6">
+                        <label class="small mb-1">Phòng Ban</label>
+                        @Html.DropDownListFor(model => model.PhongBanID, ViewBag.PBList as SelectList, "--Bộ phận / Nhà máy--", new { @id = "PhongBanID", @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.PhongBanID, "", new { @class = "text-danger" })
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="small mb-1">Phân Xưởng</label>
+                            @Html.EditorFor(model => model.PhanXuong, new { htmlAttributes = new { @class = "form-control", placeholder = "Phân Xưởng", @id = "PhanXuong" } })
+                            @Html.ValidationMessageFor(model => model.PhanXuong, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+
+                </div>
+                <div class="form-row">
+
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="small mb-1">Tổ</label>
+                            @Html.EditorFor(model => model.ToVL, new { htmlAttributes = new { @class = "form-control", placeholder = "Tổ", @id = "ToVL" } })
+                            @Html.ValidationMessageFor(model => model.ToVL, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="small mb-1">Vị trí làm việc</label>
+                            @Html.EditorFor(model => model.ViTriLamViec, new { htmlAttributes = new { @class = "form-control", placeholder = "Vị trí làm việc", @id = "ViTriLamViec" } })
+                            @Html.ValidationMessageFor(model => model.ViTriLamViec, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+                </div>
+                &nbsp;
+                <div class="col-md-12" style="margin-left: 170px;">
+                    <input type="submit" value="Thêm mới" class="btn btn-primary" />
+                </div>
+            </div>
+        </div>
+    </div>
+}
+<style>
+    .button_submit {
+        float: right;
+        margin-bottom: 15px;
+    }
+
+    .button_cancel {
+        float: right;
+        margin-right: 15px
+    }
+
+    .margin-checkbox {
+        margin-right: 30px;
+    }
+</style>
+<script type="text/javascript">
+    $("#PhongBanID").chosen({
+        width: "100%"
+    });
+</script>
+<script>
+    $('#form').each(() => {
+        $(this).data('serialized', $(this).serialize());
+
+    }).on('change input', 'input', 'select', (e) => {
+        var $form = $(this).closest("form");
+        var state = $form.serialize() === $form.data('serialized');
+        $('#btn-add').prop('disabled', state);
+    }).find('#btn-add').prop('disabled', true);
+
+</script>
+
+
+
+
+
+
+

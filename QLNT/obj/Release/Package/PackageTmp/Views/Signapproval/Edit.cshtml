@@ -1,0 +1,117 @@
+﻿
+@model QLNT.Models.Protection.FilenewstaffValidation
+@using QLNT.Models;
+@{
+    QLNhaThauEntities db_context = new QLNhaThauEntities();
+}
+@using (Html.BeginForm("Edit", "Signapproval", FormMethod.Post, new { enctype = "multipart/form-data" }))
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(model => model.IDUpload)
+    @Html.HiddenFor(model => model.Begind)
+    @Html.HiddenFor(model => model.Endd)
+    <div class="modal-dialog" id="form">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 id="ModalTitle"></h5>
+                <a href="#" class="close" data-dismiss="modal">&times;</a>
+            </div>
+            <div class="modal-body">
+
+                @if (Session["TK"] != null)
+                {
+                    QLNT.Models.NguoiDung user = ((QLNT.Models.NguoiDung)Session["TK"]);
+                    if (user.IDChucVu == 1)
+                    {
+                        <div class="form-row">
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label class="small mb-1">Tình trạng phê duyệt</label>
+
+                                    @Html.DropDownList("TPBP", null, new { id = "IDLBHLD", @class = "form-control", })
+                                    @Html.ValidationMessageFor(model => model.TPBP, "", new { @class = "text-danger" })
+                                </div>
+                            </div>
+                        </div>
+
+                    }
+                    else if (user.IDChucVu == 2)
+                    {
+                        <div class="form-row">
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label class="small mb-1">Tình trạng phê duyệt</label>
+                                    @Html.DropDownList("NVAT", null, new { id = "IDLBHLD", @class = "form-control", })
+                                    @Html.ValidationMessageFor(model => model.NVAT, "", new { @class = "text-danger" })
+                                </div>
+                            </div>
+                        </div>
+
+                    }
+                    else if (user.IDChucVu == 3)
+                    {
+                        <div class="form-row">
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label class="small mb-1">Tình trạng phê duyệt</label>
+
+                                    @Html.DropDownList("TPAT", null, new { id = "IDLBHLD", @class = "form-control", })
+                                    @Html.ValidationMessageFor(model => model.TPAT, "", new { @class = "text-danger" })
+                                </div>
+                            </div>
+                        </div>
+                    }
+                }
+                <div class="form-row">
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            <label class="small mb-1">Ghi chú</label>
+                            @Html.EditorFor(model => model.GhiChu, new { htmlAttributes = new { @class = "form-control", placeholder = "Ghi Chú", @id = "Ghichu" } })
+                            @Html.ValidationMessageFor(model => model.GhiChu, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+                </div>
+                &nbsp;
+                <div class="col-md-12" style="margin-left: 35%;">
+                    <input type="submit" value="Phê duyệt" class="btn btn-primary" id="btninsert" />
+                    <input type="reset" value="Hủy" class="btn btn-danger button_cancel" data-dismiss="modal" />
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+}
+<script type="text/javascript">
+    $("#IDPhongBan").chosen({
+        width: "100%"
+    });
+    $("#TPBP").chosen({
+        width: "100%"
+    });
+    $("#NVAT").chosen({
+        width: "100%"
+    });
+    $("#TPAT").chosen({
+        width: "100%"
+    });
+</script>
+<style>
+    .button_submit {
+        float: right;
+        margin-bottom: 15px;
+    }
+    /*
+    .button_cancel {
+        float: right;
+        margin-right: 15px
+    }*/
+
+    .margin-checkbox {
+        margin-right: 30px;
+    }
+</style>
+
+
+

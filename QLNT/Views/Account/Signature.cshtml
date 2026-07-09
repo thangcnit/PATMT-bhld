@@ -1,0 +1,111 @@
+﻿
+@model QLNT.Models.User.NguoiDungValidation
+@using QLNT.Models;
+<style>
+    #frmCheckPassword {
+        border-top: #F0F0F0 2px solid;
+        background: #808080;
+        padding: 10px;
+    }
+
+    .demoInputBox {
+        padding: 7px;
+        border: #F0F0F0 1px solid;
+        border-radius: 4px;
+    }
+
+    #password-strength-status {
+        padding: 5px 10px;
+        color: #FFFFFF;
+        border-radius: 4px;
+        margin-top: 5px;
+    }
+
+    .medium-password {
+        background-color: #b7d60a;
+        border: #BBB418 1px solid;
+    }
+
+    .weak-password {
+        background-color: #ce1d14;
+        border: #AA4502 1px solid;
+    }
+
+    .strong-password {
+        background-color: #12CC1A;
+        border: #0FA015 1px solid;
+    }
+</style>
+<div class="">
+    <div class="">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item">
+                <i class="fas fa-tachometer-alt"></i> <a href="@Url.Action("index","Home")">Tổng quan</a>
+            </li>
+            <li class="breadcrumb-item active">Thay đổi mật khẩu</li>
+        </ol>
+    </div>
+</div>
+@{
+    QLNhaThauEntities db_context = new QLNhaThauEntities();
+    int ND_ID = Convert.ToInt32(ViewBag.ID_ND);
+    var ChuKy = db_context.NguoiDungs.Where(x => x.IDNguoiDung == ND_ID).FirstOrDefault();
+
+
+}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-lg-5">
+            <div class="card shadow-lg border-0 rounded-lg mt-5">
+                <div class="card-header" style=" margin: auto;"><h4 class="text-center font-weight-light"><b>CẬP NHẬT CHỮ KÝ</b></h4></div>
+                <div class="card-header" style=" margin: auto;"><h5 class="text-center font-weight-light"><b>@ChuKy.TenDangNhap</b></h5></div>
+                <div class="card-body">
+
+                    @using (Html.BeginForm("Signature", "Account", FormMethod.Post, new { enctype = "multipart/form-data" }))
+                    {
+                        @Html.HiddenFor(model => model.IDNguoiDung)
+                        <fieldset id="SubmitForm">
+
+                            <div class="col-md-12" style="text-align:center;">
+
+                                <div class="form-row">
+                                    <div class="form-group col-md-12">
+                                        @if (ChuKy.ChuKy == null)
+                                        {
+                                            <span>
+                                                <b>
+                                                    Chưa có chữ ký
+                                                </b>
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <img src="@Url.Content("~/UploadedFiles/" + System.IO.Path.GetFileName(ChuKy.ChuKy))" class="d-block w-25 m-auto" alt="" />
+                                        }
+                                    </div>
+                                    <div class="form-group col-md-12">
+
+                                        <div class="col-md-10">
+                                            <input type="file" name="ImgChuky" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+
+                                <button id="ChangePassword" type="submit" class="form-control btn btn-primary submit px-3"><strong>Cập nhật</strong></button>
+                            </div>
+                        </fieldset>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+

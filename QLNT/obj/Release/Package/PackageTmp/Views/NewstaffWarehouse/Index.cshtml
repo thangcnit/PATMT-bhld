@@ -1,0 +1,480 @@
+﻿
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<link href="~/Content/assets/css/PagedList.css" rel="stylesheet" />
+
+@using QLNT.Models
+@model PagedList.IPagedList<StaffingValidation>
+@using PagedList.Mvc
+
+<link href="~/Content/assets/css/PagedList.css" rel="stylesheet" />
+<script src="~/Content/assets/Chonse/chosen.jquery.js"></script>
+<link href="~/Content/assets/Chonse/chosen.css" rel="stylesheet" />
+
+@if (TempData["msgSuccess"] != null)
+{
+    @Html.Raw(TempData["msgSuccess"])
+}
+@if (TempData["msgError"] != null)
+{
+    @Html.Raw(TempData["msgError"])
+}
+<style>
+    #btn-Export-Card {
+        margin-right: 5px;
+    }
+    #btn-save {
+        margin-right: 5px;
+    }
+
+    #btn-update-bulk {
+        margin-right: 5px;
+    }
+
+    body {
+        width: 100%;
+        height: 100%;
+    }
+
+    a:active, a:hover {
+        outline: 0;
+        text-decoration: none;
+    }
+
+    a:hover {
+        color: #ff407b;
+    }
+
+    .button_create {
+        float: right;
+        margin-bottom: 15px;
+    }
+
+    .icon_action {
+        cursor: pointer;
+        margin-left: 10px;
+    }
+
+    .center-td {
+        text-align: center;
+        vertical-align: middle;
+    }
+
+    ul#selectedValue {
+        list-style: none;
+        position: absolute;
+        padding: 0;
+        margin: 0;
+        list-style-type: none;
+        background-color: #f2f2f2;
+    }
+
+        ul#selectedValue li.ui-menu-item {
+            padding: 2px 5px;
+        }
+
+            ul#selectedValue li.ui-menu-item:hover {
+                background-color: #ccc
+            }
+
+            ul#selectedvalue li.ui-menu-item a:link, a:active, a:visited, a:hover {
+                text-decoration: none;
+                color: black;
+            }
+
+    #table tr[disabled] td::after {
+        position: absolute;
+        content: '';
+        top: 0;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: rgba(0, 0, 0, 0.2);
+    }
+
+    /*sxxxx*/
+    .switch {
+        position: relative;
+        display: inline-block;
+        width: 90px;
+        height: 34px;
+    }
+
+        .switch input {
+            display: none;
+        }
+
+    .slider {
+        position: absolute;
+        cursor: pointer;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: #ca2222;
+        -webkit-transition: .4s;
+        transition: .4s;
+    }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 26px;
+            width: 26px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            -webkit-transition: .4s;
+            transition: .4s;
+        }
+
+    input:checked + .slider {
+        background-color: #2ab934;
+    }
+
+    input:focus + .slider {
+        box-shadow: 0 0 1px #2196F3;
+    }
+
+    input:checked + .slider:before {
+        -webkit-transform: translateX(55px);
+        -ms-transform: translateX(55px);
+        transform: translateX(55px);
+    }
+
+    /*------ ADDED CSS ---------*/
+    .on {
+        display: none;
+    }
+
+    .on, .off {
+        color: white;
+        position: absolute;
+        transform: translate(-50%,-50%);
+        top: 50%;
+        left: 50%;
+        font-size: 10px;
+        font-family: Verdana, sans-serif;
+    }
+
+    input:checked + .slider .on {
+        display: block;
+    }
+
+    input:checked + .slider .off {
+        display: none;
+    }
+
+    /*--------- END --------*/
+
+    /* Rounded sliders */
+    .slider.round {
+        border-radius: 34px;
+    }
+
+        .slider.round:before {
+            border-radius: 50%;
+        }
+
+    .selected {
+        background: #0bf;
+    }
+
+</style>
+
+
+
+<div class="app-main__outer">
+    <div class="app-main__inner">
+
+        <div class="app-page-title">
+            <div class="page-title-wrapper">
+                <div class="page-title-heading">
+                    <div class="page-title-icon">
+                        <i class="pe-7s-left-arrow icon-gradient bg-grow-early">
+                        </i>
+                    </div>
+                    <div>
+                        Danh sách nhân viên mới - Kho BHLĐ
+                    </div>
+                    <div style="position: absolute; right: 0px;">
+                       
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="tab-content">
+            <div class="row">
+                <div class="card col-lg-12">
+
+                    <div class="card-header">
+                        <span class="m-l-auto" style="width:100%;">
+                            <button type="button" id="btn-save" class="btn btn-warning pull-right"><i class="fa fa-floppy-o">&nbsp;</i>&nbsp;Lưu</button>
+                            <div class="modal fade" id="myModal" role="dialog" data-url='@Url.Action("Save","NewstaffWarehouse")'></div>
+                            &nbsp;
+                            <button type="button" id="btn-update-bulk" style="margin-left:5px;" class="btn btn-info pull-right"><i class="fa fa-align-justify" aria-hidden="true">&nbsp;</i>&nbsp;Cập nhật nhiều</button>
+                            <div class="modal fade" id="myModal_bulk" role="dialog" data-url='@Url.Action("UpdateBulk","NewstaffWarehouse")'></div>
+                            &nbsp;
+                            <button type="button" id="btn-Export" class="btn btn-primary pull-right"><i class="fa fa-file-excel">&nbsp;</i>&nbsp;Xuất danh sách</button>
+                            &nbsp;
+                            <button type="button" id="btn-Export-Card" class="btn btn-primary pull-right"><i class="fa fa-file" aria-hidden="true">&nbsp;</i>&nbsp;Xuất thẻ xanh</button>
+                            &nbsp;
+                        </span>
+                    </div>
+
+                    <div class="card-header">
+                        <span style="width:250%;">
+                            <div class="row" style="margin-top:10px; padding-bottom: 10px;">
+                                <div class="col-md-3">
+                                    @Html.DropDownList("PBList", null, "Phòng Ban/ Bộ Phận", new { id = "IDPhongBan", @class = "form-control", })
+                                </div>
+                                <span class="text-center" style="margin-top: 8px">Từ ngày :</span>
+                                <div class="col-md-2 pull-left">
+                                    @Html.TextBox("begind", null, new { @id = "begind", @type = "date", @class = "form-control" })
+                                </div>
+                                <span class="text-center" style="margin-top: 8px">Đến ngày :</span>
+                                <div class="col-md-2">
+                                    @Html.TextBox("endd", null, new { @id = "endd", @type = "date", @class = "form-control" })
+                                </div>
+                                <div class="col-md-1">
+                                    <button type="button" style="width:100px;" id="btsearch" class="btn btn-primary pull-left"><i class="fa fa-search">&nbsp;</i>&nbsp;Tìm kiếm </button>
+                                </div>
+                            </div>
+                        </span>
+                    </div>
+
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-hover" id="table" width="100%" cellpadding="0">
+                                <thead class="thead-light">
+                                    <tr>
+                                        <th width="30px">STT</th>
+                                        <th width="150px" class="text-center"> Mã nhân viên </th>
+                                        <th width="200px" class="text-center"> Họ tên </th>
+                                        <th width="250px" class="text-center"> Phòng ban </th>
+                                        <th width="200px" class="text-center"> Vị trí làm việc </th>
+                                        <th width="200px" class="text-center"> Ngày lên DS </th>
+                                        <th width="200px" class="text-center"> Tình trạng </th>
+                                        <th width="100px" class="text-center"> Thao tác </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @{
+                                        int pageno = (int)Model.PageNumber;
+                                        int itemperpage = (int)Model.PageSize;
+                                        int RowNo = ((pageno - 1) * itemperpage) + 1;
+                                    }
+
+                                    @foreach (var item in Model)
+                                    {
+                                        <tr>
+                                            <td class="text-center"> @RowNo@{RowNo++;}</td>
+                                            <td>@item.MaNV </td>
+                                            <td>@item.HoTen</td>
+                                            <td>@item.TenPhongBan</td>
+                                            <td>@item.TenVTLV</td>
+                                            <td class="text-center">@item.NgayXuat.ToString("dd-MM-yyyy")</td>
+
+                                            <td class="text-center">
+
+                                                <label class="switch">
+                                                    @if (@item.TinhTrangID == 1)
+                                                    {
+                                                        <input type="checkbox" checked id="togBtn_@item.IDBDNV">
+                                                        <span class="slider round" id="textToggl_@item.IDBDNV">
+                                                            <span class="on">Nhận</span>
+                                                        </span>
+                                                    }
+                                                    else
+                                                    {
+                                                        <input type="checkbox" id="togBtn_@item.IDBDNV">
+                                                        <span class="slider round" id="textToggl_@item.IDBDNV">
+                                                            <span class="off">Chưa</span>
+                                                        </span>
+                                                    }
+                                                    <script type="text/javascript">
+                                                            var changeTogle = [];
+                                                            $("#textToggl_@item.IDBDNV").click((i, v) => {
+                                                                let button = document.querySelector("#btn-save");
+                                                                button.disabled = false;
+
+                                                                var a = $("#textToggl_@item.IDBDNV").find('span').text();
+
+                                                                console.log(a)
+
+                                                                if (a == 'Chưa')
+                                                                {
+                                                                    var htmlOn = '<span class="on"> Nhận </span>';
+                                                                    $("#textToggl_@item.IDBDNV").html(htmlOn);
+                                                                    changeTogle.push({ IDBDNV: @item.IDBDNV, TinhTrangID: 1 });
+                                                                }
+                                                                else
+                                                                {
+                                                                    var htmlOff = '<span class="off"> Chưa </span>';
+                                                                     $("#textToggl_@item.IDBDNV").html(htmlOff);
+                                                                    changeTogle.push({ IDBDNV: @item.IDBDNV, TinhTrangID: 0 });
+
+                                                                }
+                                                            });
+                                                    </script>
+                                                </label>
+
+                                            </td>
+
+                                            <td class="text-center">
+
+                                                @*<a title="Download thẻ xanh" class="fa fa-download" id="@item.IDBDNV" href="@Url.Action("ExportToExcelCard","NewstaffWarehouse", new { id = item.IDBDNV })"></a>
+                                    &nbsp;*@
+                                                <a title="BHLĐ chi tiết" class="fa fa-list-ul" id="@item.IDBDNV" href="@Url.Action("Index","Newstaff", new { id = item.IDBDNV })"></a>
+
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                            <div class="pager">
+                                @Html.PagedListPager(Model, page => Url.Action("Index", "NewstaffWarehouse", new { page, begind = Request.QueryString["begind"], endd = Request.QueryString["endd"], IDPhongBan = Request.QueryString["IDPhongBan"] }))
+                                <span class="pageoff">Trang @(Model.PageCount < Model.PageNumber ? 0 : Model.PageNumber) / @Model.PageCount</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div id="layoutAuthentication_footer">
+        <footer class="py-4 bg-light mt-auto">
+            <div class="container-fluid">
+                <div class="d-flex align-items-center justify-content-between small">
+                    <div class="text-muted">Copyright &copy; Ban Công nghệ thông tin @DateTime.Now.Year</div>
+                    <div>
+                        <a href="https://www.hoaphat.com.vn/">Công ty CP Thép Hòa Phát Dung Quất</a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+</div>
+
+
+
+
+<script>
+    $(document).ready(function () {
+        let button = document.querySelector("#btn-save");
+        button.disabled = true;
+    });
+</script>
+<script type="text/javascript">
+    // Export excel
+    $('#btn-Export').click(function () {
+        window.location.href ="/NewstaffWarehouse/ExportToExcel/@Url.RequestContext.RouteData.Values["id"]";
+    });
+    //save to data
+    $('#btn-save').click(function () {
+        $.ajax({
+            url: '/NewstaffWarehouse/Save',
+            contentType: 'application/json; charset=utf-8',
+            dataType: 'json',
+            type: 'POST',
+            data: JSON.stringify(changeTogle),
+            traditional: true,
+            beforeSend: function () {
+            },
+            success: function (result) {
+            }
+        });
+    });
+    // Select All
+    $('#btn-update-bulk').click(function () {
+        var url = $('#myModal_bulk').data('url');
+        $.get(url,function (data) {
+            $("#myModal_bulk").html(data);
+            $("#ModalTitle").html("Cập nhập đồng loạt");
+            $("#myModal_bulk").modal('show');
+        });
+    });
+    //search by time
+    $("#btsearch").on('click', function () {
+        console.log("a");
+     var IDPhongBan = $('#IDPhongBan').val();
+     var begind = Date.parse($('#begind').val());
+     var endd = Date.parse($('#endd').val());
+
+     window.location.href = '@Url.Action("Index", "NewstaffWarehouse")?IDPhongBan=' + IDPhongBan + '&begind=' + $('#begind').val() + '&endd=' + $('#endd').val();
+
+    });
+    $('#btn-Export').click(function () {
+        window.location.href = '@Url.Action("ExportToExcel", "NewstaffWarehouse")?IDPhongBan=' + $('#IDPhongBan').val() + '&begind=' + $('#begind').val() + '&endd=' + $('#endd').val();
+
+    });
+    $('#btn-Export-Card').click(function () {
+        window.location.href = '@Url.Action("ExportToExcelCard", "NewstaffWarehouse")?IDPhongBan=' + $('#IDPhongBan').val() + '&begind=' + $('#begind').val() + '&endd=' + $('#endd').val();
+
+    });
+    //Show datetime current
+    $(document).ready(function () {
+        var dateNewFormat, onlyDate, today = new Date();
+
+        dateNewFormat = today.getFullYear() + '-';
+        if (today.getMonth() >= 9) {
+
+            dateNewFormat += (today.getMonth() + 1);
+        }
+        else {
+            dateNewFormat += '0' + (today.getMonth() + 1);
+        }
+
+        onlyDate = today.getDate();
+        if (onlyDate.toString().length == 2) {
+
+            dateNewFormat += "-" + onlyDate;
+        }
+        else {
+            dateNewFormat += '-0' + onlyDate;
+        }
+        if ($('#begind').val() == '') {
+            $('#begind').val(dateNewFormat);
+        }
+        if ($('#endd').val() == '') {
+            $('#endd').val(dateNewFormat);
+        }
+    });
+
+    $("#IDPhongBan").chosen({
+        width: "100%"
+    });
+    $("#ID").chosen({
+        width: "100%"
+    });
+    $("#IDViTri").chosen({
+        width: "100%"
+    });
+
+          function ExportToExcel() {
+            var begind = Date.parse($('#begind').val());
+            var endd = Date.parse($('#endd').val());
+            var data = $("#ExportToExcel").serialize();
+            if (begind > endd) {
+                alert('Vui lòng chọn từ ngày phải nhỏ hơn đến ngày');
+                return false;
+            } else if (begind > Date.now()) {
+                alert('Vui lòng chọn từ ngày phải nhỏ hơn ngày hiện tại');
+                return false;
+            }
+            else if (endd > Date.now()) {
+                alert('Vui lòng chọn đến ngày phải nhỏ hơn ngày hiện tại');
+                return false;
+            }
+            else {
+                window.location.href = '/NewstaffWarehouse/ExportToExcel?begind=' + $('#begind').val() + "&endd=" + $('#endd').val();
+            }
+        }
+</script>
+

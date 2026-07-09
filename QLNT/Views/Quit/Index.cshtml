@@ -1,0 +1,167 @@
+﻿@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<link href="~/Content/assets/css/PagedList.css" rel="stylesheet" />
+
+@using QLNT.Models.Protection;
+@model PagedList.IPagedList<QuitValidation>
+@using PagedList.Mvc
+
+<link href="~/Content/assets/css/PagedList.css" rel="stylesheet" />
+<script src="~/Content/assets/Chonse/chosen.jquery.js"></script>
+<link href="~/Content/assets/Chonse/chosen.css" rel="stylesheet" />
+
+@if (TempData["msgSuccess"] != null)
+{
+    @Html.Raw(TempData["msgSuccess"])
+}
+@if (TempData["msgError"] != null)
+{
+    @Html.Raw(TempData["msgError"])
+}
+<style>
+    #btn-add {
+        margin-right: 5px;
+    }
+
+    #btn-Down {
+        margin-right: 5px;
+    }
+
+    #btsearch {
+        margin-left: 5px;
+    }
+</style>
+
+
+
+<div class="app-main__outer">
+    <div class="app-main__inner">
+
+        <div class="app-page-title">
+            <div class="page-title-wrapper">
+                <div class="page-title-heading">
+                    <div class="page-title-icon">
+                        <i class="pe-7s-users icon-gradient bg-grow-early">
+                        </i>
+                    </div>
+                    <div>
+                        Tài khoản
+                        <div class="page-title-subheading">
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="tab-content">
+            <div class="row">
+                <div class="card col-lg-12">
+                    <div class="card-header">
+                        <span style="display: flex; margin-right:10px; width:15%;"
+                            <span>
+                                @Html.DropDownList("PBList", null, "---Phòng Ban / Nhà Máy ---", new { id = "IDPhongBan", @class = "form-control", })
+                            </span>
+                            <span style="margin-right:10px;width:15%;">
+                                @Html.DropDownList("NVList", null, "---- Mã nhân viên ----", new { id = "ID", @class = "form-control", })
+                            </span>
+                            <span>
+                                <button type="button" id="btsearch" class="btn btn-primary pull-left"><i class="fa fa-search">&nbsp;</i>&nbsp;Tìm kiếm </button>
+                            </span>
+                        </span>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-hover" id="table" width="100%" cellpadding="0">
+                                <thead class="thead-light">
+                                    <tr>
+                                        <th width="30px">STT</th>
+                                        <th width="100px" class="text-center"> Mã nhân viên </th>
+                                        <th width="150px" class="text-center"> Họ Tên </th>
+                                        <th width="200px" class="text-center"> Phòng Ban </th>
+                                        <th width="250px" class="text-center"> Vị Trí Làm Việc </th>
+                                        <th width="100px" class="text-center"> Ngày vào làm </th>
+                                        <th width="100px" class="text-center"> Tình trạng LV </th>
+                                        <th width="100px" class="text-center"> Thao tác </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @{
+                                        int pageno = (int)Model.PageNumber;
+                                        int itemperpage = (int)Model.PageSize;
+                                        int RowNo = ((pageno - 1) * itemperpage) + 1;
+                                    }
+
+                                    @foreach (var item in Model)
+                                    {
+                                    <tr>
+                                        <td class="text-center"> @RowNo@{RowNo++;}</td>
+                                        <td>@item.MaNV </td>
+                                        <td>@item.HoTen</td>
+                                        <td>@item.TenPB</td>
+                                        <td>@item.TenViTri</td>
+                                        <td class="text-center">@item.NgayVaoLam.ToString("dd-MM-yyyy")</td>
+                                        <td class="text-center">@item.TenTTLV</td>
+
+                                        <td class="text-center">
+                                            <a id="btn-edit_@item.ID" title="Sửa"><i class="fa fa-edit"></i></a>
+                                            <div class="modal fade" id="myModale_@item.ID" role="dialog" data-url='@Url.Action("Edit","Quit", new { id = item.ID })'></div>
+                                            <script type="text/javascript">
+                                                $("#btn-edit_@item.ID").click(function () {
+                                                    var url = $('#myModale_@item.ID').data('url');
+                                                    $.get(url, function (data) {
+                                                        $("#myModale_@item.ID").html(data);
+                                                        $("#ModalTitle").html("Cập nhật thông tin");
+                                                        $("#myModale_@item.ID").modal('show');
+                                                    });
+                                                });
+                                            </script>
+                                        </td>
+                                    </tr>
+                                    }
+                                </tbody>
+                            </table>
+                            <div class="pager">
+                                @Html.PagedListPager(Model, page => Url.Action("Index", "Quit", new { page, ID = Request.QueryString["ID"], IDPhongBan = Request.QueryString["IDPhongBan"] }))
+                                <span class="pageoff">Trang @(Model.PageCount < Model.PageNumber ? 0 : Model.PageNumber) / @Model.PageCount</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div id="layoutAuthentication_footer">
+        <footer class="py-4 bg-light mt-auto">
+            <div class="container-fluid">
+                <div class="d-flex align-items-center justify-content-between small">
+                    <div class="text-muted">Copyright &copy; Ban Công nghệ thông tin @DateTime.Now.Year</div>
+                    <div>
+                        <a href="https://www.hoaphat.com.vn/">Công ty CP Thép Hòa Phát Dung Quất</a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+</div>
+
+
+
+<script>
+  $("#btsearch").on('click', function () {
+      var ID = $('#ID').val();
+      var IDPhongBan = $('#IDPhongBan').val();
+      window.location.href = '@Url.Action("Index", "Quit")?ID=' + ID + '&IDPhongBan=' + IDPhongBan;
+  });
+
+    $("#ID").chosen({
+        width: "100%"
+    });
+    $("#IDPhongBan").chosen({
+        width: "100%"
+    });
+</script>

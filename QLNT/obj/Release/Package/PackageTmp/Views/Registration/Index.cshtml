@@ -1,0 +1,277 @@
+﻿
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<link href="~/Content/assets/css/PagedList.css" rel="stylesheet" />
+
+@using QLNT.Models;
+@model PagedList.IPagedList<RegistrationValidation>
+@using PagedList.Mvc
+
+<link href="~/Content/assets/css/PagedList.css" rel="stylesheet" />
+<script src="~/Content/assets/Chonse/chosen.jquery.js"></script>
+<link href="~/Content/assets/Chonse/chosen.css" rel="stylesheet" />
+
+@if (TempData["msgSuccess"] != null)
+{
+    @Html.Raw(TempData["msgSuccess"])
+}
+@if (TempData["msgError"] != null)
+{
+    @Html.Raw(TempData["msgError"])
+}
+<style>
+    #btn-add {
+        margin-right: 5px;
+    }
+
+    #btn-Down {
+        margin-right: 5px;
+    }
+
+    #btsearch {
+        margin-left: 5px;
+    }
+</style>
+
+
+
+<div class="app-main__outer">
+    <div class="app-main__inner">
+
+        <div class="app-page-title">
+            <div class="page-title-wrapper">
+                <div class="page-title-heading">
+                    <div class="page-title-icon">
+                        <i class="pe-7s-id icon-gradient bg-grow-early">
+                        </i>
+                    </div>
+                    <div>
+                        Danh sách Đăng ký khách
+                    </div>
+                    <div style="position: absolute; right: 0px;">
+                        <button type="button" id="btn-Import" class="btn btn-success pull-right"><i class="fa fa-file-excel-o">&nbsp;</i>&nbsp;Import Excel </button>
+                        <div class="modal fade" id="myModalimport" role="dialog" data-url='@Url.Action("ImportExcel","Registration")'></div>
+                        &nbsp;
+                        <button type="button" id="btn-Down" class="btn btn-success pull-right"><i class="fa fa-file-excel-o">&nbsp;</i>&nbsp; Down Biểu Mẫu </button>
+                        <div class="modal fade" id="myModaldown" role="dialog" data-url='@Url.Action("DownExcelFile","Registration")'></div>
+                        &nbsp;
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="tab-content">
+            <div class="row">
+                <div class="card col-lg-12">
+                    <div class="card-header">
+                        <span style="display: flex; margin-right: 10px; width:15%;"
+                            <span style=" margin-right:10px;width:15%;">
+                                @Html.DropDownList("NTList", null, "-- Nhà Thầu --", new { id = "IDNhaThau", @class = "form-control", })
+                            </span>
+                            <span style=" margin-right:10px;width:15%;">
+                                @Html.DropDownList("LKList", null, "-- Loại Khách --", new { id = "IDLoaiKhach", @class = "form-control", })
+                            </span>
+
+                            <span style="width: 15%;">
+                                @Html.DropDownList("CKList", null, "-- Cổng --", new { id = "IDCONG", @class = "form-control", })
+                            </span>
+
+                            <span>
+                                <button type="button" id="btsearch" class="btn btn-primary pull-left"><i class="fa fa-search">&nbsp;</i>&nbsp;Tìm kiếm </button>
+                            </span>
+                        </span>
+
+                        <span class="m-l-auto">
+
+                            <button type="button" id="btn-add" class="btn btn-primary pull-right"><i class="fa fa-plus">&nbsp;</i>&nbsp;Thêm mới </button>
+                            <div class="modal fade" id="myModal" role="dialog" data-url='@Url.Action("Create","Registration")'></div>
+                        </span>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-hover" id="table" width="100%" cellpadding="0">
+                                <thead class="thead-light">
+                                    <tr>
+                                        <th width="30px">STT</th>
+                                        <th class="text-center"> Người Đại Diện </th>
+                                        <th class="text-center"> Nhà Thầu</th>
+                                        <th class="text-center"> Loại Khách </th>
+                                        <th class="text-center"> Ngày Bảo Lãnh </th>
+                                        <th class="text-center"> Cổng</th>
+                                        <th class="text-center"> Tình Trạng </th>
+                                        <th width="150px" class="text-center"> Thao tác</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @{
+                                        int pageno = (int)Model.PageNumber;
+                                        int itemperpage = (int)Model.PageSize;
+                                        int RowNo = ((pageno - 1) * itemperpage) + 1;
+                                    }
+
+                                    @foreach (var item in Model)
+                                    {
+                                        <tr>
+                                            <td class="text-center"> @RowNo@{RowNo++;}</td>
+                                            <td>@item.NguoiDaiDien </td>
+                                            <td>@item.TenNhaThau</td>
+                                            <td>@item.TenKhach</td>
+                                            <td class="text-center">@item.NgayBL.Value.ToString("dd-MM-yyyy")</td>
+                                            <td>@item.TenCong</td>
+
+                                            @{ if (item.TinhTrang == 4)
+                                                {
+                                                    <td class="label-4">Trình Gia Hạn</td>
+                                                }
+                                                else if (item.TinhTrang == 3)
+                                                {
+                                                    <td class="label-3"> Đã Ký Duyệt</td>
+                                                }
+                                                else if (item.TinhTrang == 2)
+                                                {
+                                                    <td class="label-2">Đang Trình Ký</td>
+                                                }
+                                                else
+                                                {
+                                                    <td class="label-1">Chưa Trình Ký</td>
+                                                }
+                                            }
+                                           <td class="text-center">
+                                            <a title="BHLĐ chi tiết" class="fa fa-list-ul" id="@item.IDDangKyKH" href="@Url.Action("Index","RegistrationDetai", new { id = item.IDDangKyKH })"></a>
+
+                                            @if (item.TinhTrang == 1)
+                                            {
+
+                                                <a id="btn-edit_@item.IDDangKyKH" title="Sửa"><i class="fa fa-edit"></i></a>
+                                                <div class="modal fade" id="myModale_@item.IDDangKyKH" role="dialog" data-url='@Url.Action("Edit","Registration", new { id = item.IDDangKyKH })'></div>
+                                                <script type="text/javascript">
+                                                        $("#btn-edit_@item.IDDangKyKH").click(function () {
+                                                            var url = $('#myModale_@item.IDDangKyKH').data('url');
+                                                            console.log(url);
+                                                            $.get(url, function (data) {
+                                                                $("#myModal").html(data);
+                                                                $("#ModalTitle").html("Cập nhật khách");
+                                                                $("#myModal").modal('show');
+                                                            });
+                                                        });
+                                                </script>
+                                                <a class="fa fa-trash icon_action" ,title="Xóa" href="@Url.Action("Delete", "Registration", new { id = item.IDDangKyKH })"
+                                                   onclick="return confirm('Bạn muốn xóa khách có tên: @item.NguoiDaiDien')" title="Xóa"></a>
+
+                                            }
+
+                                            @if (@item.LoaiKhachID == 11246)
+                                            {
+                                                <a id="Check_@item.IDDangKyKH" href="#" class="icon_action" title="Trình ký"><i class="fa fa-share-square"></i></a>
+                                                <div class="modal fade" id="myModale_Check_@item.IDDangKyKH" role="dialog" data-url='@Url.Action("CheckInformation","Registration", new { id = item.IDDangKyKH })'></div>
+                                                <script type="text/javascript">
+                                                        $("#Check_@item.IDDangKyKH").click(function () {
+                                                            var url = $('#myModale_Check_@item.IDDangKyKH').data('url');
+                                                            $.get(url, function (data) {
+                                                                $("#myModal").html(data);
+                                                                $("#ModalTitle").html("Trình ký");
+                                                                $("#myModal").modal('show');
+                                                            });
+                                                        });
+                                                </script>
+
+                                            }
+                                            else
+                                            {
+                                                <a id="Checkoften_@item.IDDangKyKH" href="#" class="icon_action" title="Trình ký"><i class="fa fa-share-square"></i></a>
+                                                <div class="modal fade" id="myModale_Checkoften_@item.IDDangKyKH" role="dialog" data-url='@Url.Action("CheckInformationoften","Registration", new { id = item.IDDangKyKH })'></div>
+                                                <script type="text/javascript">
+                                                        $("#Checkoften_@item.IDDangKyKH").click(function () {
+                                                            var url = $('#myModale_Checkoften_@item.IDDangKyKH').data('url');
+                                                            $.get(url, function (data) {
+                                                                $("#myModal").html(data);
+                                                                $("#ModalTitle").html("Trình ký");
+                                                                $("#myModal").modal('show');
+                                                            });
+                                                        });
+                                                </script>
+
+                                            }
+
+                                        </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                            <div class="pager">
+                                @Html.PagedListPager(Model, page => Url.Action("Index", "Registration", new { page }))
+                                <span class="pageoff">Trang @(Model.PageCount < Model.PageNumber ? 0 : Model.PageNumber) / @Model.PageCount</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div id="layoutAuthentication_footer">
+        <footer class="py-4 bg-light mt-auto">
+            <div class="container-fluid">
+                <div class="d-flex align-items-center justify-content-between small">
+                    <div class="text-muted">Copyright &copy; Ban Công nghệ thông tin @DateTime.Now.Year</div>
+                    <div>
+                        <a href="https://www.hoaphat.com.vn/">Công ty CP Thép Hòa Phát Dung Quất</a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+</div>
+<script type="text/javascript">
+    $('#btn-add').click(function () {
+        var url = $('#myModal').data('url');
+        $.get(url, function (data) {
+            $("#myModal").html(data);
+            $("#ModalTitle").html("Thêm mới khách");
+            $("#myModal").modal('show');
+        });
+    });
+    $('#btn-Import').click(function () {
+        var url = $('#myModalimport').data('url');
+        $.get(url, function (data) {
+            $("#myModal").html(data);
+            $("#ModalTitle").html("Import");
+            $("#myModal").modal('show');
+        });
+    });
+    $('#btn-Detail').click(function () {
+        var url = $('#myModalDetail').data('url');
+        $.get(url, function (data) {
+            $("#myModal").html(data);
+            $("#ModalTitle").html("Detail");
+            $("#myModal").modal('show');
+        });
+    });
+    $('#btn-Down').click(function () {
+        var url = $('#myModaldown').data('url');
+        $.get(url, function (data) {
+            $("#myModal").html(data);
+            $("#myModal").modal('show');
+        });
+    });
+       $("#btsearch").on('click', function () {
+        var IDLoaiKhach = $('#IDLoaiKhach').val();
+        var IDCONG = $('#IDCONG').val();
+        var IDNhaThau = $('#IDNhaThau').val();
+              window.location.href = '@Url.Action("Index", "Registration")?IDCONG=' + IDCONG + '&IDNhaThau=' + IDNhaThau + '&IDLoaiKhach=' + IDLoaiKhach;
+       });
+
+    $("#IDNhaThau").chosen({
+        width: "100%"
+    });
+    $("#IDCONG").chosen({
+        width: "100%"
+    });
+    $("#IDLoaiKhach").chosen({
+        width: "100%"
+    });
+</script>

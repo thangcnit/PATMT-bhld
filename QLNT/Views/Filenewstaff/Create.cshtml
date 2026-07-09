@@ -1,0 +1,141 @@
+﻿@model QLNT.Models.Protection.FilenewstaffValidation
+<script src="~/Content/assets/Chonse/chosen.jquery.js"></script>
+<link href="~/Content/assets/Chonse/chosen.css" rel="stylesheet" />
+<script src="@Url.Content("~/Scripts/jquery.validate.min.js")" type="text/javascript"></script>
+<script src="@Url.Content("~/Scripts/jquery.validate.unobtrusive.min.js")" type="text/javascript"></script>
+<style>
+
+    /* a:link, a:active, a:visited, a:hover {
+            text-decoration: none;
+            color: black;
+        }*/
+    /*--- DROPDOWN ---*/
+    ul#selectedValue {
+        list-style: none;
+        position: absolute;
+        padding: 0;
+        margin: 0;
+        list-style-type: none;
+        background-color: #f2f2f2;
+        z-index: 10;
+    }
+
+        ul#selectedValue li.ui-menu-item {
+            padding: 2px 5px;
+        }
+
+            ul#selectedValue li.ui-menu-item:hover {
+                background-color: #ccc
+            }
+</style>
+@using (Html.BeginForm("Create", "Filenewstaff", FormMethod.Post, new { enctype = "multipart/form-data" }))
+{
+    @Html.AntiForgeryToken()
+    <div class="modal-dialog" id="form">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 id="ModalTitle"></h5>
+                <a href="#" class="close" data-dismiss="modal">&times;</a>
+            </div>
+            <div class="modal-body">
+
+                <div class="form-row">
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            <label class="small mb-1">Phòng Ban</label>
+                            @Html.DropDownListFor(model => model.PhongBanID, ViewBag.PBList as SelectList, "--Bộ phận / Nhà máy--", new { @id = "PhongBanID", @class = "form-control" })
+                            @Html.ValidationMessageFor(model => model.PhongBanID, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            <label class="small mb-1">Ngày lên danh sách</label>
+                            @Html.EditorFor(model => model.NgayTK, new { @value = DateTime.Today, htmlAttributes = new { @class = "form-control", @type = "date", placeholder = "Ngày Xuất", @id = "NgayXuat" } })
+                            @Html.ValidationMessageFor(model => model.NgayTK, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+                </div>
+                @{
+                    var selectListCavet = new SelectList(
+                          new List<SelectListItem> {
+                                      new SelectListItem { Value = "1" , Text = "Danh sách tháng định kỳ" },
+                                        new SelectListItem { Value = "2" , Text = "Danh sách tháng theo tổ" },
+                                          new SelectListItem { Value = "3" , Text = "Danh sách tháng tiêu hao" }
+                                         }, "Value", "Text");
+                }
+                <div class="col-md-12">
+                    <div class="form-group">
+                        <label class="small mb-1">Loại cập nhật</label>
+                        @Html.DropDownListFor(model => model.TenFile, selectListCavet as SelectList, "--Chọn--", new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.TenFile, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="col-md-12">
+                        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+                        <fieldset id="SubmitForm">
+                            <div class="form-group">
+                                <label class="small mb-1" for="inputLastName">File ký nhận đồ (PDF)</label>
+                                <input style="height: 41px;" type="file" id="ApproveFile" name="ApproveFile" class="form-control" onchange="checkfile(this);" />
+                            </div>
+                        </fieldset>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            <label class="small mb-1">Ghi chú</label>
+                            @Html.EditorFor(model => model.GhiChu, new { htmlAttributes = new { @class = "form-control", placeholder = "Ghi Chú", @id = "Ghichu" } })
+                            @Html.ValidationMessageFor(model => model.GhiChu, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+                </div>
+                &nbsp;
+                <div class="btn-margin-top text-center">
+                    <input type="submit" value="Xác nhận" class="btn btn-success button_submit" />
+                    <input type="reset" value="Hủy" class="btn btn-danger button_cancel" data-dismiss="modal" />
+                </div>
+            </div>
+        </div>
+    </div>
+}
+<style>
+    .button_submit {
+        float: right;
+        margin-bottom: 15px;
+    }
+
+    .button_cancel {
+        float: right;
+        margin-right: 15px
+    }
+
+    .margin-checkbox {
+        margin-right: 30px;
+    }
+</style>
+<script>
+    $("#PhongBanID").chosen({
+        width: "100%"
+    }); 
+    $("#TenFile").chosen({
+        width: "100%"
+    }); TenFile
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

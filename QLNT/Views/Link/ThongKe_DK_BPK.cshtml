@@ -1,0 +1,145 @@
+﻿
+@{
+    ViewBag.Title = "ThongKe_DK_BPK";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@{
+    ViewBag.Title = "Show";
+    Layout = "~/Views/Shared/Layout_Pulish.cshtml";
+}
+
+<link href="~/Content/assets/css/PagedList.css" rel="stylesheet" />
+
+@using QLNT.Models
+@model PagedList.IPagedList<PeriodicdetailsValidation>
+@using PagedList.Mvc
+
+<link href="~/Content/assets/css/PagedList.css" rel="stylesheet" />
+<script src="~/Content/assets/Chonse/chosen.jquery.js"></script>
+<link href="~/Content/assets/Chonse/chosen.css" rel="stylesheet" />
+
+@if (TempData["msgSuccess"] != null)
+{
+    @Html.Raw(TempData["msgSuccess"])
+}
+@if (TempData["msgError"] != null)
+{
+    @Html.Raw(TempData["msgError"])
+}
+
+@{
+    QLNhaThauEntities db_context = new QLNhaThauEntities();
+    int UpLoadID = Convert.ToInt32(ViewBag.IDUpload);
+    var Models = db_context.Uploads.Where(x => x.IDUpload == UpLoadID).ToList();
+    var Items = db_context.Uploads.Where(x => x.IDUpload == UpLoadID).FirstOrDefault();
+    var nd = db_context.NguoiDungs.Where(x => x.IDNguoiDung == MyAuthentication.IDNguoidung).SingleOrDefault();
+    var pbt = db_context.PhongBans.Where(x => x.IDPhongBan == nd.NhanVien.IDPhongBan).SingleOrDefault();
+}
+
+<div class="app-main__outer" style="padding:0%;">
+    <div class="app-main__inner" style="background-color:white;">
+        <div class="app-page-title" style="background-color: #1a4588; ">
+            <div class="page-title-wrapper">
+                <div class="page-title-heading">
+                    <div>
+                        <b style="color:white;">
+                            THỐNG KÊ SỐ LƯỢNG BẢO HỘ LAO ĐỘNG
+                        </b>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        <div class="tab-content">
+            <div class="row">
+                <div class="card col-lg-12">
+                    <div class="card-header">
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-hover" id="table" width="100%" cellpadding="0">
+                                <thead class="thead-light">
+                                    <tr>
+                                        <th width="30px">STT</th>
+                                        <th width="350px" class="text-center"> Tên trang bị </th>
+                                        <th width="150px" class="text-center"> Số lượng </th>
+                                        <th width="150px" class="text-center"> Size </th>
+
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @{
+                                        int pageno = (int)Model.PageNumber;
+                                        int itemperpage = (int)Model.PageSize;
+                                        int RowNo = ((pageno - 1) * itemperpage) + 1;
+                                    }
+                                    @{
+
+                                        List<int> al = new List<int>();
+                                        List<int> Sz = new List<int>();
+                                    }
+                                    @foreach (var item in Model)
+                                    {
+                                        al.Add((int)item.BHLDID);
+                                        Sz.Add((int)item.Size);
+
+                                    }
+                                    @{
+                                        List<int> dissize = Sz.Distinct().ToList();
+                                        List<int> distinct = al.Distinct().ToList();
+                                        foreach (var dis in distinct)
+                                        {
+
+                                            foreach (var size in dissize)
+                                            {
+                                                var TenTB = db_context.BHLDTKs.Where(x => x.BHLDID == dis && x.Size == size).FirstOrDefault();
+                                                var sum = Model.Where(x => x.BHLDID == dis && x.Size == size).Sum(x => x.Soluong);
+                                                if (TenTB != null)
+                                                {
+                                                    <tr>
+                                                        <td class="text-center"> @RowNo@{RowNo++;}</td>
+                                                        @{
+                                                            var TenBHLD = db_context.TrangBiDKs.Where(x => x.IDTBDK == dis).SingleOrDefault();
+                                                        }
+                                                        <td>@TenBHLD.TenTrangBi</td>
+                                                        <td class="text-center">
+                                                            @sum
+                                                        </td>
+                                                        @{
+                                                            var TenSize = db_context.Sizes.Where(x => x.IDSize == size).SingleOrDefault();
+                                                        }
+                                                        @if (TenSize == null)
+                                                        {
+                                                            <td class="text-center" style="background-color: red;">
+                                                                <span style="color: white;">
+                                                                    Kiểm tra lại Size ở danh sách cấp phát BHLĐ
+                                                                </span>
+                                                            </td>
+                                                        }
+                                                        else
+                                                        {
+                                                            <td class="text-center">
+                                                                @TenSize.TenSize
+                                                            </td>
+                                                        }
+
+                                                    </tr>
+                                                }
+                                            }
+                                        }
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+

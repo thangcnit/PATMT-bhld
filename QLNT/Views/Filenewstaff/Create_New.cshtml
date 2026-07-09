@@ -1,0 +1,209 @@
+﻿
+@{
+    ViewBag.Title = "Create_New";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<link href="~/Content/assets/css/PagedList.css" rel="stylesheet" />
+
+@using QLNT.Models.Protection;
+@model QLNT.Models.Protection.FilenewstaffValidation
+@using PagedList.Mvc
+@using QLNT.Models
+
+<link href="~/Content/assets/css/PagedList.css" rel="stylesheet" />
+<script src="~/Content/assets/Chonse/chosen.jquery.js"></script>
+<link href="~/Content/assets/Chonse/chosen.css" rel="stylesheet" />
+@{
+    QLNhaThauEntities db_context = new QLNhaThauEntities();
+    var ID = db_context.PhongBans.FirstOrDefault();
+}
+@using (Html.BeginForm("Create_New", "Filenewstaff", FormMethod.Post, new { enctype = "multipart/form-data" }))
+{
+    <div class="app-main__outer">
+        <div class="app-main__inner" style="background-color:white;padding:2%;">
+            <div style="display: flex; padding-bottom: 1%;">
+                <div style="text-align:left;width:80%">
+                    <img style="width: 20%;" src="~/images/logo.png" />
+                    <div style="text-align: center; width: 20%; ">
+                        <b>
+                            CÔNG TY CỔ PHẦN THÉP<br />
+                            HÒA PHÁT DUNG QUẤT
+                        </b>
+                    </div>
+                </div>
+
+                <div>
+                    <div style="text-align:right;">
+                        <b>BM.01/QT.18.09</b>
+                    </div>
+                    <div style="text-align:right;">
+                        <b>Ngày hiệu lực: 01/06/2023</b>
+                    </div>
+
+                </div>
+
+            </div>
+            <div class="col-md-12 col-lg-12" style="padding-top: 1%;">
+                <h6 style="color: red;"><b>THÔNG TIN TRÌNH KÝ</b></h6>
+            </div>
+
+            <table class="table table-bordered table-hover" id="table" width="100%" cellpadding="0">
+                <thead>
+                    <tr style="background-color: #f8f9fa;">
+                        <th class="text-center" width="50px">Nội dung trích yếu <span style="color:red;">(*)</span> :  </th>
+
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            @Html.EditorFor(model => model.GhiChu, new { htmlAttributes = new { @class = "form-control", placeholder = "Nội dung trích yếu", @id = "Ghichu" } })
+                            @Html.ValidationMessageFor(model => model.GhiChu, "", new { @class = "text-danger" })
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <table class="table table-bordered table-hover" id="table" width="100%" cellpadding="0">
+                <thead>
+                    <tr style="background-color: #f8f9fa;">
+                        <th class="text-center" width="100px">Bộ phận &nbsp;&nbsp;<span style="color:red;">(*)</span> : </th>
+                        <th class="text-center" width="100px">Ngày trình ký &nbsp;&nbsp; <span style="color:red;">(*)</span> :</th>
+                        <th class="text-center" width="100px">Loại trình ký &nbsp;&nbsp;<span style="color:red;">(*)</span> : </th>
+                        <th class="text-center" width="100px">File ký nhận đồ (PDF) &nbsp;&nbsp; <span style="color:red;">(*)</span> :</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            @Html.DropDownListFor(model => model.PhongBanID, ViewBag.PBList as SelectList, "--Bộ phận / Nhà máy--", new { @id = "PhongBanID", @class = "form-control" })
+                            @Html.ValidationMessageFor(model => model.PhongBanID, "", new { @class = "text-danger" })
+                        </td>
+                        @{
+                            var today = DateTime.Today.AddDays(-1).ToString("yyyy-MM-dd");
+                        }
+
+                        <td>
+                            @Html.TextBoxFor(model => model.NgayTK, new
+                            {
+                                @class = "form-control",
+                                @type = "date",
+                                @id = "NgayXuat",
+                                @placeholder = "Ngày Xuất",
+                                @min = today,
+                                @value = today
+                            })
+                            @Html.ValidationMessageFor(model => model.NgayTK, "", new { @class = "text-danger" })
+                        </td>
+                        <td>
+                            @{
+                                var selectListCavet = new SelectList(
+                                      new List<SelectListItem> {
+                                      new SelectListItem { Value = "1" , Text = "Danh sách tháng định kỳ" },
+                                        new SelectListItem { Value = "2" , Text = "Danh sách tháng theo tổ" },
+                                          new SelectListItem { Value = "3" , Text = "Danh sách tháng tiêu hao" }
+        }, "Value", "Text");
+                            }
+                            @Html.DropDownListFor(model => model.TenFile, selectListCavet as SelectList, "--Chọn--", new { @class = "form-control" })
+                            @Html.ValidationMessageFor(model => model.TenFile, "", new { @class = "text-danger" })
+                        </td>
+                        <td>
+                            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+                            <fieldset id="SubmitForm">
+                                <div class="form-group">
+                                    <input style="height: 41px;" type="file" id="ApproveFile" name="ApproveFile" class="form-control" onchange="checkfile(this);" />
+                                </div>
+                            </fieldset>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="col-md-12 col-lg-12" style="padding-top: 1%;">
+                <h6 style="color: red;"><b>THÔNG TIN LUÂN CHUYỂN A</b></h6>
+            </div>
+            <table class="table table-bordered table-hover" id="table" width="100%" cellpadding="0">
+                <thead>
+                    <tr style="background-color: #f8f9fa;">
+                        <th class="text-center" width="120px"> Chức vụ </th>
+                        <th class="text-center" width="120px"> Họ và tên </th>
+                        <th class="text-center" width="120px"> Ghi chú</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @*<tr>
+                        <td>
+                            Tr/P Bộ phận<span style="color:red;">(*)</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; :
+                        </td>
+                        
+                        <td class="text-center">
+                            @Html.DropDownListFor(
+                                model => model.TPBP,
+                                new SelectList(
+                                    ViewBag.TPBPList as SelectList,
+                                    "Value",
+                                    "Text"
+                                ).Concat(
+                                    (ViewBag.TPPATMTList as SelectList).ToList()
+                                ),
+                                "----- Chọn TP BP/NM -----",
+                                new { @id = "TPBP", @class = "form-control" })
+                            @Html.ValidationMessageFor(model => model.TPAT, "", new { @class = "text-danger" })
+                        </td> 
+                        <td>
+                            <span style="margin-top: 8px"> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Ghi chú: Trưởng phó BP/NM<span style="color:red;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></span>
+                        </td>
+                    </tr>*@
+                    <tr>
+                        <td>
+                            Nhân viên P. ATMT<span style="color:red;">(*)</span>&nbsp;&nbsp;&nbsp; :
+                        </td>
+                        <td class="text-center">
+                            @Html.DropDownListFor(model => model.NVAT, ViewBag.NVATMTList as SelectList, "----- Chọn NV P. ATMT -----", new { @id = "NVAT", @class = "form-control" })
+                            @Html.ValidationMessageFor(model => model.NVAT, "", new { @class = "text-danger" })
+                        <td>
+                            <span class="text-center" style="margin-top: 8px"> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Ghi chú: Nhân viên quản lý cấp phát BHLĐ <span style="color:red;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></span>
+                        </td>
+                    </tr>
+                    @*<tr>
+                        <td>
+                            Tr/P P. ATMT<span style="color:red;">(*)</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; :
+                        </td>
+                        <td class="text-center">
+                            @Html.DropDownListFor(model => model.TPAT, ViewBag.TPPATMTList as SelectList, "----- Chọn TP P. ATMT -----", new { @id = "TPAT", @class = "form-control" })
+                            @Html.ValidationMessageFor(model => model.TPAT, "", new { @class = "text-danger" })
+                        <td>
+                            <span style="margin-top: 8px"> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Ghi chú: Trưởng phó P. ATMT<span style="color:red;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></span>
+                        </td>
+                    </tr>*@
+                </tbody>
+            </table>
+
+            &nbsp;
+            <div class="btn-margin-top text-center">
+                <input type="submit" value="Xác nhận" class="btn btn-success button_submit" />
+              
+            </div>
+        </div>
+    </div>
+}
+
+
+<script type="text/javascript">
+    $("#PhongBanID").chosen({
+        width: "100%"
+    });
+    $("#TenFile").chosen({
+        width: "100%"
+    });
+    $("#TPBP").chosen({
+        width: "100%"
+    });
+    $("#NVAT").chosen({
+        width: "100%"
+    });
+    $("#TPAT").chosen({
+        width: "100%"
+    });
+</script>
+
+
+

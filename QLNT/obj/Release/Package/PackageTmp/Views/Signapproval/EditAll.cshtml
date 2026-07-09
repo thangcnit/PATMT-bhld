@@ -1,0 +1,110 @@
+﻿
+@model QLNT.Models.Protection.FilenewstaffValidation
+
+@using (Html.BeginForm("EditALL", "Signapproval", FormMethod.Post, new { enctype = "multipart/form-data" }))
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(model => model.IDUpload)
+    <div class="modal-dialog" id="form">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 id="ModalTitle"></h5>
+                <a href="#" class="close" data-dismiss="modal">&times;</a>
+            </div>
+            <div class="modal-body">
+                <div class="form-row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="small mb-1">Từ ngày</label>
+                            @Html.TextBox("begind", null, new { @id = "begind", @type = "date", @class = "form-control" })
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="small mb-1">Đến ngày</label>
+                            @Html.TextBox("endd", null, new { @id = "endd", @type = "date", @class = "form-control" })
+                        </div>
+                    </div>
+                </div>
+                @if (Session["TK"] != null)
+                {
+                    QLNT.Models.NguoiDung user = ((QLNT.Models.NguoiDung)Session["TK"]);
+                    if (user.IDChucVu == 1)
+                    {
+                        <div class="form-row">
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label class="small mb-1">Tình trạng phê duyệt</label>
+                                    @Html.DropDownListFor(model => model.TPBP, ViewBag.TPBP as SelectList, "--Tình trạng phê duyệt--", new { @id = "TPBP", @class = "form-control" })
+                                    @Html.ValidationMessageFor(model => model.TPBP, "", new { @class = "text-danger" })
+                                </div>
+                            </div>
+                        </div>
+
+                    }
+                    else if (user.IDChucVu == 2)
+                    {
+                        <div class="form-row">
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label class="small mb-1">Tình trạng phê duyệt</label>
+                                    @Html.DropDownListFor(model => model.NVAT, ViewBag.NVAT as SelectList, "--Tình trạng phê duyệt--", new { @id = "NVAT", @class = "form-control" })
+                                    @Html.ValidationMessageFor(model => model.NVAT, "", new { @class = "text-danger" })
+                                </div>
+                            </div>
+                        </div>
+
+                    }
+                    else if (user.IDChucVu == 3)
+                    {
+                        <div class="form-row">
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label class="small mb-1">Tình trạng phê duyệt</label>
+                                    @Html.DropDownListFor(model => model.TPAT, ViewBag.TPAT as SelectList, "--Tình trạng phê duyệt--", new { @id = "TPAT", @class = "form-control" })
+                                    @Html.ValidationMessageFor(model => model.TPAT, "", new { @class = "text-danger" })
+                                </div>
+                            </div>
+                        </div>
+                    }
+                }
+                @*<div class="form-row">
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            <label class="small mb-1">Phòng Ban</label>
+                            @Html.DropDownListFor(model => model.PhongBanID, ViewBag.PBList as SelectList, "-- Bộ phận / Nhà máy --", new { @id = "PhongBanID", @class = "form-control" })
+                            @Html.ValidationMessageFor(model => model.PhongBanID, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+                </div>*@
+                &nbsp;
+                <div class="col-md-12" style="margin-left: 170px;">
+                    <input type="submit" value="Phê duyệt" class="btn btn-primary" id="btninsert" />
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+}
+<script type="text/javascript">
+    $("#PhongBanID").chosen({
+        width: "100%"
+    });
+    $("#TPBP").chosen({
+        width: "100%"
+    });
+    $("#NVAT").chosen({
+        width: "100%"
+    });
+    $("#TPAT").chosen({
+        width: "100%"
+    });
+
+</script>
+
+
+
+
+

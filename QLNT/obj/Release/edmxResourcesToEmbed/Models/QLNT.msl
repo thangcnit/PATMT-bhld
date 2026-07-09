@@ -1,0 +1,2240 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+  <EntityContainerMapping StorageEntityContainer="QLNhaThauModelStoreContainer" CdmEntityContainer="QLNhaThauEntities">
+    <EntitySetMapping Name="BHLD_T">
+      <EntityTypeMapping TypeName="QLNhaThauModel.BHLD_T">
+        <MappingFragment StoreEntitySet="BHLD_T">
+          <ScalarProperty Name="IDDBT_CT" ColumnName="IDDBT_CT" />
+          <ScalarProperty Name="DB_T_ID" ColumnName="DB_T_ID" />
+          <ScalarProperty Name="BHLDID" ColumnName="BHLDID" />
+          <ScalarProperty Name="Soluong" ColumnName="Soluong" />
+          <ScalarProperty Name="SizeID" ColumnName="SizeID" />
+          <ScalarProperty Name="GhiChu" ColumnName="GhiChu" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="BHLDBS">
+      <EntityTypeMapping TypeName="QLNhaThauModel.BHLDB">
+        <MappingFragment StoreEntitySet="BHLDBS">
+          <ScalarProperty Name="IDBHLDBS" ColumnName="IDBHLDBS" />
+          <ScalarProperty Name="BSID" ColumnName="BSID" />
+          <ScalarProperty Name="BHLDID" ColumnName="BHLDID" />
+          <ScalarProperty Name="Soluong" ColumnName="Soluong" />
+          <ScalarProperty Name="Size" ColumnName="Size" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="BHLDBSTHs">
+      <EntityTypeMapping TypeName="QLNhaThauModel.BHLDBSTH">
+        <MappingFragment StoreEntitySet="BHLDBSTH">
+          <ScalarProperty Name="IDBSTHCT" ColumnName="IDBSTHCT" />
+          <ScalarProperty Name="BSTHID" ColumnName="BSTHID" />
+          <ScalarProperty Name="BHLDID" ColumnName="BHLDID" />
+          <ScalarProperty Name="Soluong" ColumnName="Soluong" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="BHLDDKs">
+      <EntityTypeMapping TypeName="QLNhaThauModel.BHLDDK">
+        <MappingFragment StoreEntitySet="BHLDDK">
+          <ScalarProperty Name="IDBHLDDK" ColumnName="IDBHLDDK" />
+          <ScalarProperty Name="DBDKID" ColumnName="DBDKID" />
+          <ScalarProperty Name="BHLDID" ColumnName="BHLDID" />
+          <ScalarProperty Name="Soluong" ColumnName="Soluong" />
+          <ScalarProperty Name="Size" ColumnName="Size" />
+          <ScalarProperty Name="GhiChu" ColumnName="GhiChu" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="BHLDTHs">
+      <EntityTypeMapping TypeName="QLNhaThauModel.BHLDTH">
+        <MappingFragment StoreEntitySet="BHLDTH">
+          <ScalarProperty Name="IDBHLDTH" ColumnName="IDBHLDTH" />
+          <ScalarProperty Name="DBTHID" ColumnName="DBTHID" />
+          <ScalarProperty Name="BHLDID" ColumnName="BHLDID" />
+          <ScalarProperty Name="Soluong" ColumnName="Soluong" />
+          <ScalarProperty Name="GhiChu" ColumnName="GhiChu" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="BHLDTKs">
+      <EntityTypeMapping TypeName="QLNhaThauModel.BHLDTK">
+        <MappingFragment StoreEntitySet="BHLDTK">
+          <ScalarProperty Name="IDBHLDTK" ColumnName="IDBHLDTK" />
+          <ScalarProperty Name="DBTKID" ColumnName="DBTKID" />
+          <ScalarProperty Name="BHLDID" ColumnName="BHLDID" />
+          <ScalarProperty Name="Soluong" ColumnName="Soluong" />
+          <ScalarProperty Name="Size" ColumnName="Size" />
+          <ScalarProperty Name="GhiChu" ColumnName="GhiChu" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="BHLĐXuat">
+      <EntityTypeMapping TypeName="QLNhaThauModel.BHLĐXuat">
+        <MappingFragment StoreEntitySet="BHLĐXuat">
+          <ScalarProperty Name="GhiChu" ColumnName="GhiChu" />
+          <ScalarProperty Name="IDBHLDX" ColumnName="IDBHLDX" />
+          <ScalarProperty Name="BDNVID" ColumnName="BDNVID" />
+          <ScalarProperty Name="BHLDID" ColumnName="BHLDID" />
+          <ScalarProperty Name="Soluong" ColumnName="Soluong" />
+          <ScalarProperty Name="Size" ColumnName="Size" />
+          <ScalarProperty Name="ThuHoiTaiChe" ColumnName="ThuHoiTaiChe" />
+          <ScalarProperty Name="ThuHoiTieuHuy" ColumnName="ThuHoiTieuHuy" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ChucVus">
+      <EntityTypeMapping TypeName="QLNhaThauModel.ChucVu">
+        <MappingFragment StoreEntitySet="ChucVu">
+          <ScalarProperty Name="IDCV" ColumnName="IDCV" />
+          <ScalarProperty Name="TenCV" ColumnName="TenCV" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Congs">
+      <EntityTypeMapping TypeName="QLNhaThauModel.Cong">
+        <MappingFragment StoreEntitySet="Cong">
+          <ScalarProperty Name="IDCONG" ColumnName="IDCONG" />
+          <ScalarProperty Name="TenCong" ColumnName="TenCong" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="DinhBien_T">
+      <EntityTypeMapping TypeName="QLNhaThauModel.DinhBien_T">
+        <MappingFragment StoreEntitySet="DinhBien_T">
+          <ScalarProperty Name="IDDB_T" ColumnName="IDDB_T" />
+          <ScalarProperty Name="PhongBanID" ColumnName="PhongBanID" />
+          <ScalarProperty Name="PhanXuongID" ColumnName="PhanXuongID" />
+          <ScalarProperty Name="ToID" ColumnName="ToID" />
+          <ScalarProperty Name="NgayXuat" ColumnName="NgayXuat" />
+          <ScalarProperty Name="NgayThucNhan" ColumnName="NgayThucNhan" />
+          <ScalarProperty Name="TinhTrangID" ColumnName="TinhTrangID" />
+          <ScalarProperty Name="PheDuyetID" ColumnName="PheDuyetID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="DinhBienBHLDDKs">
+      <EntityTypeMapping TypeName="QLNhaThauModel.DinhBienBHLDDK">
+        <MappingFragment StoreEntitySet="DinhBienBHLDDK">
+          <ScalarProperty Name="IDDBDK" ColumnName="IDDBDK" />
+          <ScalarProperty Name="PhongBanID" ColumnName="PhongBanID" />
+          <ScalarProperty Name="ToLV" ColumnName="ToLV" />
+          <ScalarProperty Name="PhanXuong" ColumnName="PhanXuong" />
+          <ScalarProperty Name="ViTriLamViec" ColumnName="ViTriLamViec" />
+          <ScalarProperty Name="LoaiDBID" ColumnName="LoaiDBID" />
+          <ScalarProperty Name="PheDuyet_ID" ColumnName="PheDuyet_ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="DinhBienBHLDDKCTs">
+      <EntityTypeMapping TypeName="QLNhaThauModel.DinhBienBHLDDKCT">
+        <MappingFragment StoreEntitySet="DinhBienBHLDDKCT">
+          <ScalarProperty Name="IDDBDKCT" ColumnName="IDDBDKCT" />
+          <ScalarProperty Name="BHLDID" ColumnName="BHLDID" />
+          <ScalarProperty Name="DBDKID" ColumnName="DBDKID" />
+          <ScalarProperty Name="DVT" ColumnName="DVT" />
+          <ScalarProperty Name="SoLuong" ColumnName="SoLuong" />
+          <ScalarProperty Name="ThoiHan" ColumnName="ThoiHan" />
+          <ScalarProperty Name="GhiChu" ColumnName="GhiChu" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="DinhBienBHLDTHs">
+      <EntityTypeMapping TypeName="QLNhaThauModel.DinhBienBHLDTH">
+        <MappingFragment StoreEntitySet="DinhBienBHLDTH">
+          <ScalarProperty Name="IDDBTH" ColumnName="IDDBTH" />
+          <ScalarProperty Name="PhongBanID" ColumnName="PhongBanID" />
+          <ScalarProperty Name="ToVL" ColumnName="ToVL" />
+          <ScalarProperty Name="PhanXuong" ColumnName="PhanXuong" />
+          <ScalarProperty Name="ViTriLamViec" ColumnName="ViTriLamViec" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="DinhBienBHLDTHCTs">
+      <EntityTypeMapping TypeName="QLNhaThauModel.DinhBienBHLDTHCT">
+        <MappingFragment StoreEntitySet="DinhBienBHLDTHCT">
+          <ScalarProperty Name="IDDBTHCT" ColumnName="IDDBTHCT" />
+          <ScalarProperty Name="BHLDID" ColumnName="BHLDID" />
+          <ScalarProperty Name="DBTHID" ColumnName="DBTHID" />
+          <ScalarProperty Name="DVT" ColumnName="DVT" />
+          <ScalarProperty Name="SoLuong" ColumnName="SoLuong" />
+          <ScalarProperty Name="ThoiHan" ColumnName="ThoiHan" />
+          <ScalarProperty Name="GhiChu" ColumnName="GhiChu" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="DinhBienBS">
+      <EntityTypeMapping TypeName="QLNhaThauModel.DinhBienB">
+        <MappingFragment StoreEntitySet="DinhBienBS">
+          <ScalarProperty Name="IDBS" ColumnName="IDBS" />
+          <ScalarProperty Name="NhanSuID" ColumnName="NhanSuID" />
+          <ScalarProperty Name="PhongBanID" ColumnName="PhongBanID" />
+          <ScalarProperty Name="ToID" ColumnName="ToID" />
+          <ScalarProperty Name="VTLVID" ColumnName="VTLVID" />
+          <ScalarProperty Name="NgayXuat" ColumnName="NgayXuat" />
+          <ScalarProperty Name="TinhTrangID" ColumnName="TinhTrangID" />
+          <ScalarProperty Name="PheDuyetID" ColumnName="PheDuyetID" />
+          <ScalarProperty Name="NgayTN" ColumnName="NgayTN" />
+          <ScalarProperty Name="LoaiBSID" ColumnName="LoaiBSID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="DinhBienBSTHs">
+      <EntityTypeMapping TypeName="QLNhaThauModel.DinhBienBSTH">
+        <MappingFragment StoreEntitySet="DinhBienBSTH">
+          <ScalarProperty Name="IDBSTH" ColumnName="IDBSTH" />
+          <ScalarProperty Name="NhanSuID" ColumnName="NhanSuID" />
+          <ScalarProperty Name="PhongBanID" ColumnName="PhongBanID" />
+          <ScalarProperty Name="ToID" ColumnName="ToID" />
+          <ScalarProperty Name="VTLVID" ColumnName="VTLVID" />
+          <ScalarProperty Name="NgayXuat" ColumnName="NgayXuat" />
+          <ScalarProperty Name="TinhTrangID" ColumnName="TinhTrangID" />
+          <ScalarProperty Name="PheDuyetID" ColumnName="PheDuyetID" />
+          <ScalarProperty Name="NgayTN" ColumnName="NgayTN" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="DinhBienDKs">
+      <EntityTypeMapping TypeName="QLNhaThauModel.DinhBienDK">
+        <MappingFragment StoreEntitySet="DinhBienDK">
+          <ScalarProperty Name="IDDBDK" ColumnName="IDDBDK" />
+          <ScalarProperty Name="NhanSuID" ColumnName="NhanSuID" />
+          <ScalarProperty Name="PhongBanID" ColumnName="PhongBanID" />
+          <ScalarProperty Name="ToID" ColumnName="ToID" />
+          <ScalarProperty Name="VTLVID" ColumnName="VTLVID" />
+          <ScalarProperty Name="NgayXuat" ColumnName="NgayXuat" />
+          <ScalarProperty Name="TinhTrangID" ColumnName="TinhTrangID" />
+          <ScalarProperty Name="PheDuyetID" ColumnName="PheDuyetID" />
+          <ScalarProperty Name="NgayTN" ColumnName="NgayTN" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="DinhBienNVs">
+      <EntityTypeMapping TypeName="QLNhaThauModel.DinhBienNV">
+        <MappingFragment StoreEntitySet="DinhBienNV">
+          <ScalarProperty Name="IDBDNV" ColumnName="IDBDNV" />
+          <ScalarProperty Name="MaNV" ColumnName="MaNV" />
+          <ScalarProperty Name="HoTen" ColumnName="HoTen" />
+          <ScalarProperty Name="NgaySinh" ColumnName="NgaySinh" />
+          <ScalarProperty Name="PhongBanID" ColumnName="PhongBanID" />
+          <ScalarProperty Name="VTLVID" ColumnName="VTLVID" />
+          <ScalarProperty Name="NgayXuat" ColumnName="NgayXuat" />
+          <ScalarProperty Name="TinhTrangID" ColumnName="TinhTrangID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="DinhBienTHs">
+      <EntityTypeMapping TypeName="QLNhaThauModel.DinhBienTH">
+        <MappingFragment StoreEntitySet="DinhBienTH">
+          <ScalarProperty Name="IDDBTH" ColumnName="IDDBTH" />
+          <ScalarProperty Name="NhanSuID" ColumnName="NhanSuID" />
+          <ScalarProperty Name="PhongBanID" ColumnName="PhongBanID" />
+          <ScalarProperty Name="ToID" ColumnName="ToID" />
+          <ScalarProperty Name="VTLVID" ColumnName="VTLVID" />
+          <ScalarProperty Name="NgayXuat" ColumnName="NgayXuat" />
+          <ScalarProperty Name="TinhTrangID" ColumnName="TinhTrangID" />
+          <ScalarProperty Name="PheDuyetID" ColumnName="PheDuyetID" />
+          <ScalarProperty Name="NgayTN" ColumnName="NgayTN" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="DinhBienTKs">
+      <EntityTypeMapping TypeName="QLNhaThauModel.DinhBienTK">
+        <MappingFragment StoreEntitySet="DinhBienTK">
+          <ScalarProperty Name="IDDSTK" ColumnName="IDDSTK" />
+          <ScalarProperty Name="NhanSuID" ColumnName="NhanSuID" />
+          <ScalarProperty Name="PhongBanID" ColumnName="PhongBanID" />
+          <ScalarProperty Name="ToID" ColumnName="ToID" />
+          <ScalarProperty Name="VTLVID" ColumnName="VTLVID" />
+          <ScalarProperty Name="NgayXuat" ColumnName="NgayXuat" />
+          <ScalarProperty Name="TinhTrangID" ColumnName="TinhTrangID" />
+          <ScalarProperty Name="TinhTrangNĐ" ColumnName="TinhTrangNĐ" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="DKKhaches">
+      <EntityTypeMapping TypeName="QLNhaThauModel.DKKhach">
+        <MappingFragment StoreEntitySet="DKKhach">
+          <ScalarProperty Name="IDDangKyKH" ColumnName="IDDangKyKH" />
+          <ScalarProperty Name="NhaThauID" ColumnName="NhaThauID" />
+          <ScalarProperty Name="PhongBanID" ColumnName="PhongBanID" />
+          <ScalarProperty Name="LoaiKhachID" ColumnName="LoaiKhachID" />
+          <ScalarProperty Name="CongID" ColumnName="CongID" />
+          <ScalarProperty Name="HKTT" ColumnName="HKTT" />
+          <ScalarProperty Name="NguoiDaiDien" ColumnName="NguoiDaiDien" />
+          <ScalarProperty Name="BienSo" ColumnName="BienSo" />
+          <ScalarProperty Name="PhuongTien" ColumnName="PhuongTien" />
+          <ScalarProperty Name="NgayBL" ColumnName="NgayBL" />
+          <ScalarProperty Name="Ghi_Chu" ColumnName="Ghi Chu" />
+          <ScalarProperty Name="TinhTrang" ColumnName="TinhTrang" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="DKKhachCTs">
+      <EntityTypeMapping TypeName="QLNhaThauModel.DKKhachCT">
+        <MappingFragment StoreEntitySet="DKKhachCT">
+          <ScalarProperty Name="IDDKKCT" ColumnName="IDDKKCT" />
+          <ScalarProperty Name="DangKyKHID" ColumnName="DangKyKHID" />
+          <ScalarProperty Name="HoTen" ColumnName="HoTen" />
+          <ScalarProperty Name="CMNN" ColumnName="CMNN" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="DSKhaches">
+      <EntityTypeMapping TypeName="QLNhaThauModel.DSKhach">
+        <MappingFragment StoreEntitySet="DSKhach">
+          <ScalarProperty Name="IDKhach" ColumnName="IDKhach" />
+          <ScalarProperty Name="DangKyKHID" ColumnName="DangKyKHID" />
+          <ScalarProperty Name="CMND" ColumnName="CMND" />
+          <ScalarProperty Name="HoTen" ColumnName="HoTen" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="GiaHanHDs">
+      <EntityTypeMapping TypeName="QLNhaThauModel.GiaHanHD">
+        <MappingFragment StoreEntitySet="GiaHanHD">
+          <ScalarProperty Name="IDGHHD" ColumnName="IDGHHD" />
+          <ScalarProperty Name="HDID" ColumnName="HDID" />
+          <ScalarProperty Name="LyDo" ColumnName="LyDo" />
+          <ScalarProperty Name="NgayKetThuc" ColumnName="NgayKetThuc" />
+          <ScalarProperty Name="TinhTrang" ColumnName="TinhTrang" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="HopDongs">
+      <EntityTypeMapping TypeName="QLNhaThauModel.HopDong">
+        <MappingFragment StoreEntitySet="HopDong">
+          <ScalarProperty Name="IDHD" ColumnName="IDHD" />
+          <ScalarProperty Name="SoHD" ColumnName="SoHD" />
+          <ScalarProperty Name="TenHD" ColumnName="TenHD" />
+          <ScalarProperty Name="NguoiDaiDien" ColumnName="NguoiDaiDien" />
+          <ScalarProperty Name="NgayBD" ColumnName="NgayBD" />
+          <ScalarProperty Name="NgayKT" ColumnName="NgayKT" />
+          <ScalarProperty Name="GhiChu" ColumnName="GhiChu" />
+          <ScalarProperty Name="File" ColumnName="File" />
+          <ScalarProperty Name="NhaThauID" ColumnName="NhaThauID" />
+          <ScalarProperty Name="PhongBanID" ColumnName="PhongBanID" />
+          <ScalarProperty Name="PBCHNID" ColumnName="PBCHNID" />
+          <ScalarProperty Name="TinhTrang" ColumnName="TinhTrang" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="KeHoach_BHLD">
+      <EntityTypeMapping TypeName="QLNhaThauModel.KeHoach_BHLD">
+        <MappingFragment StoreEntitySet="KeHoach_BHLD">
+          <ScalarProperty Name="ID_KH" ColumnName="ID_KH" />
+          <ScalarProperty Name="THDDKCT_ID" ColumnName="THDDKCT_ID" />
+          <ScalarProperty Name="Lan1" ColumnName="Lan1" />
+          <ScalarProperty Name="Lan2" ColumnName="Lan2" />
+          <ScalarProperty Name="Lan3" ColumnName="Lan3" />
+          <ScalarProperty Name="Lan4" ColumnName="Lan4" />
+          <ScalarProperty Name="Lan5" ColumnName="Lan5" />
+          <ScalarProperty Name="Lan6" ColumnName="Lan6" />
+          <ScalarProperty Name="Lan7" ColumnName="Lan7" />
+          <ScalarProperty Name="Lan8" ColumnName="Lan8" />
+          <ScalarProperty Name="Lan9" ColumnName="Lan9" />
+          <ScalarProperty Name="Lan10" ColumnName="Lan10" />
+          <ScalarProperty Name="Lan11" ColumnName="Lan11" />
+          <ScalarProperty Name="Lan12" ColumnName="Lan12" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="KeQuaHocs">
+      <EntityTypeMapping TypeName="QLNhaThauModel.KeQuaHoc">
+        <MappingFragment StoreEntitySet="KeQuaHoc">
+          <ScalarProperty Name="IDKQHAT" ColumnName="IDKQHAT" />
+          <ScalarProperty Name="NhanVienNTID" ColumnName="NhanVienNTID" />
+          <ScalarProperty Name="HDID" ColumnName="HDID" />
+          <ScalarProperty Name="NhaThauID" ColumnName="NhaThauID" />
+          <ScalarProperty Name="NgayHoc" ColumnName="NgayHoc" />
+          <ScalarProperty Name="KetQua" ColumnName="KetQua" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="LoaiBHLDs">
+      <EntityTypeMapping TypeName="QLNhaThauModel.LoaiBHLD">
+        <MappingFragment StoreEntitySet="LoaiBHLD">
+          <ScalarProperty Name="IDBHLD" ColumnName="IDBHLD" />
+          <ScalarProperty Name="TenBHLD" ColumnName="TenBHLD" />
+          <ScalarProperty Name="DonViTinh" ColumnName="DonViTinh" />
+          <ScalarProperty Name="TBID" ColumnName="TBID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="LoaiBoSungs">
+      <EntityTypeMapping TypeName="QLNhaThauModel.LoaiBoSung">
+        <MappingFragment StoreEntitySet="LoaiBoSung">
+          <ScalarProperty Name="IDLoaiBS" ColumnName="IDLoaiBS" />
+          <ScalarProperty Name="TenLoai" ColumnName="TenLoai" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="LoaiCapPhats">
+      <EntityTypeMapping TypeName="QLNhaThauModel.LoaiCapPhat">
+        <MappingFragment StoreEntitySet="LoaiCapPhat">
+          <ScalarProperty Name="IDLCP" ColumnName="IDLCP" />
+          <ScalarProperty Name="TenLoai" ColumnName="TenLoai" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="LoaiTrangBis">
+      <EntityTypeMapping TypeName="QLNhaThauModel.LoaiTrangBi">
+        <MappingFragment StoreEntitySet="LoaiTrangBi">
+          <ScalarProperty Name="IDLTB" ColumnName="IDLTB" />
+          <ScalarProperty Name="TenLoai" ColumnName="TenLoai" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="MaVatTus">
+      <EntityTypeMapping TypeName="QLNhaThauModel.MaVatTu">
+        <MappingFragment StoreEntitySet="MaVatTu">
+          <ScalarProperty Name="IDVatTu" ColumnName="IDVatTu" />
+          <ScalarProperty Name="MaVatTu1" ColumnName="MaVatTu" />
+          <ScalarProperty Name="TenVatTu" ColumnName="TenVatTu" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="NghiViecs">
+      <EntityTypeMapping TypeName="QLNhaThauModel.NghiViec">
+        <MappingFragment StoreEntitySet="NghiViec">
+          <ScalarProperty Name="IDNV" ColumnName="IDNV" />
+          <ScalarProperty Name="NhanSuID" ColumnName="NhanSuID" />
+          <ScalarProperty Name="PhongBanID" ColumnName="PhongBanID" />
+          <ScalarProperty Name="VTLVID" ColumnName="VTLVID" />
+          <ScalarProperty Name="NgayNV" ColumnName="NgayNV" />
+          <ScalarProperty Name="GhiChu" ColumnName="GhiChu" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="NguoiDungs">
+      <EntityTypeMapping TypeName="QLNhaThauModel.NguoiDung">
+        <MappingFragment StoreEntitySet="NguoiDung">
+          <ScalarProperty Name="IDNguoiDung" ColumnName="IDNguoiDung" />
+          <ScalarProperty Name="TenDangNhap" ColumnName="TenDangNhap" />
+          <ScalarProperty Name="MatKhau" ColumnName="MatKhau" />
+          <ScalarProperty Name="NhanVienID" ColumnName="NhanVienID" />
+          <ScalarProperty Name="IDQuyen" ColumnName="IDQuyen" />
+          <ScalarProperty Name="IsLock" ColumnName="IsLock" />
+          <ScalarProperty Name="IDChucVu" ColumnName="IDChucVu" />
+          <ScalarProperty Name="BDAID" ColumnName="BDAID" />
+          <ScalarProperty Name="ChuKy" ColumnName="ChuKy" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="NhanViens">
+      <EntityTypeMapping TypeName="QLNhaThauModel.NhanVien">
+        <MappingFragment StoreEntitySet="NhanVien">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="MaNV" ColumnName="MaNV" />
+          <ScalarProperty Name="HoTen" ColumnName="HoTen" />
+          <ScalarProperty Name="HoTenKhongDau" ColumnName="HoTenKhongDau" />
+          <ScalarProperty Name="NgayCapNhat" ColumnName="NgayCapNhat" />
+          <ScalarProperty Name="DiaChi" ColumnName="DiaChi" />
+          <ScalarProperty Name="DienThoai" ColumnName="DienThoai" />
+          <ScalarProperty Name="NgayVaoLam" ColumnName="NgayVaoLam" />
+          <ScalarProperty Name="NgayNghiViec" ColumnName="NgayNghiViec" />
+          <ScalarProperty Name="IDPhongBan" ColumnName="IDPhongBan" />
+          <ScalarProperty Name="IDTinhTrangLV" ColumnName="IDTinhTrangLV" />
+          <ScalarProperty Name="IDViTri" ColumnName="IDViTri" />
+          <ScalarProperty Name="IDQuyen" ColumnName="IDQuyen" />
+          <ScalarProperty Name="CMND" ColumnName="CMND" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="NhanVienNTs">
+      <EntityTypeMapping TypeName="QLNhaThauModel.NhanVienNT">
+        <MappingFragment StoreEntitySet="NhanVienNT">
+          <ScalarProperty Name="IDNhanVienNT" ColumnName="IDNhanVienNT" />
+          <ScalarProperty Name="MaNV" ColumnName="MaNV" />
+          <ScalarProperty Name="SCMND" ColumnName="SCMND" />
+          <ScalarProperty Name="HoTen" ColumnName="HoTen" />
+          <ScalarProperty Name="NgaySinh" ColumnName="NgaySinh" />
+          <ScalarProperty Name="GioiTinh" ColumnName="GioiTinh" />
+          <ScalarProperty Name="QuocTich" ColumnName="QuocTich" />
+          <ScalarProperty Name="ChucVu" ColumnName="ChucVu" />
+          <ScalarProperty Name="NTID" ColumnName="NTID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="NhaThaus">
+      <EntityTypeMapping TypeName="QLNhaThauModel.NhaThau">
+        <MappingFragment StoreEntitySet="NhaThau">
+          <ScalarProperty Name="IDNhaThau" ColumnName="IDNhaThau" />
+          <ScalarProperty Name="MaNT" ColumnName="MaNT" />
+          <ScalarProperty Name="MST" ColumnName="MST" />
+          <ScalarProperty Name="Ten" ColumnName="Ten" />
+          <ScalarProperty Name="DiaChi" ColumnName="DiaChi" />
+          <ScalarProperty Name="DienThoai" ColumnName="DienThoai" />
+          <ScalarProperty Name="Email" ColumnName="Email" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="PCHNs">
+      <EntityTypeMapping TypeName="QLNhaThauModel.PCHN">
+        <MappingFragment StoreEntitySet="PCHN">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="TenVT" ColumnName="TenVT" />
+          <ScalarProperty Name="TenDai" ColumnName="TenDai" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="PCHN_HopDong">
+      <EntityTypeMapping TypeName="QLNhaThauModel.PCHN_HopDong">
+        <MappingFragment StoreEntitySet="PCHN_HopDong">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="PhongBanID" ColumnName="PhongBanID" />
+          <ScalarProperty Name="HopDongID" ColumnName="HopDongID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="PhanQuyens">
+      <EntityTypeMapping TypeName="QLNhaThauModel.PhanQuyen">
+        <MappingFragment StoreEntitySet="PhanQuyen">
+          <ScalarProperty Name="IDPhanQuyen" ColumnName="IDPhanQuyen" />
+          <ScalarProperty Name="NguoiDungID" ColumnName="NguoiDungID" />
+          <ScalarProperty Name="QuyenID" ColumnName="QuyenID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="PhanXuongTheoDinhBiens">
+      <EntityTypeMapping TypeName="QLNhaThauModel.PhanXuongTheoDinhBien">
+        <MappingFragment StoreEntitySet="PhanXuongTheoDinhBien">
+          <ScalarProperty Name="IDPX" ColumnName="IDPX" />
+          <ScalarProperty Name="TenPhanXuong" ColumnName="TenPhanXuong" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="PheDuyets">
+      <EntityTypeMapping TypeName="QLNhaThauModel.PheDuyet">
+        <MappingFragment StoreEntitySet="PheDuyet">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="NguoiDungID" ColumnName="NguoiDungID" />
+          <ScalarProperty Name="LoaiHSID" ColumnName="LoaiHSID" />
+          <ScalarProperty Name="NhaThauID" ColumnName="NhaThauID" />
+          <ScalarProperty Name="HoSoID" ColumnName="HoSoID" />
+          <ScalarProperty Name="Ngay" ColumnName="Ngay" />
+          <ScalarProperty Name="TinhTrang" ColumnName="TinhTrang" />
+          <ScalarProperty Name="GhiChu" ColumnName="GhiChu" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="PheDuyetBHLDs">
+      <EntityTypeMapping TypeName="QLNhaThauModel.PheDuyetBHLD">
+        <MappingFragment StoreEntitySet="PheDuyetBHLD">
+          <ScalarProperty Name="IDPD" ColumnName="IDPD" />
+          <ScalarProperty Name="NguoiDungID" ColumnName="NguoiDungID" />
+          <ScalarProperty Name="LoaiHSID" ColumnName="LoaiHSID" />
+          <ScalarProperty Name="DBBHLDID" ColumnName="DBBHLDID" />
+          <ScalarProperty Name="TinhTrang" ColumnName="TinhTrang" />
+          <ScalarProperty Name="CapPD" ColumnName="CapPD" />
+          <ScalarProperty Name="GhiChu" ColumnName="GhiChu" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="PheDuyetTHs">
+      <EntityTypeMapping TypeName="QLNhaThauModel.PheDuyetTH">
+        <MappingFragment StoreEntitySet="PheDuyetTH">
+          <ScalarProperty Name="IDPDTH" ColumnName="IDPDTH" />
+          <ScalarProperty Name="NguoiDungID" ColumnName="NguoiDungID" />
+          <ScalarProperty Name="LoaiHSID" ColumnName="LoaiHSID" />
+          <ScalarProperty Name="BHLDTHID" ColumnName="BHLDTHID" />
+          <ScalarProperty Name="TinhTrang" ColumnName="TinhTrang" />
+          <ScalarProperty Name="CapPD" ColumnName="CapPD" />
+          <ScalarProperty Name="GhiChu" ColumnName="GhiChu" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="PhongBans">
+      <EntityTypeMapping TypeName="QLNhaThauModel.PhongBan">
+        <MappingFragment StoreEntitySet="PhongBan">
+          <ScalarProperty Name="IDPhongBan" ColumnName="IDPhongBan" />
+          <ScalarProperty Name="TenPhongBan" ColumnName="TenPhongBan" />
+          <ScalarProperty Name="PCHN" ColumnName="PCHN" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Quyens">
+      <EntityTypeMapping TypeName="QLNhaThauModel.Quyen">
+        <MappingFragment StoreEntitySet="Quyen">
+          <ScalarProperty Name="IDQuyen" ColumnName="IDQuyen" />
+          <ScalarProperty Name="TenQuyen" ColumnName="TenQuyen" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Sizes">
+      <EntityTypeMapping TypeName="QLNhaThauModel.Size">
+        <MappingFragment StoreEntitySet="Size">
+          <ScalarProperty Name="IDSize" ColumnName="IDSize" />
+          <ScalarProperty Name="TenSize" ColumnName="TenSize" />
+          <ScalarProperty Name="TBID" ColumnName="TBID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ThoiHanBHLĐ_T">
+      <EntityTypeMapping TypeName="QLNhaThauModel.ThoiHanBHLĐ_T">
+        <MappingFragment StoreEntitySet="ThoiHanBHLĐ_T">
+          <ScalarProperty Name="IDTHT" ColumnName="IDTHT" />
+          <ScalarProperty Name="PhongBanID" ColumnName="PhongBanID" />
+          <ScalarProperty Name="PhanXuongID" ColumnName="PhanXuongID" />
+          <ScalarProperty Name="ToID" ColumnName="ToID" />
+          <ScalarProperty Name="PheDuyetID" ColumnName="PheDuyetID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ThoiHanBHLĐ_T_CT">
+      <EntityTypeMapping TypeName="QLNhaThauModel.ThoiHanBHLĐ_T_CT">
+        <MappingFragment StoreEntitySet="ThoiHanBHLĐ_T_CT">
+          <ScalarProperty Name="IDTHT_CT" ColumnName="IDTHT_CT" />
+          <ScalarProperty Name="THTID" ColumnName="THTID" />
+          <ScalarProperty Name="BHLDID" ColumnName="BHLDID" />
+          <ScalarProperty Name="ThoiHan" ColumnName="ThoiHan" />
+          <ScalarProperty Name="ThoiHanNT" ColumnName="ThoiHanNT" />
+          <ScalarProperty Name="ThoiHanNTT" ColumnName="ThoiHanNTT" />
+          <ScalarProperty Name="SoLuong" ColumnName="SoLuong" />
+          <ScalarProperty Name="SizeID" ColumnName="SizeID" />
+          <ScalarProperty Name="GhiChu" ColumnName="GhiChu" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ThoiHanBHLDDKs">
+      <EntityTypeMapping TypeName="QLNhaThauModel.ThoiHanBHLDDK">
+        <MappingFragment StoreEntitySet="ThoiHanBHLDDK">
+          <ScalarProperty Name="IDTHDK" ColumnName="IDTHDK" />
+          <ScalarProperty Name="NhanSuID" ColumnName="NhanSuID" />
+          <ScalarProperty Name="NgayNhanViec" ColumnName="NgayNhanViec" />
+          <ScalarProperty Name="DBDKID" ColumnName="DBDKID" />
+          <ScalarProperty Name="PhongBanID" ColumnName="PhongBanID" />
+          <ScalarProperty Name="PhanXuongID" ColumnName="PhanXuongID" />
+          <ScalarProperty Name="ToID" ColumnName="ToID" />
+          <ScalarProperty Name="VTLVID" ColumnName="VTLVID" />
+          <ScalarProperty Name="PheDuyetID" ColumnName="PheDuyetID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ThoiHanBHLDDKCTs">
+      <EntityTypeMapping TypeName="QLNhaThauModel.ThoiHanBHLDDKCT">
+        <MappingFragment StoreEntitySet="ThoiHanBHLDDKCT">
+          <ScalarProperty Name="ThoiGianCapNhat" ColumnName="ThoiGianCapNhat" />
+          <ScalarProperty Name="ThoiGianKhoiTao" ColumnName="ThoiGianKhoiTao" />
+          <ScalarProperty Name="IDTHDDKCT" ColumnName="IDTHDDKCT" />
+          <ScalarProperty Name="THDKID" ColumnName="THDKID" />
+          <ScalarProperty Name="BHLDID" ColumnName="BHLDID" />
+          <ScalarProperty Name="ThoiHan" ColumnName="ThoiHan" />
+          <ScalarProperty Name="NgayNV" ColumnName="NgayNV" />
+          <ScalarProperty Name="ThoiHanNTT" ColumnName="ThoiHanNTT" />
+          <ScalarProperty Name="SoLuong" ColumnName="SoLuong" />
+          <ScalarProperty Name="Size" ColumnName="Size" />
+          <ScalarProperty Name="IDSD" ColumnName="IDSD" />
+          <ScalarProperty Name="GhiChu" ColumnName="GhiChu" />
+          <ScalarProperty Name="SoLuongThuHoi" ColumnName="SoLuongThuHoi" />
+          <ScalarProperty Name="ThuHoiTaiChe" ColumnName="ThuHoiTaiChe" />
+          <ScalarProperty Name="ThuHoiTieuHuy" ColumnName="ThuHoiTieuHuy" />
+          <ScalarProperty Name="VatTuID" ColumnName="VatTuID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ThoiHanBHLDTHs">
+      <EntityTypeMapping TypeName="QLNhaThauModel.ThoiHanBHLDTH">
+        <MappingFragment StoreEntitySet="ThoiHanBHLDTH">
+          <ScalarProperty Name="IDTHTH" ColumnName="IDTHTH" />
+          <ScalarProperty Name="NhanSuID" ColumnName="NhanSuID" />
+          <ScalarProperty Name="NgayVaoLam" ColumnName="NgayVaoLam" />
+          <ScalarProperty Name="PhongBanID" ColumnName="PhongBanID" />
+          <ScalarProperty Name="ToID" ColumnName="ToID" />
+          <ScalarProperty Name="VTLVID" ColumnName="VTLVID" />
+          <ScalarProperty Name="PheDuyetID" ColumnName="PheDuyetID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ThoiHanBHLDTHCTs">
+      <EntityTypeMapping TypeName="QLNhaThauModel.ThoiHanBHLDTHCT">
+        <MappingFragment StoreEntitySet="ThoiHanBHLDTHCT">
+          <ScalarProperty Name="IDTHTHCT" ColumnName="IDTHTHCT" />
+          <ScalarProperty Name="THTHID" ColumnName="THTHID" />
+          <ScalarProperty Name="BHLDID" ColumnName="BHLDID" />
+          <ScalarProperty Name="ThoiHan" ColumnName="ThoiHan" />
+          <ScalarProperty Name="NgayNV" ColumnName="NgayNV" />
+          <ScalarProperty Name="ThoiHanNTT" ColumnName="ThoiHanNTT" />
+          <ScalarProperty Name="SoLuong" ColumnName="SoLuong" />
+          <ScalarProperty Name="IDSD" ColumnName="IDSD" />
+          <ScalarProperty Name="GhiChu" ColumnName="GhiChu" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ThuHoiBHLDs">
+      <EntityTypeMapping TypeName="QLNhaThauModel.ThuHoiBHLD">
+        <MappingFragment StoreEntitySet="ThuHoiBHLD">
+          <ScalarProperty Name="IDThuHoi" ColumnName="IDThuHoi" />
+          <ScalarProperty Name="NhanSuID" ColumnName="NhanSuID" />
+          <ScalarProperty Name="PhongBanID" ColumnName="PhongBanID" />
+          <ScalarProperty Name="VTLVID" ColumnName="VTLVID" />
+          <ScalarProperty Name="NgayTH" ColumnName="NgayTH" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ThuHoiBHLDCTs">
+      <EntityTypeMapping TypeName="QLNhaThauModel.ThuHoiBHLDCT">
+        <MappingFragment StoreEntitySet="ThuHoiBHLDCT">
+          <ScalarProperty Name="IDTHCT" ColumnName="IDTHCT" />
+          <ScalarProperty Name="ThuHoiID" ColumnName="ThuHoiID" />
+          <ScalarProperty Name="BHLDID" ColumnName="BHLDID" />
+          <ScalarProperty Name="SoLuong" ColumnName="SoLuong" />
+          <ScalarProperty Name="Size" ColumnName="Size" />
+          <ScalarProperty Name="TinhTrangID" ColumnName="TinhTrangID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="TinhTrangLVs">
+      <EntityTypeMapping TypeName="QLNhaThauModel.TinhTrangLV">
+        <MappingFragment StoreEntitySet="TinhTrangLV">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="TinhTrangLV1" ColumnName="TinhTrangLV" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="TinhTrangNBHLDs">
+      <EntityTypeMapping TypeName="QLNhaThauModel.TinhTrangNBHLD">
+        <MappingFragment StoreEntitySet="TinhTrangNBHLD">
+          <ScalarProperty Name="IDNBHLD" ColumnName="IDNBHLD" />
+          <ScalarProperty Name="TenTT" ColumnName="TenTT" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="TinhTrangSDs">
+      <EntityTypeMapping TypeName="QLNhaThauModel.TinhTrangSD">
+        <MappingFragment StoreEntitySet="TinhTrangSD">
+          <ScalarProperty Name="IDSD" ColumnName="IDSD" />
+          <ScalarProperty Name="Tentinhtrang" ColumnName="Tentinhtrang" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="TinhTrangTHs">
+      <EntityTypeMapping TypeName="QLNhaThauModel.TinhTrangTH">
+        <MappingFragment StoreEntitySet="TinhTrangTH">
+          <ScalarProperty Name="IDTTThuHoi" ColumnName="IDTTThuHoi" />
+          <ScalarProperty Name="TenTTThuHoi" ColumnName="TenTTThuHoi" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="TinhTrangTTs">
+      <EntityTypeMapping TypeName="QLNhaThauModel.TinhTrangTT">
+        <MappingFragment StoreEntitySet="TinhTrangTT">
+          <ScalarProperty Name="IDTTTT" ColumnName="IDTTTT" />
+          <ScalarProperty Name="TenTT" ColumnName="TenTT" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ToLamViecs">
+      <EntityTypeMapping TypeName="QLNhaThauModel.ToLamViec">
+        <MappingFragment StoreEntitySet="ToLamViec">
+          <ScalarProperty Name="IDTo" ColumnName="IDTo" />
+          <ScalarProperty Name="TenTo" ColumnName="TenTo" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ToTheoDinhBiens">
+      <EntityTypeMapping TypeName="QLNhaThauModel.ToTheoDinhBien">
+        <MappingFragment StoreEntitySet="ToTheoDinhBien">
+          <ScalarProperty Name="IDT" ColumnName="IDT" />
+          <ScalarProperty Name="TenTo" ColumnName="TenTo" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="TrangBiBHLDs">
+      <EntityTypeMapping TypeName="QLNhaThauModel.TrangBiBHLD">
+        <MappingFragment StoreEntitySet="TrangBiBHLD">
+          <ScalarProperty Name="IDLBHLD" ColumnName="IDLBHLD" />
+          <ScalarProperty Name="TenLoai" ColumnName="TenLoai" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="TrangBiDKs">
+      <EntityTypeMapping TypeName="QLNhaThauModel.TrangBiDK">
+        <MappingFragment StoreEntitySet="TrangBiDK">
+          <ScalarProperty Name="ThoiGianCapNhat" ColumnName="ThoiGianCapNhat" />
+          <ScalarProperty Name="ThoiGianKhoiTao" ColumnName="ThoiGianKhoiTao" />
+          <ScalarProperty Name="IDTBDK" ColumnName="IDTBDK" />
+          <ScalarProperty Name="TenTrangBi" ColumnName="TenTrangBi" />
+          <ScalarProperty Name="DonViTinh" ColumnName="DonViTinh" />
+          <ScalarProperty Name="TBID" ColumnName="TBID" />
+          <ScalarProperty Name="LoaiSize" ColumnName="LoaiSize" />
+          <ScalarProperty Name="Loai_ThuHoi" ColumnName="Loai_ThuHoi" />
+          <ScalarProperty Name="GiaTien" ColumnName="GiaTien" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="TrangBiTHs">
+      <EntityTypeMapping TypeName="QLNhaThauModel.TrangBiTH">
+        <MappingFragment StoreEntitySet="TrangBiTH">
+          <ScalarProperty Name="IDTBTH" ColumnName="IDTBTH" />
+          <ScalarProperty Name="TenTrangBi" ColumnName="TenTrangBi" />
+          <ScalarProperty Name="DonViTinh" ColumnName="DonViTinh" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="TTLVs">
+      <EntityTypeMapping TypeName="QLNhaThauModel.TTLV">
+        <MappingFragment StoreEntitySet="TTLV">
+          <ScalarProperty Name="IDTTLV" ColumnName="IDTTLV" />
+          <ScalarProperty Name="TenTTLV" ColumnName="TenTTLV" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Uploads">
+      <EntityTypeMapping TypeName="QLNhaThauModel.Upload">
+        <MappingFragment StoreEntitySet="Upload">
+          <ScalarProperty Name="IDUpload" ColumnName="IDUpload" />
+          <ScalarProperty Name="PhongBanID" ColumnName="PhongBanID" />
+          <ScalarProperty Name="NhanVien_TK" ColumnName="NhanVien_TK" />
+          <ScalarProperty Name="TenFile" ColumnName="TenFile" />
+          <ScalarProperty Name="FilePath" ColumnName="FilePath" />
+          <ScalarProperty Name="NgayTK" ColumnName="NgayTK" />
+          <ScalarProperty Name="GhiChu" ColumnName="GhiChu" />
+          <ScalarProperty Name="TPBP" ColumnName="TPBP" />
+          <ScalarProperty Name="TKTPBP" ColumnName="TKTPBP" />
+          <ScalarProperty Name="NgayKDBP" ColumnName="NgayKDBP" />
+          <ScalarProperty Name="NVAT" ColumnName="NVAT" />
+          <ScalarProperty Name="TKNVAT" ColumnName="TKNVAT" />
+          <ScalarProperty Name="NgayKDNVAT" ColumnName="NgayKDNVAT" />
+          <ScalarProperty Name="TPAT" ColumnName="TPAT" />
+          <ScalarProperty Name="TKTPAT" ColumnName="TKTPAT" />
+          <ScalarProperty Name="NgayKDTPAT" ColumnName="NgayKDTPAT" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="UploadDurations">
+      <EntityTypeMapping TypeName="QLNhaThauModel.UploadDuration">
+        <MappingFragment StoreEntitySet="UploadDuration">
+          <ScalarProperty Name="IDUploadDuration" ColumnName="IDUploadDuration" />
+          <ScalarProperty Name="PhongBanID" ColumnName="PhongBanID" />
+          <ScalarProperty Name="TenFile" ColumnName="TenFile" />
+          <ScalarProperty Name="FilePath" ColumnName="FilePath" />
+          <ScalarProperty Name="NgayTK" ColumnName="NgayTK" />
+          <ScalarProperty Name="GhiChu" ColumnName="GhiChu" />
+          <ScalarProperty Name="TPBP" ColumnName="TPBP" />
+          <ScalarProperty Name="TKTPBP" ColumnName="TKTPBP" />
+          <ScalarProperty Name="NgayKDBP" ColumnName="NgayKDBP" />
+          <ScalarProperty Name="NVAT" ColumnName="NVAT" />
+          <ScalarProperty Name="TKNVAT" ColumnName="TKNVAT" />
+          <ScalarProperty Name="NgayKDNVAT" ColumnName="NgayKDNVAT" />
+          <ScalarProperty Name="TPAT" ColumnName="TPAT" />
+          <ScalarProperty Name="TKTPAT" ColumnName="TKTPAT" />
+          <ScalarProperty Name="NgayKDTPAT" ColumnName="NgayKDTPAT" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="VanBans">
+      <EntityTypeMapping TypeName="QLNhaThauModel.VanBan">
+        <MappingFragment StoreEntitySet="VanBan">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="NoiDungVB" ColumnName="NoiDungVB" />
+          <ScalarProperty Name="DoKhan" ColumnName="DoKhan" />
+          <ScalarProperty Name="HinhThucVB" ColumnName="HinhThucVB" />
+          <ScalarProperty Name="NguoiKy" ColumnName="NguoiKy" />
+          <ScalarProperty Name="TinhTrangXL" ColumnName="TinhTrangXL" />
+          <ScalarProperty Name="DonViTK" ColumnName="DonViTK" />
+          <ScalarProperty Name="NgayNhan" ColumnName="NgayNhan" />
+          <ScalarProperty Name="File" ColumnName="File" />
+          <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+          <ScalarProperty Name="UpdateDate" ColumnName="UpdateDate" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ViPhams">
+      <EntityTypeMapping TypeName="QLNhaThauModel.ViPham">
+        <MappingFragment StoreEntitySet="ViPham">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="NhanVienNTID" ColumnName="NhanVienNTID" />
+          <ScalarProperty Name="NhaThauID" ColumnName="NhaThauID" />
+          <ScalarProperty Name="HopDongID" ColumnName="HopDongID" />
+          <ScalarProperty Name="NoiDungVP" ColumnName="NoiDungVP" />
+          <ScalarProperty Name="NgayVP" ColumnName="NgayVP" />
+          <ScalarProperty Name="MucVP" ColumnName="MucVP" />
+          <ScalarProperty Name="TSVP" ColumnName="TSVP" />
+          <ScalarProperty Name="TtThe" ColumnName="TtThe" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Vitris">
+      <EntityTypeMapping TypeName="QLNhaThauModel.Vitri">
+        <MappingFragment StoreEntitySet="Vitri">
+          <ScalarProperty Name="IDViTri" ColumnName="IDViTri" />
+          <ScalarProperty Name="TenViTri" ColumnName="TenViTri" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ViTriLamViecs">
+      <EntityTypeMapping TypeName="QLNhaThauModel.ViTriLamViec">
+        <MappingFragment StoreEntitySet="ViTriLamViec">
+          <ScalarProperty Name="IDViTri" ColumnName="IDViTri" />
+          <ScalarProperty Name="TenViTri" ColumnName="TenViTri" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ViTriTheoDinhBiens">
+      <EntityTypeMapping TypeName="QLNhaThauModel.ViTriTheoDinhBien">
+        <MappingFragment StoreEntitySet="ViTriTheoDinhBien">
+          <ScalarProperty Name="IDVT" ColumnName="IDVT" />
+          <ScalarProperty Name="TenViTri" ColumnName="TenViTri" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="TinhTrangTrinhKies">
+      <EntityTypeMapping TypeName="QLNhaThauModel.TinhTrangTrinhKy">
+        <MappingFragment StoreEntitySet="TinhTrangTrinhKy">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="TinhTrang" ColumnName="TinhTrang" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <FunctionImportMapping FunctionImportName="BHLD_T_delete" FunctionName="QLNhaThauModel.Store.BHLD_T_delete" />
+    <FunctionImportMapping FunctionImportName="BHLD_T_insert" FunctionName="QLNhaThauModel.Store.BHLD_T_insert" />
+    <FunctionImportMapping FunctionImportName="BHLD_T_update" FunctionName="QLNhaThauModel.Store.BHLD_T_update" />
+    <FunctionImportMapping FunctionImportName="BHLDBS_delete" FunctionName="QLNhaThauModel.Store.BHLDBS_delete" />
+    <FunctionImportMapping FunctionImportName="BHLDBS_deleteAll" FunctionName="QLNhaThauModel.Store.BHLDBS_deleteAll" />
+    <FunctionImportMapping FunctionImportName="BHLDBS_insert" FunctionName="QLNhaThauModel.Store.BHLDBS_insert" />
+    <FunctionImportMapping FunctionImportName="BHLDBS_insertDS" FunctionName="QLNhaThauModel.Store.BHLDBS_insertDS" />
+    <FunctionImportMapping FunctionImportName="BHLDBS_searchByID" FunctionName="QLNhaThauModel.Store.BHLDBS_searchByID">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="QLNhaThauModel.BHLDBS_searchByID_Result">
+          <ScalarProperty Name="IDBHLDBS" ColumnName="IDBHLDBS" />
+          <ScalarProperty Name="BSID" ColumnName="BSID" />
+          <ScalarProperty Name="BHLDID" ColumnName="BHLDID" />
+          <ScalarProperty Name="Soluong" ColumnName="Soluong" />
+          <ScalarProperty Name="Size" ColumnName="Size" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="BHLDBS_update" FunctionName="QLNhaThauModel.Store.BHLDBS_update" />
+    <FunctionImportMapping FunctionImportName="BHLDBSTH_delete" FunctionName="QLNhaThauModel.Store.BHLDBSTH_delete" />
+    <FunctionImportMapping FunctionImportName="BHLDBSTH_insertDS" FunctionName="QLNhaThauModel.Store.BHLDBSTH_insertDS" />
+    <FunctionImportMapping FunctionImportName="BHLDDK_delete" FunctionName="QLNhaThauModel.Store.BHLDDK_delete" />
+    <FunctionImportMapping FunctionImportName="BHLDDK_deleteAll" FunctionName="QLNhaThauModel.Store.BHLDDK_deleteAll" />
+    <FunctionImportMapping FunctionImportName="BHLDDK_insert" FunctionName="QLNhaThauModel.Store.BHLDDK_insert" />
+    <FunctionImportMapping FunctionImportName="BHLDDK_insertDS" FunctionName="QLNhaThauModel.Store.BHLDDK_insertDS" />
+    <FunctionImportMapping FunctionImportName="BHLDDK_searchByID" FunctionName="QLNhaThauModel.Store.BHLDDK_searchByID">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="QLNhaThauModel.BHLDDK_searchByID_Result">
+          <ScalarProperty Name="IDBHLDDK" ColumnName="IDBHLDDK" />
+          <ScalarProperty Name="DBDKID" ColumnName="DBDKID" />
+          <ScalarProperty Name="BHLDID" ColumnName="BHLDID" />
+          <ScalarProperty Name="Soluong" ColumnName="Soluong" />
+          <ScalarProperty Name="Size" ColumnName="Size" />
+          <ScalarProperty Name="GhiChu" ColumnName="GhiChu" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="BHLDDK_update" FunctionName="QLNhaThauModel.Store.BHLDDK_update" />
+    <FunctionImportMapping FunctionImportName="BHLDDK_upload" FunctionName="QLNhaThauModel.Store.BHLDDK_upload" />
+    <FunctionImportMapping FunctionImportName="BHLDTH_delete" FunctionName="QLNhaThauModel.Store.BHLDTH_delete" />
+    <FunctionImportMapping FunctionImportName="BHLDTH_deleteAll" FunctionName="QLNhaThauModel.Store.BHLDTH_deleteAll" />
+    <FunctionImportMapping FunctionImportName="BHLDTH_insert" FunctionName="QLNhaThauModel.Store.BHLDTH_insert" />
+    <FunctionImportMapping FunctionImportName="BHLDTH_insertDS" FunctionName="QLNhaThauModel.Store.BHLDTH_insertDS" />
+    <FunctionImportMapping FunctionImportName="BHLDTH_searchByID" FunctionName="QLNhaThauModel.Store.BHLDTH_searchByID">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="QLNhaThauModel.BHLDTH_searchByID_Result">
+          <ScalarProperty Name="IDBHLDTH" ColumnName="IDBHLDTH" />
+          <ScalarProperty Name="DBTHID" ColumnName="DBTHID" />
+          <ScalarProperty Name="BHLDID" ColumnName="BHLDID" />
+          <ScalarProperty Name="Soluong" ColumnName="Soluong" />
+          <ScalarProperty Name="GhiChu" ColumnName="GhiChu" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="BHLDTH_update" FunctionName="QLNhaThauModel.Store.BHLDTH_update" />
+    <FunctionImportMapping FunctionImportName="BHLDTH_upload" FunctionName="QLNhaThauModel.Store.BHLDTH_upload" />
+    <FunctionImportMapping FunctionImportName="BHLDTK_delete" FunctionName="QLNhaThauModel.Store.BHLDTK_delete" />
+    <FunctionImportMapping FunctionImportName="BHLDTK_insert" FunctionName="QLNhaThauModel.Store.BHLDTK_insert" />
+    <FunctionImportMapping FunctionImportName="BHLDTK_update" FunctionName="QLNhaThauModel.Store.BHLDTK_update" />
+    <FunctionImportMapping FunctionImportName="BHLDTK_upload" FunctionName="QLNhaThauModel.Store.BHLDTK_upload" />
+    <FunctionImportMapping FunctionImportName="BHLĐXuat_delete" FunctionName="QLNhaThauModel.Store.BHLĐXuat_delete" />
+    <FunctionImportMapping FunctionImportName="BHLĐXuat_deleteAll" FunctionName="QLNhaThauModel.Store.BHLĐXuat_deleteAll" />
+    <FunctionImportMapping FunctionImportName="BHLĐXuat_insert" FunctionName="QLNhaThauModel.Store.BHLĐXuat_insert" />
+    <FunctionImportMapping FunctionImportName="BHLĐXuat_InsertDS" FunctionName="QLNhaThauModel.Store.BHLĐXuat_InsertDS" />
+    <FunctionImportMapping FunctionImportName="BHLĐXuat_searchByID" FunctionName="QLNhaThauModel.Store.BHLĐXuat_searchByID">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="QLNhaThauModel.BHLĐXuat_searchByID_Result">
+          <ScalarProperty Name="IDBHLDX" ColumnName="IDBHLDX" />
+          <ScalarProperty Name="BDNVID" ColumnName="BDNVID" />
+          <ScalarProperty Name="BHLDID" ColumnName="BHLDID" />
+          <ScalarProperty Name="Soluong" ColumnName="Soluong" />
+          <ScalarProperty Name="Size" ColumnName="Size" />
+          <ScalarProperty Name="ThuHoiTaiChe" ColumnName="ThuHoiTaiChe" />
+          <ScalarProperty Name="ThuHoiTieuHuy" ColumnName="ThuHoiTieuHuy" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="BHLĐXuat_update" FunctionName="QLNhaThauModel.Store.BHLĐXuat_update" />
+    <FunctionImportMapping FunctionImportName="BHLĐXuat_UpdateTH" FunctionName="QLNhaThauModel.Store.BHLĐXuat_UpdateTH" />
+    <FunctionImportMapping FunctionImportName="Card_Delete" FunctionName="QLNhaThauModel.Store.Card_Delete" />
+    <FunctionImportMapping FunctionImportName="Card_insert" FunctionName="QLNhaThauModel.Store.Card_insert" />
+    <FunctionImportMapping FunctionImportName="Card_SearchByID" FunctionName="QLNhaThauModel.Store.Card_SearchByID" />
+    <FunctionImportMapping FunctionImportName="Card_select" FunctionName="QLNhaThauModel.Store.Card_select" />
+    <FunctionImportMapping FunctionImportName="Card_update" FunctionName="QLNhaThauModel.Store.Card_update" />
+    <FunctionImportMapping FunctionImportName="CardNhanVien_delete" FunctionName="QLNhaThauModel.Store.CardNhanVien_delete" />
+    <FunctionImportMapping FunctionImportName="CardNhanVien_insert" FunctionName="QLNhaThauModel.Store.CardNhanVien_insert" />
+    <FunctionImportMapping FunctionImportName="CardNhanVien_searchByID" FunctionName="QLNhaThauModel.Store.CardNhanVien_searchByID" />
+    <FunctionImportMapping FunctionImportName="CardNhanVien_select" FunctionName="QLNhaThauModel.Store.CardNhanVien_select" />
+    <FunctionImportMapping FunctionImportName="CardNhanVien_update" FunctionName="QLNhaThauModel.Store.CardNhanVien_update" />
+    <FunctionImportMapping FunctionImportName="Cong_delete" FunctionName="QLNhaThauModel.Store.Cong_delete" />
+    <FunctionImportMapping FunctionImportName="Cong_insert" FunctionName="QLNhaThauModel.Store.Cong_insert" />
+    <FunctionImportMapping FunctionImportName="Cong_SearchByID" FunctionName="QLNhaThauModel.Store.Cong_SearchByID">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="QLNhaThauModel.Cong_SearchByID_Result">
+          <ScalarProperty Name="IDCONG" ColumnName="IDCONG" />
+          <ScalarProperty Name="TenCong" ColumnName="TenCong" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="Cong_Select" FunctionName="QLNhaThauModel.Store.Cong_Select">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="QLNhaThauModel.Cong_Select_Result">
+          <ScalarProperty Name="IDCong" ColumnName="IDCong" />
+          <ScalarProperty Name="TenCong" ColumnName="TenCong" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="Cong_update" FunctionName="QLNhaThauModel.Store.Cong_update" />
+    <FunctionImportMapping FunctionImportName="DangKyHAT_insert" FunctionName="QLNhaThauModel.Store.DangKyHAT_insert" />
+    <FunctionImportMapping FunctionImportName="DangKyHAT_Select" FunctionName="QLNhaThauModel.Store.DangKyHAT_Select" />
+    <FunctionImportMapping FunctionImportName="DanhSachHAT_Insert" FunctionName="QLNhaThauModel.Store.DanhSachHAT_Insert" />
+    <FunctionImportMapping FunctionImportName="Delete_PhanQyen" FunctionName="QLNhaThauModel.Store.Delete_PhanQyen" />
+    <FunctionImportMapping FunctionImportName="DinhBien_T_delete" FunctionName="QLNhaThauModel.Store.DinhBien_T_delete" />
+    <FunctionImportMapping FunctionImportName="DinhBien_T_insert" FunctionName="QLNhaThauModel.Store.DinhBien_T_insert" />
+    <FunctionImportMapping FunctionImportName="DinhBien_T_insertDS" FunctionName="QLNhaThauModel.Store.DinhBien_T_insertDS" />
+    <FunctionImportMapping FunctionImportName="DinhBien_T_save" FunctionName="QLNhaThauModel.Store.DinhBien_T_save" />
+    <FunctionImportMapping FunctionImportName="DinhBien_T_saveALLds" FunctionName="QLNhaThauModel.Store.DinhBien_T_saveALLds" />
+    <FunctionImportMapping FunctionImportName="DinhBien_T_update" FunctionName="QLNhaThauModel.Store.DinhBien_T_update" />
+    <FunctionImportMapping FunctionImportName="DinhBienBHLDDK_delete" FunctionName="QLNhaThauModel.Store.DinhBienBHLDDK_delete" />
+    <FunctionImportMapping FunctionImportName="DinhBienBHLDDK_insert" FunctionName="QLNhaThauModel.Store.DinhBienBHLDDK_insert" />
+    <FunctionImportMapping FunctionImportName="DinhBienBHLDDK_insertDS" FunctionName="QLNhaThauModel.Store.DinhBienBHLDDK_insertDS" />
+    <FunctionImportMapping FunctionImportName="DinhBienBHLDDK_PheDuyet" FunctionName="QLNhaThauModel.Store.DinhBienBHLDDK_PheDuyet" />
+    <FunctionImportMapping FunctionImportName="DinhBienBHLDDK_searchByID" FunctionName="QLNhaThauModel.Store.DinhBienBHLDDK_searchByID">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="QLNhaThauModel.DinhBienBHLDDK_searchByID_Result">
+          <ScalarProperty Name="IDDBDK" ColumnName="IDDBDK" />
+          <ScalarProperty Name="PhongBanID" ColumnName="PhongBanID" />
+          <ScalarProperty Name="ToLV" ColumnName="ToLV" />
+          <ScalarProperty Name="PhanXuong" ColumnName="PhanXuong" />
+          <ScalarProperty Name="ViTriLamViec" ColumnName="ViTriLamViec" />
+          <ScalarProperty Name="LoaiDBID" ColumnName="LoaiDBID" />
+          <ScalarProperty Name="PheDuyet_ID" ColumnName="PheDuyet_ID" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="DinhBienBHLDDK_update" FunctionName="QLNhaThauModel.Store.DinhBienBHLDDK_update" />
+    <FunctionImportMapping FunctionImportName="DinhBienBHLDDKCT_delete" FunctionName="QLNhaThauModel.Store.DinhBienBHLDDKCT_delete" />
+    <FunctionImportMapping FunctionImportName="DinhBienBHLDDKCT_deleteAll" FunctionName="QLNhaThauModel.Store.DinhBienBHLDDKCT_deleteAll" />
+    <FunctionImportMapping FunctionImportName="DinhBienBHLDDKCT_insert" FunctionName="QLNhaThauModel.Store.DinhBienBHLDDKCT_insert" />
+    <FunctionImportMapping FunctionImportName="DinhBienBHLDDKCT_Insert_BP_NM" FunctionName="QLNhaThauModel.Store.DinhBienBHLDDKCT_Insert_BP_NM" />
+    <FunctionImportMapping FunctionImportName="DinhBienBHLDDKCT_insertDS" FunctionName="QLNhaThauModel.Store.DinhBienBHLDDKCT_insertDS" />
+    <FunctionImportMapping FunctionImportName="DinhBienBHLDDKCT_update" FunctionName="QLNhaThauModel.Store.DinhBienBHLDDKCT_update" />
+    <FunctionImportMapping FunctionImportName="DinhBienBHLDTH_delete" FunctionName="QLNhaThauModel.Store.DinhBienBHLDTH_delete" />
+    <FunctionImportMapping FunctionImportName="DinhBienBHLDTH_insert" FunctionName="QLNhaThauModel.Store.DinhBienBHLDTH_insert" />
+    <FunctionImportMapping FunctionImportName="DinhBienBHLDTH_insertDS" FunctionName="QLNhaThauModel.Store.DinhBienBHLDTH_insertDS" />
+    <FunctionImportMapping FunctionImportName="DinhBienBHLDTH_searchByID" FunctionName="QLNhaThauModel.Store.DinhBienBHLDTH_searchByID">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="QLNhaThauModel.DinhBienBHLDTH_searchByID_Result">
+          <ScalarProperty Name="IDDBTH" ColumnName="IDDBTH" />
+          <ScalarProperty Name="PhongBanID" ColumnName="PhongBanID" />
+          <ScalarProperty Name="ToVL" ColumnName="ToVL" />
+          <ScalarProperty Name="PhanXuong" ColumnName="PhanXuong" />
+          <ScalarProperty Name="ViTriLamViec" ColumnName="ViTriLamViec" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="DinhBienBHLDTH_update" FunctionName="QLNhaThauModel.Store.DinhBienBHLDTH_update" />
+    <FunctionImportMapping FunctionImportName="DinhBienBHLDTHCT_delete" FunctionName="QLNhaThauModel.Store.DinhBienBHLDTHCT_delete" />
+    <FunctionImportMapping FunctionImportName="DinhBienBHLDTHCT_deleteAll" FunctionName="QLNhaThauModel.Store.DinhBienBHLDTHCT_deleteAll" />
+    <FunctionImportMapping FunctionImportName="DinhBienBHLDTHCT_insert" FunctionName="QLNhaThauModel.Store.DinhBienBHLDTHCT_insert" />
+    <FunctionImportMapping FunctionImportName="DinhBienBHLDTHCT_insertDS" FunctionName="QLNhaThauModel.Store.DinhBienBHLDTHCT_insertDS" />
+    <FunctionImportMapping FunctionImportName="DinhBienBHLDTHCT_searchByID" FunctionName="QLNhaThauModel.Store.DinhBienBHLDTHCT_searchByID">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="QLNhaThauModel.DinhBienBHLDTHCT_searchByID_Result">
+          <ScalarProperty Name="IDDBTHCT" ColumnName="IDDBTHCT" />
+          <ScalarProperty Name="BHLDID" ColumnName="BHLDID" />
+          <ScalarProperty Name="DBTHID" ColumnName="DBTHID" />
+          <ScalarProperty Name="DVT" ColumnName="DVT" />
+          <ScalarProperty Name="SoLuong" ColumnName="SoLuong" />
+          <ScalarProperty Name="ThoiHan" ColumnName="ThoiHan" />
+          <ScalarProperty Name="GhiChu" ColumnName="GhiChu" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="DinhBienBHLDTHCT_update" FunctionName="QLNhaThauModel.Store.DinhBienBHLDTHCT_update" />
+    <FunctionImportMapping FunctionImportName="DinhBienBS_delete" FunctionName="QLNhaThauModel.Store.DinhBienBS_delete" />
+    <FunctionImportMapping FunctionImportName="DinhBienBS_insert" FunctionName="QLNhaThauModel.Store.DinhBienBS_insert" />
+    <FunctionImportMapping FunctionImportName="DinhBienBS_insertDS" FunctionName="QLNhaThauModel.Store.DinhBienBS_insertDS" />
+    <FunctionImportMapping FunctionImportName="DinhBienBS_save" FunctionName="QLNhaThauModel.Store.DinhBienBS_save" />
+    <FunctionImportMapping FunctionImportName="DinhBienBS_saveALL" FunctionName="QLNhaThauModel.Store.DinhBienBS_saveALL" />
+    <FunctionImportMapping FunctionImportName="DinhBienBS_saveALLds" FunctionName="QLNhaThauModel.Store.DinhBienBS_saveALLds" />
+    <FunctionImportMapping FunctionImportName="DinhBienBS_Saveds" FunctionName="QLNhaThauModel.Store.DinhBienBS_Saveds" />
+    <FunctionImportMapping FunctionImportName="DinhBienBS_searchByID" FunctionName="QLNhaThauModel.Store.DinhBienBS_searchByID">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="QLNhaThauModel.DinhBienBS_searchByID_Result">
+          <ScalarProperty Name="IDBS" ColumnName="IDBS" />
+          <ScalarProperty Name="NhanSuID" ColumnName="NhanSuID" />
+          <ScalarProperty Name="PhongBanID" ColumnName="PhongBanID" />
+          <ScalarProperty Name="ToID" ColumnName="ToID" />
+          <ScalarProperty Name="VTLVID" ColumnName="VTLVID" />
+          <ScalarProperty Name="NgayXuat" ColumnName="NgayXuat" />
+          <ScalarProperty Name="TinhTrangID" ColumnName="TinhTrangID" />
+          <ScalarProperty Name="PheDuyetID" ColumnName="PheDuyetID" />
+          <ScalarProperty Name="NgayTN" ColumnName="NgayTN" />
+          <ScalarProperty Name="LoaiBSID" ColumnName="LoaiBSID" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="DinhBienBS_update" FunctionName="QLNhaThauModel.Store.DinhBienBS_update" />
+    <FunctionImportMapping FunctionImportName="DinhBienBSTH_delete" FunctionName="QLNhaThauModel.Store.DinhBienBSTH_delete" />
+    <FunctionImportMapping FunctionImportName="DinhBienBSTH_insertDS" FunctionName="QLNhaThauModel.Store.DinhBienBSTH_insertDS" />
+    <FunctionImportMapping FunctionImportName="DinhBienBSTH_save" FunctionName="QLNhaThauModel.Store.DinhBienBSTH_save" />
+    <FunctionImportMapping FunctionImportName="DinhBienBSTH_Saveds" FunctionName="QLNhaThauModel.Store.DinhBienBSTH_Saveds" />
+    <FunctionImportMapping FunctionImportName="DinhBienChiTiet_delete" FunctionName="QLNhaThauModel.Store.DinhBienChiTiet_delete" />
+    <FunctionImportMapping FunctionImportName="DinhBienChiTiet_insert" FunctionName="QLNhaThauModel.Store.DinhBienChiTiet_insert" />
+    <FunctionImportMapping FunctionImportName="DinhBienChiTiet_insertDS" FunctionName="QLNhaThauModel.Store.DinhBienChiTiet_insertDS" />
+    <FunctionImportMapping FunctionImportName="DinhBienChiTiet_searchByID" FunctionName="QLNhaThauModel.Store.DinhBienChiTiet_searchByID" />
+    <FunctionImportMapping FunctionImportName="DinhBienChiTiet_update" FunctionName="QLNhaThauModel.Store.DinhBienChiTiet_update" />
+    <FunctionImportMapping FunctionImportName="DinhBienDK_delete" FunctionName="QLNhaThauModel.Store.DinhBienDK_delete" />
+    <FunctionImportMapping FunctionImportName="DinhBienDK_insert" FunctionName="QLNhaThauModel.Store.DinhBienDK_insert" />
+    <FunctionImportMapping FunctionImportName="DinhBienDK_insertDS" FunctionName="QLNhaThauModel.Store.DinhBienDK_insertDS" />
+    <FunctionImportMapping FunctionImportName="DinhBienDK_save" FunctionName="QLNhaThauModel.Store.DinhBienDK_save" />
+    <FunctionImportMapping FunctionImportName="DinhBienDK_saveALL" FunctionName="QLNhaThauModel.Store.DinhBienDK_saveALL" />
+    <FunctionImportMapping FunctionImportName="DinhBienDK_saveALLds" FunctionName="QLNhaThauModel.Store.DinhBienDK_saveALLds" />
+    <FunctionImportMapping FunctionImportName="DinhBienDK_Saveds" FunctionName="QLNhaThauModel.Store.DinhBienDK_Saveds" />
+    <FunctionImportMapping FunctionImportName="DinhBienDK_searchByID" FunctionName="QLNhaThauModel.Store.DinhBienDK_searchByID">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="QLNhaThauModel.DinhBienDK_searchByID_Result">
+          <ScalarProperty Name="IDDBDK" ColumnName="IDDBDK" />
+          <ScalarProperty Name="NhanSuID" ColumnName="NhanSuID" />
+          <ScalarProperty Name="PhongBanID" ColumnName="PhongBanID" />
+          <ScalarProperty Name="ToID" ColumnName="ToID" />
+          <ScalarProperty Name="VTLVID" ColumnName="VTLVID" />
+          <ScalarProperty Name="NgayXuat" ColumnName="NgayXuat" />
+          <ScalarProperty Name="TinhTrangID" ColumnName="TinhTrangID" />
+          <ScalarProperty Name="PheDuyetID" ColumnName="PheDuyetID" />
+          <ScalarProperty Name="NgayTN" ColumnName="NgayTN" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="DinhBienDK_Time" FunctionName="QLNhaThauModel.Store.DinhBienDK_Time" />
+    <FunctionImportMapping FunctionImportName="DinhBienDK_update" FunctionName="QLNhaThauModel.Store.DinhBienDK_update" />
+    <FunctionImportMapping FunctionImportName="DinhBienDK_UpdateTK" FunctionName="QLNhaThauModel.Store.DinhBienDK_UpdateTK" />
+    <FunctionImportMapping FunctionImportName="DinhBienNV_delete" FunctionName="QLNhaThauModel.Store.DinhBienNV_delete" />
+    <FunctionImportMapping FunctionImportName="DinhBienNV_insert" FunctionName="QLNhaThauModel.Store.DinhBienNV_insert" />
+    <FunctionImportMapping FunctionImportName="DinhBienNV_insertDS" FunctionName="QLNhaThauModel.Store.DinhBienNV_insertDS" />
+    <FunctionImportMapping FunctionImportName="DinhBienNV_save" FunctionName="QLNhaThauModel.Store.DinhBienNV_save" />
+    <FunctionImportMapping FunctionImportName="DinhBienNV_saveAll" FunctionName="QLNhaThauModel.Store.DinhBienNV_saveAll" />
+    <FunctionImportMapping FunctionImportName="DinhBienNV_Search" FunctionName="QLNhaThauModel.Store.DinhBienNV_Search">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="QLNhaThauModel.DinhBienNV_Search_Result">
+          <ScalarProperty Name="IDBDNV" ColumnName="IDBDNV" />
+          <ScalarProperty Name="MaNV" ColumnName="MaNV" />
+          <ScalarProperty Name="HoTen" ColumnName="HoTen" />
+          <ScalarProperty Name="PhongBanID" ColumnName="PhongBanID" />
+          <ScalarProperty Name="VTLVID" ColumnName="VTLVID" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="DinhBienNV_searchByID" FunctionName="QLNhaThauModel.Store.DinhBienNV_searchByID">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="QLNhaThauModel.DinhBienNV_searchByID_Result">
+          <ScalarProperty Name="IDBDNV" ColumnName="IDBDNV" />
+          <ScalarProperty Name="MaNV" ColumnName="MaNV" />
+          <ScalarProperty Name="HoTen" ColumnName="HoTen" />
+          <ScalarProperty Name="NgaySinh" ColumnName="NgaySinh" />
+          <ScalarProperty Name="PhongBanID" ColumnName="PhongBanID" />
+          <ScalarProperty Name="VTLVID" ColumnName="VTLVID" />
+          <ScalarProperty Name="NgayXuat" ColumnName="NgayXuat" />
+          <ScalarProperty Name="TinhTrangID" ColumnName="TinhTrangID" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="DinhBienNV_update" FunctionName="QLNhaThauModel.Store.DinhBienNV_update" />
+    <FunctionImportMapping FunctionImportName="DinhBienTH_delete" FunctionName="QLNhaThauModel.Store.DinhBienTH_delete" />
+    <FunctionImportMapping FunctionImportName="DinhBienTH_insert" FunctionName="QLNhaThauModel.Store.DinhBienTH_insert" />
+    <FunctionImportMapping FunctionImportName="DinhBienTH_insertDS" FunctionName="QLNhaThauModel.Store.DinhBienTH_insertDS" />
+    <FunctionImportMapping FunctionImportName="DinhBienTH_save" FunctionName="QLNhaThauModel.Store.DinhBienTH_save" />
+    <FunctionImportMapping FunctionImportName="DinhBienTH_saveAll" FunctionName="QLNhaThauModel.Store.DinhBienTH_saveAll" />
+    <FunctionImportMapping FunctionImportName="DinhBienTH_saveAllds" FunctionName="QLNhaThauModel.Store.DinhBienTH_saveAllds" />
+    <FunctionImportMapping FunctionImportName="DinhBienTH_Saveds" FunctionName="QLNhaThauModel.Store.DinhBienTH_Saveds" />
+    <FunctionImportMapping FunctionImportName="DinhBienTH_searchByID" FunctionName="QLNhaThauModel.Store.DinhBienTH_searchByID">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="QLNhaThauModel.DinhBienTH_searchByID_Result">
+          <ScalarProperty Name="IDDBTH" ColumnName="IDDBTH" />
+          <ScalarProperty Name="NhanSuID" ColumnName="NhanSuID" />
+          <ScalarProperty Name="PhongBanID" ColumnName="PhongBanID" />
+          <ScalarProperty Name="ToID" ColumnName="ToID" />
+          <ScalarProperty Name="VTLVID" ColumnName="VTLVID" />
+          <ScalarProperty Name="NgayXuat" ColumnName="NgayXuat" />
+          <ScalarProperty Name="TinhTrangID" ColumnName="TinhTrangID" />
+          <ScalarProperty Name="PheDuyetID" ColumnName="PheDuyetID" />
+          <ScalarProperty Name="NgayTN" ColumnName="NgayTN" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="DinhBienTH_update" FunctionName="QLNhaThauModel.Store.DinhBienTH_update" />
+    <FunctionImportMapping FunctionImportName="DinhBienTH_UpdateTK" FunctionName="QLNhaThauModel.Store.DinhBienTH_UpdateTK" />
+    <FunctionImportMapping FunctionImportName="DinhBienTK_delete" FunctionName="QLNhaThauModel.Store.DinhBienTK_delete" />
+    <FunctionImportMapping FunctionImportName="DinhBienTK_insert" FunctionName="QLNhaThauModel.Store.DinhBienTK_insert" />
+    <FunctionImportMapping FunctionImportName="DinhBienTK_lock" FunctionName="QLNhaThauModel.Store.DinhBienTK_lock" />
+    <FunctionImportMapping FunctionImportName="DinhBienTK_save" FunctionName="QLNhaThauModel.Store.DinhBienTK_save" />
+    <FunctionImportMapping FunctionImportName="DinhBienTK_UpDate" FunctionName="QLNhaThauModel.Store.DinhBienTK_UpDate" />
+    <FunctionImportMapping FunctionImportName="DKKhach_delete" FunctionName="QLNhaThauModel.Store.DKKhach_delete" />
+    <FunctionImportMapping FunctionImportName="DKKhach_Insert" FunctionName="QLNhaThauModel.Store.DKKhach_Insert" />
+    <FunctionImportMapping FunctionImportName="DKKhach_InsertKH" FunctionName="QLNhaThauModel.Store.DKKhach_InsertKH" />
+    <FunctionImportMapping FunctionImportName="DKKhach_SearchByID" FunctionName="QLNhaThauModel.Store.DKKhach_SearchByID">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="QLNhaThauModel.DKKhach_SearchByID_Result">
+          <ScalarProperty Name="IDDangKyKH" ColumnName="IDDangKyKH" />
+          <ScalarProperty Name="NhaThauID" ColumnName="NhaThauID" />
+          <ScalarProperty Name="PhongBanID" ColumnName="PhongBanID" />
+          <ScalarProperty Name="LoaiKhachID" ColumnName="LoaiKhachID" />
+          <ScalarProperty Name="CongID" ColumnName="CongID" />
+          <ScalarProperty Name="HKTT" ColumnName="HKTT" />
+          <ScalarProperty Name="NguoiDaiDien" ColumnName="NguoiDaiDien" />
+          <ScalarProperty Name="BienSo" ColumnName="BienSo" />
+          <ScalarProperty Name="PhuongTien" ColumnName="PhuongTien" />
+          <ScalarProperty Name="NgayBL" ColumnName="NgayBL" />
+          <ScalarProperty Name="TinhTrang" ColumnName="TinhTrang" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="DKKhach_Update" FunctionName="QLNhaThauModel.Store.DKKhach_Update" />
+    <FunctionImportMapping FunctionImportName="DKKhach_UpdateTK" FunctionName="QLNhaThauModel.Store.DKKhach_UpdateTK" />
+    <FunctionImportMapping FunctionImportName="DKKhachCT_delete" FunctionName="QLNhaThauModel.Store.DKKhachCT_delete" />
+    <FunctionImportMapping FunctionImportName="DKKhachCT_insert" FunctionName="QLNhaThauModel.Store.DKKhachCT_insert" />
+    <FunctionImportMapping FunctionImportName="DKKhachCT_searchByID" FunctionName="QLNhaThauModel.Store.DKKhachCT_searchByID">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="QLNhaThauModel.DKKhachCT_searchByID_Result">
+          <ScalarProperty Name="IDDKKCT" ColumnName="IDDKKCT" />
+          <ScalarProperty Name="DangKyKHID" ColumnName="DangKyKHID" />
+          <ScalarProperty Name="HoTen" ColumnName="HoTen" />
+          <ScalarProperty Name="CMNN" ColumnName="CMNN" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="DKKhachCT_update" FunctionName="QLNhaThauModel.Store.DKKhachCT_update" />
+    <FunctionImportMapping FunctionImportName="DSKhach_Insert" FunctionName="QLNhaThauModel.Store.DSKhach_Insert" />
+    <FunctionImportMapping FunctionImportName="GiaHanHopDong_Delete" FunctionName="QLNhaThauModel.Store.GiaHanHopDong_Delete" />
+    <FunctionImportMapping FunctionImportName="GiaHanHopDong_SearchByID" FunctionName="QLNhaThauModel.Store.GiaHanHopDong_SearchByID">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="QLNhaThauModel.GiaHanHopDong_SearchByID_Result">
+          <ScalarProperty Name="IDGHHD" ColumnName="IDGHHD" />
+          <ScalarProperty Name="HDID" ColumnName="HDID" />
+          <ScalarProperty Name="LyDo" ColumnName="LyDo" />
+          <ScalarProperty Name="NgayKetThuc" ColumnName="NgayKetThuc" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="GiaHanHopDong_select" FunctionName="QLNhaThauModel.Store.GiaHanHopDong_select">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="QLNhaThauModel.GiaHanHopDong_select_Result">
+          <ScalarProperty Name="IDGHHD" ColumnName="IDGHHD" />
+          <ScalarProperty Name="HDID" ColumnName="HDID" />
+          <ScalarProperty Name="TenHD" ColumnName="TenHD" />
+          <ScalarProperty Name="SoHD" ColumnName="SoHD" />
+          <ScalarProperty Name="LyDo" ColumnName="LyDo" />
+          <ScalarProperty Name="NgayKetThuc" ColumnName="NgayKetThuc" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="GiaHanHopDong_update" FunctionName="QLNhaThauModel.Store.GiaHanHopDong_update" />
+    <FunctionImportMapping FunctionImportName="History_Select" FunctionName="QLNhaThauModel.Store.History_Select">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="QLNhaThauModel.History_Select_Result">
+          <ScalarProperty Name="IDDBDK" ColumnName="IDDBDK" />
+          <ScalarProperty Name="NhanSuID" ColumnName="NhanSuID" />
+          <ScalarProperty Name="PhongBanID" ColumnName="PhongBanID" />
+          <ScalarProperty Name="ToID" ColumnName="ToID" />
+          <ScalarProperty Name="VTLVID" ColumnName="VTLVID" />
+          <ScalarProperty Name="NgayXuat" ColumnName="NgayXuat" />
+          <ScalarProperty Name="TinhTrangID" ColumnName="TinhTrangID" />
+          <ScalarProperty Name="PheDuyetID" ColumnName="PheDuyetID" />
+          <ScalarProperty Name="NgayTN" ColumnName="NgayTN" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="MaNV" ColumnName="MaNV" />
+          <ScalarProperty Name="HoTen" ColumnName="HoTen" />
+          <ScalarProperty Name="HoTenKhongDau" ColumnName="HoTenKhongDau" />
+          <ScalarProperty Name="NgayCapNhat" ColumnName="NgayCapNhat" />
+          <ScalarProperty Name="DiaChi" ColumnName="DiaChi" />
+          <ScalarProperty Name="DienThoai" ColumnName="DienThoai" />
+          <ScalarProperty Name="NgayVaoLam" ColumnName="NgayVaoLam" />
+          <ScalarProperty Name="NgayNghiViec" ColumnName="NgayNghiViec" />
+          <ScalarProperty Name="IDPhongBan" ColumnName="IDPhongBan" />
+          <ScalarProperty Name="IDTinhTrangLV" ColumnName="IDTinhTrangLV" />
+          <ScalarProperty Name="IDViTri" ColumnName="IDViTri" />
+          <ScalarProperty Name="IDQuyen" ColumnName="IDQuyen" />
+          <ScalarProperty Name="CMND" ColumnName="CMND" />
+          <ScalarProperty Name="IDPhongBan1" ColumnName="IDPhongBan1" />
+          <ScalarProperty Name="TenPhongBan" ColumnName="TenPhongBan" />
+          <ScalarProperty Name="PCHN" ColumnName="PCHN" />
+          <ScalarProperty Name="IDViTri1" ColumnName="IDViTri1" />
+          <ScalarProperty Name="TenViTri" ColumnName="TenViTri" />
+          <ScalarProperty Name="IDTo" ColumnName="IDTo" />
+          <ScalarProperty Name="TenTo" ColumnName="TenTo" />
+          <ScalarProperty Name="IDNBHLD" ColumnName="IDNBHLD" />
+          <ScalarProperty Name="TenTT" ColumnName="TenTT" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="HopDong_delete" FunctionName="QLNhaThauModel.Store.HopDong_delete" />
+    <FunctionImportMapping FunctionImportName="HopDong_insert" FunctionName="QLNhaThauModel.Store.HopDong_insert" />
+    <FunctionImportMapping FunctionImportName="HopDong_SearchByID" FunctionName="QLNhaThauModel.Store.HopDong_SearchByID">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="QLNhaThauModel.HopDong_SearchByID_Result">
+          <ScalarProperty Name="IDHD" ColumnName="IDHD" />
+          <ScalarProperty Name="SoHD" ColumnName="SoHD" />
+          <ScalarProperty Name="TenHD" ColumnName="TenHD" />
+          <ScalarProperty Name="NguoiDaiDien" ColumnName="NguoiDaiDien" />
+          <ScalarProperty Name="NgayBD" ColumnName="NgayBD" />
+          <ScalarProperty Name="NgayKT" ColumnName="NgayKT" />
+          <ScalarProperty Name="GhiChu" ColumnName="GhiChu" />
+          <ScalarProperty Name="File" ColumnName="File" />
+          <ScalarProperty Name="NhaThauID" ColumnName="NhaThauID" />
+          <ScalarProperty Name="PhongBanID" ColumnName="PhongBanID" />
+          <ScalarProperty Name="PBCHNID" ColumnName="PBCHNID" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="HopDong_select" FunctionName="QLNhaThauModel.Store.HopDong_select">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="QLNhaThauModel.HopDong_select_Result">
+          <ScalarProperty Name="IDHD" ColumnName="IDHD" />
+          <ScalarProperty Name="SoHD" ColumnName="SoHD" />
+          <ScalarProperty Name="TenHD" ColumnName="TenHD" />
+          <ScalarProperty Name="NguoiDaiDien" ColumnName="NguoiDaiDien" />
+          <ScalarProperty Name="NgayBD" ColumnName="NgayBD" />
+          <ScalarProperty Name="NgayKT" ColumnName="NgayKT" />
+          <ScalarProperty Name="NhaThauID" ColumnName="NhaThauID" />
+          <ScalarProperty Name="PhongBanID" ColumnName="PhongBanID" />
+          <ScalarProperty Name="TinhTrang" ColumnName="TinhTrang" />
+          <ScalarProperty Name="TenTinhTrang" ColumnName="TenTinhTrang" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="HopDong_update" FunctionName="QLNhaThauModel.Store.HopDong_update" />
+    <FunctionImportMapping FunctionImportName="IDKetQuaHoc_ByMaNV" FunctionName="QLNhaThauModel.Store.IDKetQuaHoc_ByMaNV">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="QLNhaThauModel.IDKetQuaHoc_ByMaNV_Result">
+          <ScalarProperty Name="IDKQHAT" ColumnName="IDKQHAT" />
+          <ScalarProperty Name="IDNhanVienNT" ColumnName="IDNhanVienNT" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="KeHoach_BHLD_insert" FunctionName="QLNhaThauModel.Store.KeHoach_BHLD_insert" />
+    <FunctionImportMapping FunctionImportName="KeHoach_BHLD_update" FunctionName="QLNhaThauModel.Store.KeHoach_BHLD_update" />
+    <FunctionImportMapping FunctionImportName="KetQuaHoc_Delete" FunctionName="QLNhaThauModel.Store.KetQuaHoc_Delete" />
+    <FunctionImportMapping FunctionImportName="KetQuaHoc_insert" FunctionName="QLNhaThauModel.Store.KetQuaHoc_insert" />
+    <FunctionImportMapping FunctionImportName="KetQuaHoc_save" FunctionName="QLNhaThauModel.Store.KetQuaHoc_save" />
+    <FunctionImportMapping FunctionImportName="KetQuaHoc_SearchByID" FunctionName="QLNhaThauModel.Store.KetQuaHoc_SearchByID">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="QLNhaThauModel.KetQuaHoc_SearchByID_Result">
+          <ScalarProperty Name="IDKQHAT" ColumnName="IDKQHAT" />
+          <ScalarProperty Name="MaNV" ColumnName="MaNV" />
+          <ScalarProperty Name="HoTen" ColumnName="HoTen" />
+          <ScalarProperty Name="SoHD" ColumnName="SoHD" />
+          <ScalarProperty Name="Ten" ColumnName="Ten" />
+          <ScalarProperty Name="NgayHoc" ColumnName="NgayHoc" />
+          <ScalarProperty Name="KetQua" ColumnName="KetQua" />
+          <ScalarProperty Name="IDNhanVienNT" ColumnName="IDNhanVienNT" />
+          <ScalarProperty Name="IDHD" ColumnName="IDHD" />
+          <ScalarProperty Name="IDNhaThau" ColumnName="IDNhaThau" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="KetQuaHoc_select" FunctionName="QLNhaThauModel.Store.KetQuaHoc_select">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="QLNhaThauModel.KetQuaHoc_select_Result">
+          <ScalarProperty Name="IDKQHAT" ColumnName="IDKQHAT" />
+          <ScalarProperty Name="MaNV" ColumnName="MaNV" />
+          <ScalarProperty Name="HoTen" ColumnName="HoTen" />
+          <ScalarProperty Name="IDNhanVienNT" ColumnName="IDNhanVienNT" />
+          <ScalarProperty Name="SoHD" ColumnName="SoHD" />
+          <ScalarProperty Name="Ten" ColumnName="Ten" />
+          <ScalarProperty Name="NgayHoc" ColumnName="NgayHoc" />
+          <ScalarProperty Name="KetQua" ColumnName="KetQua" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="KetQuaHoc_update" FunctionName="QLNhaThauModel.Store.KetQuaHoc_update" />
+    <FunctionImportMapping FunctionImportName="Khach_Delete" FunctionName="QLNhaThauModel.Store.Khach_Delete" />
+    <FunctionImportMapping FunctionImportName="Khach_Insert" FunctionName="QLNhaThauModel.Store.Khach_Insert" />
+    <FunctionImportMapping FunctionImportName="Khach_SearchByID" FunctionName="QLNhaThauModel.Store.Khach_SearchByID" />
+    <FunctionImportMapping FunctionImportName="Khach_Select" FunctionName="QLNhaThauModel.Store.Khach_Select" />
+    <FunctionImportMapping FunctionImportName="Khach_Update" FunctionName="QLNhaThauModel.Store.Khach_Update" />
+    <FunctionImportMapping FunctionImportName="LoaiBHLD_delete" FunctionName="QLNhaThauModel.Store.LoaiBHLD_delete" />
+    <FunctionImportMapping FunctionImportName="LoaiBHLD_insert" FunctionName="QLNhaThauModel.Store.LoaiBHLD_insert" />
+    <FunctionImportMapping FunctionImportName="LoaiBHLD_SearchByID" FunctionName="QLNhaThauModel.Store.LoaiBHLD_SearchByID">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="QLNhaThauModel.LoaiBHLD_SearchByID_Result">
+          <ScalarProperty Name="IDBHLD" ColumnName="IDBHLD" />
+          <ScalarProperty Name="TenBHLD" ColumnName="TenBHLD" />
+          <ScalarProperty Name="DonViTinh" ColumnName="DonViTinh" />
+          <ScalarProperty Name="TBID" ColumnName="TBID" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="LoaiBHLD_update" FunctionName="QLNhaThauModel.Store.LoaiBHLD_update" />
+    <FunctionImportMapping FunctionImportName="LoaiKhach_delete" FunctionName="QLNhaThauModel.Store.LoaiKhach_delete" />
+    <FunctionImportMapping FunctionImportName="LoaiKhach_insert" FunctionName="QLNhaThauModel.Store.LoaiKhach_insert" />
+    <FunctionImportMapping FunctionImportName="LoaiKhach_SearchByID" FunctionName="QLNhaThauModel.Store.LoaiKhach_SearchByID" />
+    <FunctionImportMapping FunctionImportName="LoaiKhach_Select" FunctionName="QLNhaThauModel.Store.LoaiKhach_Select" />
+    <FunctionImportMapping FunctionImportName="LoaiKhach_update" FunctionName="QLNhaThauModel.Store.LoaiKhach_update" />
+    <FunctionImportMapping FunctionImportName="MaNVNT_KQHocANT" FunctionName="QLNhaThauModel.Store.MaNVNT_KQHocANT" />
+    <FunctionImportMapping FunctionImportName="MaVatTu_insert" FunctionName="QLNhaThauModel.Store.MaVatTu_insert" />
+    <FunctionImportMapping FunctionImportName="NghiViec_delete" FunctionName="QLNhaThauModel.Store.NghiViec_delete" />
+    <FunctionImportMapping FunctionImportName="NghiViec_insert" FunctionName="QLNhaThauModel.Store.NghiViec_insert" />
+    <FunctionImportMapping FunctionImportName="NghiViec_SearchByID" FunctionName="QLNhaThauModel.Store.NghiViec_SearchByID">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="QLNhaThauModel.NghiViec_SearchByID_Result">
+          <ScalarProperty Name="IDNV" ColumnName="IDNV" />
+          <ScalarProperty Name="NhanSuID" ColumnName="NhanSuID" />
+          <ScalarProperty Name="PhongBanID" ColumnName="PhongBanID" />
+          <ScalarProperty Name="VTLVID" ColumnName="VTLVID" />
+          <ScalarProperty Name="NgayNV" ColumnName="NgayNV" />
+          <ScalarProperty Name="GhiChu" ColumnName="GhiChu" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="NghiViec_update" FunctionName="QLNhaThauModel.Store.NghiViec_update" />
+    <FunctionImportMapping FunctionImportName="NguoiDung_ChuKy" FunctionName="QLNhaThauModel.Store.NguoiDung_ChuKy" />
+    <FunctionImportMapping FunctionImportName="NguoiDung_delete" FunctionName="QLNhaThauModel.Store.NguoiDung_delete" />
+    <FunctionImportMapping FunctionImportName="NguoiDung_DeletePermission" FunctionName="QLNhaThauModel.Store.NguoiDung_DeletePermission" />
+    <FunctionImportMapping FunctionImportName="NguoiDung_get_IDPhanQuyen" FunctionName="QLNhaThauModel.Store.NguoiDung_get_IDPhanQuyen">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="QLNhaThauModel.NguoiDung_get_IDPhanQuyen_Result">
+          <ScalarProperty Name="IDPhanQuyen" ColumnName="IDPhanQuyen" />
+          <ScalarProperty Name="NguoiDungID" ColumnName="NguoiDungID" />
+          <ScalarProperty Name="QuyenID" ColumnName="QuyenID" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="NguoiDung_Get_PhanQuyen" FunctionName="QLNhaThauModel.Store.NguoiDung_Get_PhanQuyen">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="QLNhaThauModel.NguoiDung_Get_PhanQuyen_Result">
+          <ScalarProperty Name="IDPhanQuyen" ColumnName="IDPhanQuyen" />
+          <ScalarProperty Name="NguoiDungID" ColumnName="NguoiDungID" />
+          <ScalarProperty Name="QuyenID" ColumnName="QuyenID" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="NguoiDung_GetAllId" FunctionName="QLNhaThauModel.Store.NguoiDung_GetAllId" />
+    <FunctionImportMapping FunctionImportName="NguoiDung_insert" FunctionName="QLNhaThauModel.Store.NguoiDung_insert" />
+    <FunctionImportMapping FunctionImportName="NguoiDung_Max_ID" FunctionName="QLNhaThauModel.Store.NguoiDung_Max_ID" />
+    <FunctionImportMapping FunctionImportName="NguoiDung_reset" FunctionName="QLNhaThauModel.Store.NguoiDung_reset" />
+    <FunctionImportMapping FunctionImportName="NguoiDung_SearchByID" FunctionName="QLNhaThauModel.Store.NguoiDung_SearchByID">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="QLNhaThauModel.NguoiDung_SearchByID_Result">
+          <ScalarProperty Name="IDNguoiDung" ColumnName="IDNguoiDung" />
+          <ScalarProperty Name="TenDangNhap" ColumnName="TenDangNhap" />
+          <ScalarProperty Name="MatKhau" ColumnName="MatKhau" />
+          <ScalarProperty Name="NhanVienID" ColumnName="NhanVienID" />
+          <ScalarProperty Name="IDQuyen" ColumnName="IDQuyen" />
+          <ScalarProperty Name="IsLock" ColumnName="IsLock" />
+          <ScalarProperty Name="IDChucVu" ColumnName="IDChucVu" />
+          <ScalarProperty Name="BDAID" ColumnName="BDAID" />
+          <ScalarProperty Name="ChuKy" ColumnName="ChuKy" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="NguoiDung_update" FunctionName="QLNhaThauModel.Store.NguoiDung_update" />
+    <FunctionImportMapping FunctionImportName="NguoiDung_update_Quyen" FunctionName="QLNhaThauModel.Store.NguoiDung_update_Quyen" />
+    <FunctionImportMapping FunctionImportName="NguoiDung_updateTK" FunctionName="QLNhaThauModel.Store.NguoiDung_updateTK" />
+    <FunctionImportMapping FunctionImportName="NhanSu_delete" FunctionName="QLNhaThauModel.Store.NhanSu_delete" />
+    <FunctionImportMapping FunctionImportName="NhanSu_insert" FunctionName="QLNhaThauModel.Store.NhanSu_insert" />
+    <FunctionImportMapping FunctionImportName="NhanSu_searchByID" FunctionName="QLNhaThauModel.Store.NhanSu_searchByID" />
+    <FunctionImportMapping FunctionImportName="NhanSu_select" FunctionName="QLNhaThauModel.Store.NhanSu_select" />
+    <FunctionImportMapping FunctionImportName="NhanSu_update" FunctionName="QLNhaThauModel.Store.NhanSu_update" />
+    <FunctionImportMapping FunctionImportName="Nhanvien_API_insert" FunctionName="QLNhaThauModel.Store.Nhanvien_API_insert" />
+    <FunctionImportMapping FunctionImportName="Nhanvien_API_update" FunctionName="QLNhaThauModel.Store.Nhanvien_API_update" />
+    <FunctionImportMapping FunctionImportName="NhanVien_delete" FunctionName="QLNhaThauModel.Store.NhanVien_delete" />
+    <FunctionImportMapping FunctionImportName="Nhanvien_insert_API" FunctionName="QLNhaThauModel.Store.Nhanvien_insert_API" />
+    <FunctionImportMapping FunctionImportName="NhanVien_search_DK" FunctionName="QLNhaThauModel.Store.NhanVien_search_DK">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="QLNhaThauModel.NhanVien_search_DK_Result">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="MaNV" ColumnName="MaNV" />
+          <ScalarProperty Name="HoTen" ColumnName="HoTen" />
+          <ScalarProperty Name="IDPhongBan" ColumnName="IDPhongBan" />
+          <ScalarProperty Name="IDViTri" ColumnName="IDViTri" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="NhanVien_search_nghiviec" FunctionName="QLNhaThauModel.Store.NhanVien_search_nghiviec">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="QLNhaThauModel.NhanVien_search_nghiviec_Result">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="MaNV" ColumnName="MaNV" />
+          <ScalarProperty Name="HoTen" ColumnName="HoTen" />
+          <ScalarProperty Name="IDPhongBan" ColumnName="IDPhongBan" />
+          <ScalarProperty Name="IDViTri" ColumnName="IDViTri" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="NhanVien_search_NVM" FunctionName="QLNhaThauModel.Store.NhanVien_search_NVM">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="QLNhaThauModel.NhanVien_search_NVM_Result">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="MaNV" ColumnName="MaNV" />
+          <ScalarProperty Name="HoTen" ColumnName="HoTen" />
+          <ScalarProperty Name="IDPhongBan" ColumnName="IDPhongBan" />
+          <ScalarProperty Name="IDViTri" ColumnName="IDViTri" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="NhanVien_search_TH" FunctionName="QLNhaThauModel.Store.NhanVien_search_TH">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="QLNhaThauModel.NhanVien_search_TH_Result">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="MaNV" ColumnName="MaNV" />
+          <ScalarProperty Name="HoTen" ColumnName="HoTen" />
+          <ScalarProperty Name="IDPhongBan" ColumnName="IDPhongBan" />
+          <ScalarProperty Name="IDViTri" ColumnName="IDViTri" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="NhanVien_search_THDK" FunctionName="QLNhaThauModel.Store.NhanVien_search_THDK">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="QLNhaThauModel.NhanVien_search_THDK_Result">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="MaNV" ColumnName="MaNV" />
+          <ScalarProperty Name="HoTen" ColumnName="HoTen" />
+          <ScalarProperty Name="IDPhongBan" ColumnName="IDPhongBan" />
+          <ScalarProperty Name="IDViTri" ColumnName="IDViTri" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="NhanVien_search_THTH" FunctionName="QLNhaThauModel.Store.NhanVien_search_THTH">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="QLNhaThauModel.NhanVien_search_THTH_Result">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="MaNV" ColumnName="MaNV" />
+          <ScalarProperty Name="HoTen" ColumnName="HoTen" />
+          <ScalarProperty Name="IDPhongBan" ColumnName="IDPhongBan" />
+          <ScalarProperty Name="IDViTri" ColumnName="IDViTri" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="NhanVien_search_thuhoi" FunctionName="QLNhaThauModel.Store.NhanVien_search_thuhoi">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="QLNhaThauModel.NhanVien_search_thuhoi_Result">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="MaNV" ColumnName="MaNV" />
+          <ScalarProperty Name="HoTen" ColumnName="HoTen" />
+          <ScalarProperty Name="IDPhongBan" ColumnName="IDPhongBan" />
+          <ScalarProperty Name="IDViTri" ColumnName="IDViTri" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="NhanVien_SearchByID" FunctionName="QLNhaThauModel.Store.NhanVien_SearchByID">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="QLNhaThauModel.NhanVien_SearchByID_Result">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="MaNV" ColumnName="MaNV" />
+          <ScalarProperty Name="HoTen" ColumnName="HoTen" />
+          <ScalarProperty Name="HoTenKhongDau" ColumnName="HoTenKhongDau" />
+          <ScalarProperty Name="NgayCapNhat" ColumnName="NgayCapNhat" />
+          <ScalarProperty Name="DiaChi" ColumnName="DiaChi" />
+          <ScalarProperty Name="DienThoai" ColumnName="DienThoai" />
+          <ScalarProperty Name="NgayVaoLam" ColumnName="NgayVaoLam" />
+          <ScalarProperty Name="NgayNghiViec" ColumnName="NgayNghiViec" />
+          <ScalarProperty Name="IDPhongBan" ColumnName="IDPhongBan" />
+          <ScalarProperty Name="IDTinhTrangLV" ColumnName="IDTinhTrangLV" />
+          <ScalarProperty Name="IDViTri" ColumnName="IDViTri" />
+          <ScalarProperty Name="IDQuyen" ColumnName="IDQuyen" />
+          <ScalarProperty Name="CMND" ColumnName="CMND" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="NhanVien_searchByIDTK" FunctionName="QLNhaThauModel.Store.NhanVien_searchByIDTK">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="QLNhaThauModel.NhanVien_searchByIDTK_Result">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="MaNV" ColumnName="MaNV" />
+          <ScalarProperty Name="HoTen" ColumnName="HoTen" />
+          <ScalarProperty Name="HoTenKhongDau" ColumnName="HoTenKhongDau" />
+          <ScalarProperty Name="NgayCapNhat" ColumnName="NgayCapNhat" />
+          <ScalarProperty Name="DiaChi" ColumnName="DiaChi" />
+          <ScalarProperty Name="DienThoai" ColumnName="DienThoai" />
+          <ScalarProperty Name="NgayVaoLam" ColumnName="NgayVaoLam" />
+          <ScalarProperty Name="NgayNghiViec" ColumnName="NgayNghiViec" />
+          <ScalarProperty Name="IDPhongBan" ColumnName="IDPhongBan" />
+          <ScalarProperty Name="IDTinhTrangLV" ColumnName="IDTinhTrangLV" />
+          <ScalarProperty Name="IDViTri" ColumnName="IDViTri" />
+          <ScalarProperty Name="IDQuyen" ColumnName="IDQuyen" />
+          <ScalarProperty Name="CMND" ColumnName="CMND" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="NhanVien_select" FunctionName="QLNhaThauModel.Store.NhanVien_select">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="QLNhaThauModel.NhanVien_select_Result">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="MaNV" ColumnName="MaNV" />
+          <ScalarProperty Name="HoTen" ColumnName="HoTen" />
+          <ScalarProperty Name="HoTenKhongDau" ColumnName="HoTenKhongDau" />
+          <ScalarProperty Name="NgayCapNhat" ColumnName="NgayCapNhat" />
+          <ScalarProperty Name="DiaChi" ColumnName="DiaChi" />
+          <ScalarProperty Name="DienThoai" ColumnName="DienThoai" />
+          <ScalarProperty Name="NgayVaoLam" ColumnName="NgayVaoLam" />
+          <ScalarProperty Name="NgayNghiViec" ColumnName="NgayNghiViec" />
+          <ScalarProperty Name="IDPhongBan" ColumnName="IDPhongBan" />
+          <ScalarProperty Name="IDTinhTrangLV" ColumnName="IDTinhTrangLV" />
+          <ScalarProperty Name="IDViTri" ColumnName="IDViTri" />
+          <ScalarProperty Name="IDQuyen" ColumnName="IDQuyen" />
+          <ScalarProperty Name="CMND" ColumnName="CMND" />
+          <ScalarProperty Name="TenPhongBan" ColumnName="TenPhongBan" />
+          <ScalarProperty Name="TenViTri" ColumnName="TenViTri" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="Nhanvien_update_API" FunctionName="QLNhaThauModel.Store.Nhanvien_update_API" />
+    <FunctionImportMapping FunctionImportName="Nhanvien_update_NCN" FunctionName="QLNhaThauModel.Store.Nhanvien_update_NCN" />
+    <FunctionImportMapping FunctionImportName="NhanVien_updateTK" FunctionName="QLNhaThauModel.Store.NhanVien_updateTK" />
+    <FunctionImportMapping FunctionImportName="NhanVien_updateTTLV" FunctionName="QLNhaThauModel.Store.NhanVien_updateTTLV" />
+    <FunctionImportMapping FunctionImportName="NhanVienNT_Delete" FunctionName="QLNhaThauModel.Store.NhanVienNT_Delete" />
+    <FunctionImportMapping FunctionImportName="NhanVienNT_insert" FunctionName="QLNhaThauModel.Store.NhanVienNT_insert" />
+    <FunctionImportMapping FunctionImportName="NhanVienNT_SearchByID" FunctionName="QLNhaThauModel.Store.NhanVienNT_SearchByID">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="QLNhaThauModel.NhanVienNT_SearchByID_Result">
+          <ScalarProperty Name="IDNhanVienNT" ColumnName="IDNhanVienNT" />
+          <ScalarProperty Name="MaNV" ColumnName="MaNV" />
+          <ScalarProperty Name="SCMND" ColumnName="SCMND" />
+          <ScalarProperty Name="HoTen" ColumnName="HoTen" />
+          <ScalarProperty Name="NgaySinh" ColumnName="NgaySinh" />
+          <ScalarProperty Name="GioiTinh" ColumnName="GioiTinh" />
+          <ScalarProperty Name="QuocTich" ColumnName="QuocTich" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="NhanVienNT_select" FunctionName="QLNhaThauModel.Store.NhanVienNT_select">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="QLNhaThauModel.NhanVienNT_select_Result">
+          <ScalarProperty Name="IDNhanVienNT" ColumnName="IDNhanVienNT" />
+          <ScalarProperty Name="MaNV" ColumnName="MaNV" />
+          <ScalarProperty Name="SCMND" ColumnName="SCMND" />
+          <ScalarProperty Name="HoTen" ColumnName="HoTen" />
+          <ScalarProperty Name="ChucVu" ColumnName="ChucVu" />
+          <ScalarProperty Name="NgaySinh" ColumnName="NgaySinh" />
+          <ScalarProperty Name="GioiTinh" ColumnName="GioiTinh" />
+          <ScalarProperty Name="QuocTich" ColumnName="QuocTich" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="NhanVienNT_update" FunctionName="QLNhaThauModel.Store.NhanVienNT_update" />
+    <FunctionImportMapping FunctionImportName="Nhathau_delete" FunctionName="QLNhaThauModel.Store.Nhathau_delete" />
+    <FunctionImportMapping FunctionImportName="Nhathau_insert" FunctionName="QLNhaThauModel.Store.Nhathau_insert" />
+    <FunctionImportMapping FunctionImportName="NhaThau_list" FunctionName="QLNhaThauModel.Store.NhaThau_list">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="QLNhaThauModel.NhaThau_list_Result">
+          <ScalarProperty Name="IDNhaThau" ColumnName="IDNhaThau" />
+          <ScalarProperty Name="MaNT" ColumnName="MaNT" />
+          <ScalarProperty Name="MST" ColumnName="MST" />
+          <ScalarProperty Name="Ten" ColumnName="Ten" />
+          <ScalarProperty Name="DiaChi" ColumnName="DiaChi" />
+          <ScalarProperty Name="DienThoai" ColumnName="DienThoai" />
+          <ScalarProperty Name="Email" ColumnName="Email" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="Nhathau_SearchByID" FunctionName="QLNhaThauModel.Store.Nhathau_SearchByID">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="QLNhaThauModel.Nhathau_SearchByID_Result">
+          <ScalarProperty Name="IDNhaThau" ColumnName="IDNhaThau" />
+          <ScalarProperty Name="MaNT" ColumnName="MaNT" />
+          <ScalarProperty Name="MST" ColumnName="MST" />
+          <ScalarProperty Name="Ten" ColumnName="Ten" />
+          <ScalarProperty Name="DiaChi" ColumnName="DiaChi" />
+          <ScalarProperty Name="DienThoai" ColumnName="DienThoai" />
+          <ScalarProperty Name="Email" ColumnName="Email" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="NhaThau_select" FunctionName="QLNhaThauModel.Store.NhaThau_select">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="QLNhaThauModel.NhaThau_select_Result">
+          <ScalarProperty Name="IDNhaThau" ColumnName="IDNhaThau" />
+          <ScalarProperty Name="MaNT" ColumnName="MaNT" />
+          <ScalarProperty Name="MST" ColumnName="MST" />
+          <ScalarProperty Name="Ten" ColumnName="Ten" />
+          <ScalarProperty Name="DiaChi" ColumnName="DiaChi" />
+          <ScalarProperty Name="DienThoai" ColumnName="DienThoai" />
+          <ScalarProperty Name="Email" ColumnName="Email" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="Nhathau_update" FunctionName="QLNhaThauModel.Store.Nhathau_update" />
+    <FunctionImportMapping FunctionImportName="PCHN_HopDong_Delete" FunctionName="QLNhaThauModel.Store.PCHN_HopDong_Delete" />
+    <FunctionImportMapping FunctionImportName="PCHN_HopDong_Insert" FunctionName="QLNhaThauModel.Store.PCHN_HopDong_Insert" />
+    <FunctionImportMapping FunctionImportName="PCHN_HopDong_SearchByID" FunctionName="QLNhaThauModel.Store.PCHN_HopDong_SearchByID">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="QLNhaThauModel.PCHN_HopDong_SearchByID_Result">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="PhongBanID" ColumnName="PhongBanID" />
+          <ScalarProperty Name="HopDongID" ColumnName="HopDongID" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="PCHN_HopDong_select" FunctionName="QLNhaThauModel.Store.PCHN_HopDong_select">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="QLNhaThauModel.PCHN_HopDong_select_Result">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="PhongBanID" ColumnName="PhongBanID" />
+          <ScalarProperty Name="HopDongID" ColumnName="HopDongID" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="PCHN_HopDong_update" FunctionName="QLNhaThauModel.Store.PCHN_HopDong_update" />
+    <FunctionImportMapping FunctionImportName="PhanQuyen_delete" FunctionName="QLNhaThauModel.Store.PhanQuyen_delete" />
+    <FunctionImportMapping FunctionImportName="PhanQuyen_insert" FunctionName="QLNhaThauModel.Store.PhanQuyen_insert" />
+    <FunctionImportMapping FunctionImportName="PhanQuyen_NDSelectAll" FunctionName="QLNhaThauModel.Store.PhanQuyen_NDSelectAll">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="QLNhaThauModel.PhanQuyen_NDSelectAll_Result">
+          <ScalarProperty Name="TenDangNhap" ColumnName="TenDangNhap" />
+          <ScalarProperty Name="IDNguoiDung" ColumnName="IDNguoiDung" />
+          <ScalarProperty Name="IDPhanQuyen" ColumnName="IDPhanQuyen" />
+          <ScalarProperty Name="IDQuyen" ColumnName="IDQuyen" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="PhanQuyen_select" FunctionName="QLNhaThauModel.Store.PhanQuyen_select">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="QLNhaThauModel.PhanQuyen_select_Result">
+          <ScalarProperty Name="IDPhanQuyen" ColumnName="IDPhanQuyen" />
+          <ScalarProperty Name="NguoiDungID" ColumnName="NguoiDungID" />
+          <ScalarProperty Name="QuyenID" ColumnName="QuyenID" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="PhanQuyen_update" FunctionName="QLNhaThauModel.Store.PhanQuyen_update" />
+    <FunctionImportMapping FunctionImportName="PhanXuongTheoDinhBien_delete" FunctionName="QLNhaThauModel.Store.PhanXuongTheoDinhBien_delete" />
+    <FunctionImportMapping FunctionImportName="PhanXuongTheoDinhBien_insert" FunctionName="QLNhaThauModel.Store.PhanXuongTheoDinhBien_insert" />
+    <FunctionImportMapping FunctionImportName="PhanXuongTheoDinhBien_update" FunctionName="QLNhaThauModel.Store.PhanXuongTheoDinhBien_update" />
+    <FunctionImportMapping FunctionImportName="PheDuyet_Delete" FunctionName="QLNhaThauModel.Store.PheDuyet_Delete" />
+    <FunctionImportMapping FunctionImportName="PheDuyet_Insert" FunctionName="QLNhaThauModel.Store.PheDuyet_Insert" />
+    <FunctionImportMapping FunctionImportName="PheDuyet_SearchByID" FunctionName="QLNhaThauModel.Store.PheDuyet_SearchByID">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="QLNhaThauModel.PheDuyet_SearchByID_Result">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="NguoiDungID" ColumnName="NguoiDungID" />
+          <ScalarProperty Name="LoaiHSID" ColumnName="LoaiHSID" />
+          <ScalarProperty Name="HoSoID" ColumnName="HoSoID" />
+          <ScalarProperty Name="TinhTrang" ColumnName="TinhTrang" />
+          <ScalarProperty Name="GhiChu" ColumnName="GhiChu" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="PheDuyet_select" FunctionName="QLNhaThauModel.Store.PheDuyet_select">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="QLNhaThauModel.PheDuyet_select_Result">
+          <ScalarProperty Name="TenHD" ColumnName="TenHD" />
+          <ScalarProperty Name="Ten" ColumnName="Ten" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="PheDuyet_SelectAll" FunctionName="QLNhaThauModel.Store.PheDuyet_SelectAll">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="QLNhaThauModel.PheDuyet_SelectAll_Result">
+          <ScalarProperty Name="TenHD" ColumnName="TenHD" />
+          <ScalarProperty Name="Ten" ColumnName="Ten" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="GhiChu" ColumnName="GhiChu" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="PheDuyet_SelectAllAT" FunctionName="QLNhaThauModel.Store.PheDuyet_SelectAllAT">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="QLNhaThauModel.PheDuyet_SelectAllAT_Result">
+          <ScalarProperty Name="TenHD" ColumnName="TenHD" />
+          <ScalarProperty Name="Ten" ColumnName="Ten" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="GhiChu" ColumnName="GhiChu" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="PheDuyet_SelectAllGH" FunctionName="QLNhaThauModel.Store.PheDuyet_SelectAllGH">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="QLNhaThauModel.PheDuyet_SelectAllGH_Result">
+          <ScalarProperty Name="TenHD" ColumnName="TenHD" />
+          <ScalarProperty Name="Ten" ColumnName="Ten" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="GhiChu" ColumnName="GhiChu" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="PheDuyet_selectAT" FunctionName="QLNhaThauModel.Store.PheDuyet_selectAT">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="QLNhaThauModel.PheDuyet_selectAT_Result">
+          <ScalarProperty Name="TenHD" ColumnName="TenHD" />
+          <ScalarProperty Name="Ten" ColumnName="Ten" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="PheDuyet_selectGH" FunctionName="QLNhaThauModel.Store.PheDuyet_selectGH">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="QLNhaThauModel.PheDuyet_selectGH_Result">
+          <ScalarProperty Name="TenHD" ColumnName="TenHD" />
+          <ScalarProperty Name="Ten" ColumnName="Ten" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="PheDuyet_selectTH" FunctionName="QLNhaThauModel.Store.PheDuyet_selectTH">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="QLNhaThauModel.PheDuyet_selectTH_Result">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="NguoiDungID" ColumnName="NguoiDungID" />
+          <ScalarProperty Name="LoaiHSID" ColumnName="LoaiHSID" />
+          <ScalarProperty Name="NhaThauID" ColumnName="NhaThauID" />
+          <ScalarProperty Name="HoSoID" ColumnName="HoSoID" />
+          <ScalarProperty Name="Ngay" ColumnName="Ngay" />
+          <ScalarProperty Name="TinhTrang" ColumnName="TinhTrang" />
+          <ScalarProperty Name="GhiChu" ColumnName="GhiChu" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="PheDuyet_Updata" FunctionName="QLNhaThauModel.Store.PheDuyet_Updata" />
+    <FunctionImportMapping FunctionImportName="PheDuyetBHLD_Delete" FunctionName="QLNhaThauModel.Store.PheDuyetBHLD_Delete" />
+    <FunctionImportMapping FunctionImportName="PheDuyetBHLD_Insert" FunctionName="QLNhaThauModel.Store.PheDuyetBHLD_Insert" />
+    <FunctionImportMapping FunctionImportName="PheDuyetBHLD_searchByID" FunctionName="QLNhaThauModel.Store.PheDuyetBHLD_searchByID">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="QLNhaThauModel.PheDuyetBHLD_searchByID_Result">
+          <ScalarProperty Name="IDPD" ColumnName="IDPD" />
+          <ScalarProperty Name="NguoiDungID" ColumnName="NguoiDungID" />
+          <ScalarProperty Name="LoaiHSID" ColumnName="LoaiHSID" />
+          <ScalarProperty Name="DBBHLDID" ColumnName="DBBHLDID" />
+          <ScalarProperty Name="TinhTrang" ColumnName="TinhTrang" />
+          <ScalarProperty Name="GhiChu" ColumnName="GhiChu" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="PheDuyetBHLD_select" FunctionName="QLNhaThauModel.Store.PheDuyetBHLD_select">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="QLNhaThauModel.PheDuyetBHLD_select_Result">
+          <ScalarProperty Name="IDPD" ColumnName="IDPD" />
+          <ScalarProperty Name="NguoiDungID" ColumnName="NguoiDungID" />
+          <ScalarProperty Name="LoaiHSID" ColumnName="LoaiHSID" />
+          <ScalarProperty Name="DBBHLDID" ColumnName="DBBHLDID" />
+          <ScalarProperty Name="TinhTrang" ColumnName="TinhTrang" />
+          <ScalarProperty Name="CapPD" ColumnName="CapPD" />
+          <ScalarProperty Name="GhiChu" ColumnName="GhiChu" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="PheDuyetBHLD_Updata" FunctionName="QLNhaThauModel.Store.PheDuyetBHLD_Updata" />
+    <FunctionImportMapping FunctionImportName="PheDuyetTH_Delete" FunctionName="QLNhaThauModel.Store.PheDuyetTH_Delete" />
+    <FunctionImportMapping FunctionImportName="PheDuyetTH_Insert" FunctionName="QLNhaThauModel.Store.PheDuyetTH_Insert" />
+    <FunctionImportMapping FunctionImportName="PheDuyetTH_searchByID" FunctionName="QLNhaThauModel.Store.PheDuyetTH_searchByID">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="QLNhaThauModel.PheDuyetTH_searchByID_Result">
+          <ScalarProperty Name="IDPDTH" ColumnName="IDPDTH" />
+          <ScalarProperty Name="NguoiDungID" ColumnName="NguoiDungID" />
+          <ScalarProperty Name="LoaiHSID" ColumnName="LoaiHSID" />
+          <ScalarProperty Name="BHLDTHID" ColumnName="BHLDTHID" />
+          <ScalarProperty Name="TinhTrang" ColumnName="TinhTrang" />
+          <ScalarProperty Name="GhiChu" ColumnName="GhiChu" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="PheDuyetTH_select" FunctionName="QLNhaThauModel.Store.PheDuyetTH_select">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="QLNhaThauModel.PheDuyetTH_select_Result">
+          <ScalarProperty Name="IDPDTH" ColumnName="IDPDTH" />
+          <ScalarProperty Name="NguoiDungID" ColumnName="NguoiDungID" />
+          <ScalarProperty Name="LoaiHSID" ColumnName="LoaiHSID" />
+          <ScalarProperty Name="BHLDTHID" ColumnName="BHLDTHID" />
+          <ScalarProperty Name="TinhTrang" ColumnName="TinhTrang" />
+          <ScalarProperty Name="CapPD" ColumnName="CapPD" />
+          <ScalarProperty Name="GhiChu" ColumnName="GhiChu" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="PheDuyetTH_Updata" FunctionName="QLNhaThauModel.Store.PheDuyetTH_Updata" />
+    <FunctionImportMapping FunctionImportName="PhongBan_delete" FunctionName="QLNhaThauModel.Store.PhongBan_delete" />
+    <FunctionImportMapping FunctionImportName="PhongBan_insert" FunctionName="QLNhaThauModel.Store.PhongBan_insert" />
+    <FunctionImportMapping FunctionImportName="PhongBan_PCHN_loadedit" FunctionName="QLNhaThauModel.Store.PhongBan_PCHN_loadedit" />
+    <FunctionImportMapping FunctionImportName="Quyen_delete" FunctionName="QLNhaThauModel.Store.Quyen_delete" />
+    <FunctionImportMapping FunctionImportName="Quyen_insert" FunctionName="QLNhaThauModel.Store.Quyen_insert" />
+    <FunctionImportMapping FunctionImportName="Quyen_SearchByID" FunctionName="QLNhaThauModel.Store.Quyen_SearchByID">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="QLNhaThauModel.Quyen_SearchByID_Result">
+          <ScalarProperty Name="IDQuyen" ColumnName="IDQuyen" />
+          <ScalarProperty Name="TenQuyen" ColumnName="TenQuyen" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="Quyen_select" FunctionName="QLNhaThauModel.Store.Quyen_select">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="QLNhaThauModel.Quyen_select_Result">
+          <ScalarProperty Name="IDQuyen" ColumnName="IDQuyen" />
+          <ScalarProperty Name="TenQuyen" ColumnName="TenQuyen" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="Quyen_update" FunctionName="QLNhaThauModel.Store.Quyen_update" />
+    <FunctionImportMapping FunctionImportName="SoHD_KQHocANT" FunctionName="QLNhaThauModel.Store.SoHD_KQHocANT" />
+    <FunctionImportMapping FunctionImportName="TenNT_HopDong" FunctionName="QLNhaThauModel.Store.TenNT_HopDong">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="QLNhaThauModel.TenNT_HopDong_Result">
+          <ScalarProperty Name="IDNhaThau" ColumnName="IDNhaThau" />
+          <ScalarProperty Name="Ten" ColumnName="Ten" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="TenNT_KQHocANT" FunctionName="QLNhaThauModel.Store.TenNT_KQHocANT" />
+    <FunctionImportMapping FunctionImportName="THDK_delete" FunctionName="QLNhaThauModel.Store.THDK_delete" />
+    <FunctionImportMapping FunctionImportName="THDK_insert" FunctionName="QLNhaThauModel.Store.THDK_insert" />
+    <FunctionImportMapping FunctionImportName="THDK_SearchByID" FunctionName="QLNhaThauModel.Store.THDK_SearchByID" />
+    <FunctionImportMapping FunctionImportName="THDK_update" FunctionName="QLNhaThauModel.Store.THDK_update" />
+    <FunctionImportMapping FunctionImportName="ThoiHanBHLĐ_T_CT_delete" FunctionName="QLNhaThauModel.Store.ThoiHanBHLĐ_T_CT_delete" />
+    <FunctionImportMapping FunctionImportName="ThoiHanBHLĐ_T_CT_insert" FunctionName="QLNhaThauModel.Store.ThoiHanBHLĐ_T_CT_insert" />
+    <FunctionImportMapping FunctionImportName="ThoiHanBHLĐ_T_CT_update" FunctionName="QLNhaThauModel.Store.ThoiHanBHLĐ_T_CT_update" />
+    <FunctionImportMapping FunctionImportName="ThoiHanBHLĐ_T_CT_updateTHNTT" FunctionName="QLNhaThauModel.Store.ThoiHanBHLĐ_T_CT_updateTHNTT" />
+    <FunctionImportMapping FunctionImportName="ThoiHanBHLĐ_T_delete" FunctionName="QLNhaThauModel.Store.ThoiHanBHLĐ_T_delete" />
+    <FunctionImportMapping FunctionImportName="ThoiHanBHLĐ_T_insert" FunctionName="QLNhaThauModel.Store.ThoiHanBHLĐ_T_insert" />
+    <FunctionImportMapping FunctionImportName="ThoiHanBHLĐ_T_insertDS" FunctionName="QLNhaThauModel.Store.ThoiHanBHLĐ_T_insertDS" />
+    <FunctionImportMapping FunctionImportName="ThoiHanBHLĐ_T_update" FunctionName="QLNhaThauModel.Store.ThoiHanBHLĐ_T_update" />
+    <FunctionImportMapping FunctionImportName="ThoiHanBHLDDK_delete" FunctionName="QLNhaThauModel.Store.ThoiHanBHLDDK_delete" />
+    <FunctionImportMapping FunctionImportName="ThoiHanBHLDDK_insert" FunctionName="QLNhaThauModel.Store.ThoiHanBHLDDK_insert" />
+    <FunctionImportMapping FunctionImportName="ThoiHanBHLDDK_insertDS" FunctionName="QLNhaThauModel.Store.ThoiHanBHLDDK_insertDS" />
+    <FunctionImportMapping FunctionImportName="ThoiHanBHLDDK_searchByID" FunctionName="QLNhaThauModel.Store.ThoiHanBHLDDK_searchByID">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="QLNhaThauModel.ThoiHanBHLDDK_searchByID_Result">
+          <ScalarProperty Name="IDTHDK" ColumnName="IDTHDK" />
+          <ScalarProperty Name="NhanSuID" ColumnName="NhanSuID" />
+          <ScalarProperty Name="NgayNhanViec" ColumnName="NgayNhanViec" />
+          <ScalarProperty Name="DBDKID" ColumnName="DBDKID" />
+          <ScalarProperty Name="PhongBanID" ColumnName="PhongBanID" />
+          <ScalarProperty Name="PhanXuongID" ColumnName="PhanXuongID" />
+          <ScalarProperty Name="ToID" ColumnName="ToID" />
+          <ScalarProperty Name="VTLVID" ColumnName="VTLVID" />
+          <ScalarProperty Name="PheDuyetID" ColumnName="PheDuyetID" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="ThoiHanBHLDDK_selectNV" FunctionName="QLNhaThauModel.Store.ThoiHanBHLDDK_selectNV">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="QLNhaThauModel.ThoiHanBHLDDK_selectNV_Result">
+          <ScalarProperty Name="IDTHDK" ColumnName="IDTHDK" />
+          <ScalarProperty Name="NhanSuID" ColumnName="NhanSuID" />
+          <ScalarProperty Name="NgayNhanViec" ColumnName="NgayNhanViec" />
+          <ScalarProperty Name="DBDKID" ColumnName="DBDKID" />
+          <ScalarProperty Name="PhongBanID" ColumnName="PhongBanID" />
+          <ScalarProperty Name="PhanXuongID" ColumnName="PhanXuongID" />
+          <ScalarProperty Name="ToID" ColumnName="ToID" />
+          <ScalarProperty Name="VTLVID" ColumnName="VTLVID" />
+          <ScalarProperty Name="PheDuyetID" ColumnName="PheDuyetID" />
+          <ScalarProperty Name="MaNV" ColumnName="MaNV" />
+          <ScalarProperty Name="HoTen" ColumnName="HoTen" />
+          <ScalarProperty Name="TenPhongBan" ColumnName="TenPhongBan" />
+          <ScalarProperty Name="TenViTri" ColumnName="TenViTri" />
+          <ScalarProperty Name="TenTo" ColumnName="TenTo" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="ThoiHanBHLDDK_update" FunctionName="QLNhaThauModel.Store.ThoiHanBHLDDK_update" />
+    <FunctionImportMapping FunctionImportName="ThoiHanBHLDDK_update_db" FunctionName="QLNhaThauModel.Store.ThoiHanBHLDDK_update_db" />
+    <FunctionImportMapping FunctionImportName="ThoiHanBHLDDK_updatePB" FunctionName="QLNhaThauModel.Store.ThoiHanBHLDDK_updatePB" />
+    <FunctionImportMapping FunctionImportName="ThoiHanBHLDDK_updatePD" FunctionName="QLNhaThauModel.Store.ThoiHanBHLDDK_updatePD" />
+    <FunctionImportMapping FunctionImportName="ThoiHanBHLDDK_updateTo" FunctionName="QLNhaThauModel.Store.ThoiHanBHLDDK_updateTo" />
+    <FunctionImportMapping FunctionImportName="ThoiHanBHLDDK_updateVT" FunctionName="QLNhaThauModel.Store.ThoiHanBHLDDK_updateVT" />
+    <FunctionImportMapping FunctionImportName="ThoiHanBHLDDKCT_delete" FunctionName="QLNhaThauModel.Store.ThoiHanBHLDDKCT_delete" />
+    <FunctionImportMapping FunctionImportName="ThoiHanBHLDDKCT_deleteAll" FunctionName="QLNhaThauModel.Store.ThoiHanBHLDDKCT_deleteAll" />
+    <FunctionImportMapping FunctionImportName="ThoiHanBHLDDKCT_insert" FunctionName="QLNhaThauModel.Store.ThoiHanBHLDDKCT_insert" />
+    <FunctionImportMapping FunctionImportName="ThoiHanBHLDDKCT_InsertDS" FunctionName="QLNhaThauModel.Store.ThoiHanBHLDDKCT_InsertDS" />
+    <FunctionImportMapping FunctionImportName="ThoiHanBHLDDKCT_searchByID" FunctionName="QLNhaThauModel.Store.ThoiHanBHLDDKCT_searchByID">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="QLNhaThauModel.ThoiHanBHLDDKCT_searchByID_Result">
+          <ScalarProperty Name="IDTHDDKCT" ColumnName="IDTHDDKCT" />
+          <ScalarProperty Name="THDKID" ColumnName="THDKID" />
+          <ScalarProperty Name="BHLDID" ColumnName="BHLDID" />
+          <ScalarProperty Name="ThoiHan" ColumnName="ThoiHan" />
+          <ScalarProperty Name="NgayNV" ColumnName="NgayNV" />
+          <ScalarProperty Name="ThoiHanNTT" ColumnName="ThoiHanNTT" />
+          <ScalarProperty Name="SoLuong" ColumnName="SoLuong" />
+          <ScalarProperty Name="Size" ColumnName="Size" />
+          <ScalarProperty Name="IDSD" ColumnName="IDSD" />
+          <ScalarProperty Name="GhiChu" ColumnName="GhiChu" />
+          <ScalarProperty Name="SoLuongThuHoi" ColumnName="SoLuongThuHoi" />
+          <ScalarProperty Name="ThuHoiTaiChe" ColumnName="ThuHoiTaiChe" />
+          <ScalarProperty Name="ThuHoiTieuHuy" ColumnName="ThuHoiTieuHuy" />
+          <ScalarProperty Name="VatTuID" ColumnName="VatTuID" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="ThoiHanBHLDDKCT_Size" FunctionName="QLNhaThauModel.Store.ThoiHanBHLDDKCT_Size" />
+    <FunctionImportMapping FunctionImportName="ThoiHanBHLDDKCT_update" FunctionName="QLNhaThauModel.Store.ThoiHanBHLDDKCT_update" />
+    <FunctionImportMapping FunctionImportName="ThoiHanBHLDDKCT_updateMVT" FunctionName="QLNhaThauModel.Store.ThoiHanBHLDDKCT_updateMVT" />
+    <FunctionImportMapping FunctionImportName="ThoiHanBHLDDKCT_UpdateTH" FunctionName="QLNhaThauModel.Store.ThoiHanBHLDDKCT_UpdateTH" />
+    <FunctionImportMapping FunctionImportName="ThoiHanBHLDDKCT_updateTHNTT" FunctionName="QLNhaThauModel.Store.ThoiHanBHLDDKCT_updateTHNTT" />
+    <FunctionImportMapping FunctionImportName="ThoiHanBHLDTH_delete" FunctionName="QLNhaThauModel.Store.ThoiHanBHLDTH_delete" />
+    <FunctionImportMapping FunctionImportName="ThoiHanBHLDTH_insert" FunctionName="QLNhaThauModel.Store.ThoiHanBHLDTH_insert" />
+    <FunctionImportMapping FunctionImportName="ThoiHanBHLDTH_insertDS" FunctionName="QLNhaThauModel.Store.ThoiHanBHLDTH_insertDS" />
+    <FunctionImportMapping FunctionImportName="ThoiHanBHLDTH_searchByID" FunctionName="QLNhaThauModel.Store.ThoiHanBHLDTH_searchByID">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="QLNhaThauModel.ThoiHanBHLDTH_searchByID_Result">
+          <ScalarProperty Name="IDTHTH" ColumnName="IDTHTH" />
+          <ScalarProperty Name="NhanSuID" ColumnName="NhanSuID" />
+          <ScalarProperty Name="NgayVaoLam" ColumnName="NgayVaoLam" />
+          <ScalarProperty Name="PhongBanID" ColumnName="PhongBanID" />
+          <ScalarProperty Name="ToID" ColumnName="ToID" />
+          <ScalarProperty Name="VTLVID" ColumnName="VTLVID" />
+          <ScalarProperty Name="PheDuyetID" ColumnName="PheDuyetID" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="ThoiHanBHLDTH_update" FunctionName="QLNhaThauModel.Store.ThoiHanBHLDTH_update" />
+    <FunctionImportMapping FunctionImportName="ThoiHanBHLDTH_updatePB" FunctionName="QLNhaThauModel.Store.ThoiHanBHLDTH_updatePB" />
+    <FunctionImportMapping FunctionImportName="ThoiHanBHLDTH_updatePD" FunctionName="QLNhaThauModel.Store.ThoiHanBHLDTH_updatePD" />
+    <FunctionImportMapping FunctionImportName="ThoiHanBHLDTH_updateTo" FunctionName="QLNhaThauModel.Store.ThoiHanBHLDTH_updateTo" />
+    <FunctionImportMapping FunctionImportName="ThoiHanBHLDTH_updateVT" FunctionName="QLNhaThauModel.Store.ThoiHanBHLDTH_updateVT" />
+    <FunctionImportMapping FunctionImportName="ThoiHanBHLDTHCT_delete" FunctionName="QLNhaThauModel.Store.ThoiHanBHLDTHCT_delete" />
+    <FunctionImportMapping FunctionImportName="ThoiHanBHLDTHCT_deleteAll" FunctionName="QLNhaThauModel.Store.ThoiHanBHLDTHCT_deleteAll" />
+    <FunctionImportMapping FunctionImportName="ThoiHanBHLDTHCT_insert" FunctionName="QLNhaThauModel.Store.ThoiHanBHLDTHCT_insert" />
+    <FunctionImportMapping FunctionImportName="ThoiHanBHLDTHCT_InsertDS" FunctionName="QLNhaThauModel.Store.ThoiHanBHLDTHCT_InsertDS" />
+    <FunctionImportMapping FunctionImportName="ThoiHanBHLDTHCT_searchByID" FunctionName="QLNhaThauModel.Store.ThoiHanBHLDTHCT_searchByID">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="QLNhaThauModel.ThoiHanBHLDTHCT_searchByID_Result">
+          <ScalarProperty Name="IDTHTHCT" ColumnName="IDTHTHCT" />
+          <ScalarProperty Name="THTHID" ColumnName="THTHID" />
+          <ScalarProperty Name="BHLDID" ColumnName="BHLDID" />
+          <ScalarProperty Name="ThoiHan" ColumnName="ThoiHan" />
+          <ScalarProperty Name="NgayNV" ColumnName="NgayNV" />
+          <ScalarProperty Name="ThoiHanNTT" ColumnName="ThoiHanNTT" />
+          <ScalarProperty Name="SoLuong" ColumnName="SoLuong" />
+          <ScalarProperty Name="IDSD" ColumnName="IDSD" />
+          <ScalarProperty Name="GhiChu" ColumnName="GhiChu" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="ThoiHanBHLDTHCT_update" FunctionName="QLNhaThauModel.Store.ThoiHanBHLDTHCT_update" />
+    <FunctionImportMapping FunctionImportName="ThoiHanBHLDTHCT_updateTHNTT" FunctionName="QLNhaThauModel.Store.ThoiHanBHLDTHCT_updateTHNTT" />
+    <FunctionImportMapping FunctionImportName="ThuHoiBHLD_delete" FunctionName="QLNhaThauModel.Store.ThuHoiBHLD_delete" />
+    <FunctionImportMapping FunctionImportName="ThuHoiBHLD_insert" FunctionName="QLNhaThauModel.Store.ThuHoiBHLD_insert" />
+    <FunctionImportMapping FunctionImportName="ThuHoiBHLD_searchByID" FunctionName="QLNhaThauModel.Store.ThuHoiBHLD_searchByID">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="QLNhaThauModel.ThuHoiBHLD_searchByID_Result">
+          <ScalarProperty Name="IDThuHoi" ColumnName="IDThuHoi" />
+          <ScalarProperty Name="NhanSuID" ColumnName="NhanSuID" />
+          <ScalarProperty Name="PhongBanID" ColumnName="PhongBanID" />
+          <ScalarProperty Name="VTLVID" ColumnName="VTLVID" />
+          <ScalarProperty Name="NgayTH" ColumnName="NgayTH" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="ThuHoiBHLD_update" FunctionName="QLNhaThauModel.Store.ThuHoiBHLD_update" />
+    <FunctionImportMapping FunctionImportName="ThuHoiBHLDCT_delete" FunctionName="QLNhaThauModel.Store.ThuHoiBHLDCT_delete" />
+    <FunctionImportMapping FunctionImportName="ThuHoiBHLDCT_insert" FunctionName="QLNhaThauModel.Store.ThuHoiBHLDCT_insert" />
+    <FunctionImportMapping FunctionImportName="ThuHoiBHLDCT_searchByID" FunctionName="QLNhaThauModel.Store.ThuHoiBHLDCT_searchByID">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="QLNhaThauModel.ThuHoiBHLDCT_searchByID_Result">
+          <ScalarProperty Name="IDTHCT" ColumnName="IDTHCT" />
+          <ScalarProperty Name="ThuHoiID" ColumnName="ThuHoiID" />
+          <ScalarProperty Name="BHLDID" ColumnName="BHLDID" />
+          <ScalarProperty Name="SoLuong" ColumnName="SoLuong" />
+          <ScalarProperty Name="Size" ColumnName="Size" />
+          <ScalarProperty Name="TinhTrangID" ColumnName="TinhTrangID" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="ThuHoiBHLDCT_update" FunctionName="QLNhaThauModel.Store.ThuHoiBHLDCT_update" />
+    <FunctionImportMapping FunctionImportName="TieuHao_delete" FunctionName="QLNhaThauModel.Store.TieuHao_delete" />
+    <FunctionImportMapping FunctionImportName="TieuHao_insert" FunctionName="QLNhaThauModel.Store.TieuHao_insert" />
+    <FunctionImportMapping FunctionImportName="TieuHao_save" FunctionName="QLNhaThauModel.Store.TieuHao_save" />
+    <FunctionImportMapping FunctionImportName="TieuHao_SearchByID" FunctionName="QLNhaThauModel.Store.TieuHao_SearchByID" />
+    <FunctionImportMapping FunctionImportName="TieuHao_SearchByIDKH" FunctionName="QLNhaThauModel.Store.TieuHao_SearchByIDKH" />
+    <FunctionImportMapping FunctionImportName="TieuHao_update" FunctionName="QLNhaThauModel.Store.TieuHao_update" />
+    <FunctionImportMapping FunctionImportName="TieuHao_updateKH" FunctionName="QLNhaThauModel.Store.TieuHao_updateKH" />
+    <FunctionImportMapping FunctionImportName="ToLamViec_delete" FunctionName="QLNhaThauModel.Store.ToLamViec_delete" />
+    <FunctionImportMapping FunctionImportName="ToLamViec_insert" FunctionName="QLNhaThauModel.Store.ToLamViec_insert" />
+    <FunctionImportMapping FunctionImportName="ToLamViec_update" FunctionName="QLNhaThauModel.Store.ToLamViec_update" />
+    <FunctionImportMapping FunctionImportName="TongQuan_Select" FunctionName="QLNhaThauModel.Store.TongQuan_Select" />
+    <FunctionImportMapping FunctionImportName="ToTheoDinhBien_delete" FunctionName="QLNhaThauModel.Store.ToTheoDinhBien_delete" />
+    <FunctionImportMapping FunctionImportName="ToTheoDinhBien_insert" FunctionName="QLNhaThauModel.Store.ToTheoDinhBien_insert" />
+    <FunctionImportMapping FunctionImportName="ToTheoDinhBien_update" FunctionName="QLNhaThauModel.Store.ToTheoDinhBien_update" />
+    <FunctionImportMapping FunctionImportName="TrangBiDK_delete" FunctionName="QLNhaThauModel.Store.TrangBiDK_delete" />
+    <FunctionImportMapping FunctionImportName="TrangBiDK_insert" FunctionName="QLNhaThauModel.Store.TrangBiDK_insert" />
+    <FunctionImportMapping FunctionImportName="TrangBiDK_SearchByID" FunctionName="QLNhaThauModel.Store.TrangBiDK_SearchByID">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="QLNhaThauModel.TrangBiDK_SearchByID_Result">
+          <ScalarProperty Name="IDTBDK" ColumnName="IDTBDK" />
+          <ScalarProperty Name="TenTrangBi" ColumnName="TenTrangBi" />
+          <ScalarProperty Name="DonViTinh" ColumnName="DonViTinh" />
+          <ScalarProperty Name="TBID" ColumnName="TBID" />
+          <ScalarProperty Name="LoaiSize" ColumnName="LoaiSize" />
+          <ScalarProperty Name="Loai_ThuHoi" ColumnName="Loai_ThuHoi" />
+          <ScalarProperty Name="GiaTien" ColumnName="GiaTien" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="TrangBiDK_update" FunctionName="QLNhaThauModel.Store.TrangBiDK_update" />
+    <FunctionImportMapping FunctionImportName="TrangBiTH_delete" FunctionName="QLNhaThauModel.Store.TrangBiTH_delete" />
+    <FunctionImportMapping FunctionImportName="TrangBiTH_insert" FunctionName="QLNhaThauModel.Store.TrangBiTH_insert" />
+    <FunctionImportMapping FunctionImportName="TrangBiTH_SearchByID" FunctionName="QLNhaThauModel.Store.TrangBiTH_SearchByID">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="QLNhaThauModel.TrangBiTH_SearchByID_Result">
+          <ScalarProperty Name="IDTBTH" ColumnName="IDTBTH" />
+          <ScalarProperty Name="TenTrangBi" ColumnName="TenTrangBi" />
+          <ScalarProperty Name="DonViTinh" ColumnName="DonViTinh" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="TrangBiTH_update" FunctionName="QLNhaThauModel.Store.TrangBiTH_update" />
+    <FunctionImportMapping FunctionImportName="Upload_delete" FunctionName="QLNhaThauModel.Store.Upload_delete" />
+    <FunctionImportMapping FunctionImportName="Upload_insert" FunctionName="QLNhaThauModel.Store.Upload_insert" />
+    <FunctionImportMapping FunctionImportName="Upload_searchByID" FunctionName="QLNhaThauModel.Store.Upload_searchByID">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="QLNhaThauModel.Upload_searchByID_Result">
+          <ScalarProperty Name="IDUpload" ColumnName="IDUpload" />
+          <ScalarProperty Name="PhongBanID" ColumnName="PhongBanID" />
+          <ScalarProperty Name="NhanVien_TK" ColumnName="NhanVien_TK" />
+          <ScalarProperty Name="TenFile" ColumnName="TenFile" />
+          <ScalarProperty Name="FilePath" ColumnName="FilePath" />
+          <ScalarProperty Name="NgayTK" ColumnName="NgayTK" />
+          <ScalarProperty Name="GhiChu" ColumnName="GhiChu" />
+          <ScalarProperty Name="TPBP" ColumnName="TPBP" />
+          <ScalarProperty Name="TKTPBP" ColumnName="TKTPBP" />
+          <ScalarProperty Name="NgayKDBP" ColumnName="NgayKDBP" />
+          <ScalarProperty Name="NVAT" ColumnName="NVAT" />
+          <ScalarProperty Name="TKNVAT" ColumnName="TKNVAT" />
+          <ScalarProperty Name="NgayKDNVAT" ColumnName="NgayKDNVAT" />
+          <ScalarProperty Name="TPAT" ColumnName="TPAT" />
+          <ScalarProperty Name="TKTPAT" ColumnName="TKTPAT" />
+          <ScalarProperty Name="NgayKDTPAT" ColumnName="NgayKDTPAT" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="Upload_Signer" FunctionName="QLNhaThauModel.Store.Upload_Signer" />
+    <FunctionImportMapping FunctionImportName="Upload_update" FunctionName="QLNhaThauModel.Store.Upload_update" />
+    <FunctionImportMapping FunctionImportName="Upload_updateNVAT" FunctionName="QLNhaThauModel.Store.Upload_updateNVAT" />
+    <FunctionImportMapping FunctionImportName="Upload_updateTPAT" FunctionName="QLNhaThauModel.Store.Upload_updateTPAT" />
+    <FunctionImportMapping FunctionImportName="Upload_updateTPBP" FunctionName="QLNhaThauModel.Store.Upload_updateTPBP" />
+    <FunctionImportMapping FunctionImportName="UploadDuration_delete" FunctionName="QLNhaThauModel.Store.UploadDuration_delete" />
+    <FunctionImportMapping FunctionImportName="UploadDuration_insert" FunctionName="QLNhaThauModel.Store.UploadDuration_insert" />
+    <FunctionImportMapping FunctionImportName="UploadDuration_searchByID" FunctionName="QLNhaThauModel.Store.UploadDuration_searchByID">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="QLNhaThauModel.UploadDuration_searchByID_Result">
+          <ScalarProperty Name="IDUploadDuration" ColumnName="IDUploadDuration" />
+          <ScalarProperty Name="PhongBanID" ColumnName="PhongBanID" />
+          <ScalarProperty Name="TenFile" ColumnName="TenFile" />
+          <ScalarProperty Name="FilePath" ColumnName="FilePath" />
+          <ScalarProperty Name="NgayTK" ColumnName="NgayTK" />
+          <ScalarProperty Name="GhiChu" ColumnName="GhiChu" />
+          <ScalarProperty Name="TPBP" ColumnName="TPBP" />
+          <ScalarProperty Name="TKTPBP" ColumnName="TKTPBP" />
+          <ScalarProperty Name="NgayKDBP" ColumnName="NgayKDBP" />
+          <ScalarProperty Name="NVAT" ColumnName="NVAT" />
+          <ScalarProperty Name="TKNVAT" ColumnName="TKNVAT" />
+          <ScalarProperty Name="NgayKDNVAT" ColumnName="NgayKDNVAT" />
+          <ScalarProperty Name="TPAT" ColumnName="TPAT" />
+          <ScalarProperty Name="TKTPAT" ColumnName="TKTPAT" />
+          <ScalarProperty Name="NgayKDTPAT" ColumnName="NgayKDTPAT" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="UploadDuration_Signer" FunctionName="QLNhaThauModel.Store.UploadDuration_Signer" />
+    <FunctionImportMapping FunctionImportName="UploadDuration_update" FunctionName="QLNhaThauModel.Store.UploadDuration_update" />
+    <FunctionImportMapping FunctionImportName="UploadDuration_updateNVAT" FunctionName="QLNhaThauModel.Store.UploadDuration_updateNVAT" />
+    <FunctionImportMapping FunctionImportName="UploadDuration_updateTPAT" FunctionName="QLNhaThauModel.Store.UploadDuration_updateTPAT" />
+    <FunctionImportMapping FunctionImportName="UploadDuration_updateTPBP" FunctionName="QLNhaThauModel.Store.UploadDuration_updateTPBP" />
+    <FunctionImportMapping FunctionImportName="ViPham_delete" FunctionName="QLNhaThauModel.Store.ViPham_delete" />
+    <FunctionImportMapping FunctionImportName="ViPham_insert" FunctionName="QLNhaThauModel.Store.ViPham_insert" />
+    <FunctionImportMapping FunctionImportName="ViPham_searchByID" FunctionName="QLNhaThauModel.Store.ViPham_searchByID">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="QLNhaThauModel.ViPham_searchByID_Result">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="NhanVienNTID" ColumnName="NhanVienNTID" />
+          <ScalarProperty Name="NhaThauID" ColumnName="NhaThauID" />
+          <ScalarProperty Name="HopDongID" ColumnName="HopDongID" />
+          <ScalarProperty Name="NoiDungVP" ColumnName="NoiDungVP" />
+          <ScalarProperty Name="NgayVP" ColumnName="NgayVP" />
+          <ScalarProperty Name="MucVP" ColumnName="MucVP" />
+          <ScalarProperty Name="TSVP" ColumnName="TSVP" />
+          <ScalarProperty Name="TtThe" ColumnName="TtThe" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="ViPham_select" FunctionName="QLNhaThauModel.Store.ViPham_select">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="QLNhaThauModel.ViPham_select_Result">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="NhanVienNTID" ColumnName="NhanVienNTID" />
+          <ScalarProperty Name="NhaThauID" ColumnName="NhaThauID" />
+          <ScalarProperty Name="HopDongID" ColumnName="HopDongID" />
+          <ScalarProperty Name="NoiDungVP" ColumnName="NoiDungVP" />
+          <ScalarProperty Name="NgayVP" ColumnName="NgayVP" />
+          <ScalarProperty Name="MucVP" ColumnName="MucVP" />
+          <ScalarProperty Name="TSVP" ColumnName="TSVP" />
+          <ScalarProperty Name="TtThe" ColumnName="TtThe" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="ViPham_update" FunctionName="QLNhaThauModel.Store.ViPham_update" />
+    <FunctionImportMapping FunctionImportName="Vitri_insert" FunctionName="QLNhaThauModel.Store.Vitri_insert" />
+    <FunctionImportMapping FunctionImportName="ViTriLamViec_delete" FunctionName="QLNhaThauModel.Store.ViTriLamViec_delete" />
+    <FunctionImportMapping FunctionImportName="ViTriLamViec_insert" FunctionName="QLNhaThauModel.Store.ViTriLamViec_insert" />
+    <FunctionImportMapping FunctionImportName="ViTriLamViec_update" FunctionName="QLNhaThauModel.Store.ViTriLamViec_update" />
+    <FunctionImportMapping FunctionImportName="ViTriTheoDinhBien_delete" FunctionName="QLNhaThauModel.Store.ViTriTheoDinhBien_delete" />
+    <FunctionImportMapping FunctionImportName="ViTriTheoDinhBien_insert" FunctionName="QLNhaThauModel.Store.ViTriTheoDinhBien_insert" />
+    <FunctionImportMapping FunctionImportName="ViTriTheoDinhBien_update" FunctionName="QLNhaThauModel.Store.ViTriTheoDinhBien_update" />
+    <FunctionImportMapping FunctionImportName="DinhBienNV_SelectNVM" FunctionName="QLNhaThauModel.Store.DinhBienNV_SelectNVM">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="QLNhaThauModel.DinhBienNV_SelectNVM_Result">
+          <ScalarProperty Name="IDBDNV" ColumnName="IDBDNV" />
+          <ScalarProperty Name="MaNV" ColumnName="MaNV" />
+          <ScalarProperty Name="HoTen" ColumnName="HoTen" />
+          <ScalarProperty Name="NgaySinh" ColumnName="NgaySinh" />
+          <ScalarProperty Name="PhongBanID" ColumnName="PhongBanID" />
+          <ScalarProperty Name="VTLVID" ColumnName="VTLVID" />
+          <ScalarProperty Name="NgayXuat" ColumnName="NgayXuat" />
+          <ScalarProperty Name="TinhTrangID" ColumnName="TinhTrangID" />
+          <ScalarProperty Name="TenPhongBan" ColumnName="TenPhongBan" />
+          <ScalarProperty Name="TenViTri" ColumnName="TenViTri" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="ThoiHanBHLĐ_T_PD" FunctionName="QLNhaThauModel.Store.ThoiHanBHLĐ_T_PD" />
+    <FunctionImportMapping FunctionImportName="Upload_insert_all" FunctionName="QLNhaThauModel.Store.Upload_insert_all" />
+    <EntitySetMapping Name="CapNhatThuHois">
+      <EntityTypeMapping TypeName="QLNhaThauModel.CapNhatThuHoi">
+        <MappingFragment StoreEntitySet="CapNhatThuHoi">
+          <ScalarProperty Name="size" ColumnName="size" />
+          <ScalarProperty Name="id_nhan_vien" ColumnName="id_nhan_vien" />
+          <ScalarProperty Name="loai_thu_hoi" ColumnName="loai_thu_hoi" />
+          <ScalarProperty Name="thoi_gian_cap_nhat" ColumnName="thoi_gian_cap_nhat" />
+          <ScalarProperty Name="thoi_gian_khoi_tao" ColumnName="thoi_gian_khoi_tao" />
+          <ScalarProperty Name="ghi_chu" ColumnName="ghi_chu" />
+          <ScalarProperty Name="so_luong_tai_che" ColumnName="so_luong_tai_che" />
+          <ScalarProperty Name="so_luong_tieu_huy" ColumnName="so_luong_tieu_huy" />
+          <ScalarProperty Name="so_luong" ColumnName="so_luong" />
+          <ScalarProperty Name="id_bhld" ColumnName="id_bhld" />
+          <ScalarProperty Name="ngay_cap_nhat" ColumnName="ngay_cap_nhat" />
+          <ScalarProperty Name="id" ColumnName="id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="CapNhatThuHoiSVTTs">
+      <EntityTypeMapping TypeName="QLNhaThauModel.CapNhatThuHoiSVTT">
+        <MappingFragment StoreEntitySet="CapNhatThuHoiSVTT">
+          <ScalarProperty Name="size" ColumnName="size" />
+          <ScalarProperty Name="phong_ban" ColumnName="phong_ban" />
+          <ScalarProperty Name="ho_ten_nhan_vien" ColumnName="ho_ten_nhan_vien" />
+          <ScalarProperty Name="ma_nhan_vien" ColumnName="ma_nhan_vien" />
+          <ScalarProperty Name="loai_thu_hoi" ColumnName="loai_thu_hoi" />
+          <ScalarProperty Name="thoi_gian_cap_nhat" ColumnName="thoi_gian_cap_nhat" />
+          <ScalarProperty Name="thoi_gian_khoi_tao" ColumnName="thoi_gian_khoi_tao" />
+          <ScalarProperty Name="ghi_chu" ColumnName="ghi_chu" />
+          <ScalarProperty Name="so_luong_tai_che" ColumnName="so_luong_tai_che" />
+          <ScalarProperty Name="so_luong_tieu_huy" ColumnName="so_luong_tieu_huy" />
+          <ScalarProperty Name="so_luong" ColumnName="so_luong" />
+          <ScalarProperty Name="id_bhld" ColumnName="id_bhld" />
+          <ScalarProperty Name="ngay_cap_nhat" ColumnName="ngay_cap_nhat" />
+          <ScalarProperty Name="id" ColumnName="id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+  </EntityContainerMapping>
+</Mapping>

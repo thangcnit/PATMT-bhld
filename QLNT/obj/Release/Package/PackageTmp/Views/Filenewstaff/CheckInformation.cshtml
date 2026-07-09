@@ -1,0 +1,134 @@
+﻿@model QLNT.Models.Protection.FilenewstaffValidation
+<script src="~/Content/assets/Chonse/chosen.jquery.js"></script>
+<link href="~/Content/assets/Chonse/chosen.css" rel="stylesheet" />
+@using (Html.BeginForm("CheckInformation", "Filenewstaff", FormMethod.Post, new { enctype = "multipart/form-data" }))
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(model => model.IDUpload)
+    @Html.HiddenFor(model => model.PhongBanID)
+    <div class="modal-dialog" id="form" style="margin-top: 7%;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 id="ModalTitle"></h5>
+                <a href="#" class="close" data-dismiss="modal">&times;</a>
+            </div>
+            @{
+                int PhongBanID = (int)ViewBag.IDPhongBan;
+
+                if (PhongBanID == 31)
+                {
+                    <div class="modal-body">
+                        <fieldset id="SubmitForm">
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <div class="form-group" style="display:flex;width:100%;">
+                                        <div class="col-md-4" style="padding-top:1%;">
+                                            <span class="small mb-2" style="font-size:15px;">NV P. ATMT : </span>
+                                        </div>
+                                        <div class="col-md-8" style="text-align:left;">
+                                            @Html.DropDownListFor(model => model.NVAT, ViewBag.NVATMTList as SelectList, "----- Chọn NV P. ATMT -----", new { @id = "NVAT", @class = "form-control" })
+                                            @Html.ValidationMessageFor(model => model.NVAT, "", new { @class = "text-danger" })
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-12">
+                                    <div class="form-group" style="display:flex;width:100%;">
+                                        <div class="col-md-4" style="padding-top:1%;">
+                                            <span class="small mb-2" style="font-size:15px;">TP P. ATMT : </span>
+                                        </div>
+                                        <div class="col-md-8" style="text-align:left;">
+                                            @Html.DropDownListFor(model => model.TPAT, ViewBag.TPPATMTList as SelectList, "----- Chọn TP P. ATMT -----", new { @id = "TPAT", @class = "form-control" })
+                                            @Html.ValidationMessageFor(model => model.TPAT, "", new { @class = "text-danger" })
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="btn-margin-top text-center">
+
+                                <input type="submit" value="Trình ký" class="btn btn-success pull-right" />
+                            </div>
+
+                        </fieldset>
+                    </div>
+                }
+                else
+                {
+                    <div class="modal-body">
+                        <fieldset id="SubmitForm">
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <div class="form-group" style="display:flex;width:100%;">
+                                        <div class="col-md-4" style="padding-top:1%;">
+                                            <span class="small mb-2" style="font-size:15px;">TP BP/NM &nbsp; &nbsp;: </span>
+                                        </div>
+                                        <div class="col-md-8" style="text-align:left;">
+                                            @Html.DropDownListFor(model => model.TPBP, ViewBag.TPBPList as SelectList, "----- Chọn TP BP/NM -----", new { @id = "TPBP", @class = "form-control" })
+                                            @Html.ValidationMessageFor(model => model.TPBP, "", new { @class = "text-danger" })
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-12">
+                                    <div class="form-group" style="display:flex;width:100%;">
+                                        <div class="col-md-4" style="padding-top:1%;">
+                                            <span class="small mb-2" style="font-size:15px;">NV P. ATMT : </span>
+                                        </div>
+                                        <div class="col-md-8" style="text-align:left;">
+                                            @Html.DropDownListFor(model => model.NVAT, ViewBag.NVATMTList as SelectList, "----- Chọn NV P. ATMT -----", new { @id = "NVAT", @class = "form-control" })
+                                            @Html.ValidationMessageFor(model => model.NVAT, "", new { @class = "text-danger" })
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-12">
+                                    <div class="form-group" style="display:flex;width:100%;">
+                                        <div class="col-md-4" style="padding-top:1%;">
+                                            <span class="small mb-2" style="font-size:15px;">TP P. ATMT : </span>
+                                        </div>
+                                        <div class="col-md-8" style="text-align:left;">
+                                            @Html.DropDownListFor(model => model.TPAT, ViewBag.TPPATMTList as SelectList, "----- Chọn TP P. ATMT -----", new { @id = "TPAT", @class = "form-control" })
+                                            @Html.ValidationMessageFor(model => model.TPAT, "", new { @class = "text-danger" })
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="btn-margin-top text-center">
+
+                                <input type="submit" value="Trình ký" class="btn btn-success pull-right" />
+                            </div>
+
+                        </fieldset>
+                    </div>
+                }
+            }
+
+        </div>
+    </div>
+
+}
+
+
+<script>
+    $(document).ready(function () {
+        $("#bnt-hide").click(function () {
+            $("p").hide();
+        });
+</script>
+<script type="text/javascript">
+
+    $("#TPBP").chosen({
+        width: "100%"
+    });
+    $("#NVAT").chosen({
+        width: "100%"
+    });
+    $("#TPAT").chosen({
+        width: "100%"
+    });
+
+</script>
+
+
+
+
+
+
+

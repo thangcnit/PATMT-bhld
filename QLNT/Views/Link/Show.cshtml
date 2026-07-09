@@ -1,0 +1,473 @@
+﻿
+@{
+    ViewBag.Title = "Show";
+    Layout = "~/Views/Shared/Layout_Pulish.cshtml";
+}
+
+<link href="~/Content/assets/css/PagedList.css" rel="stylesheet" />
+
+@using QLNT.Models
+@model PagedList.IPagedList<PeriodicdetailsValidation>
+@using PagedList.Mvc
+
+<link href="~/Content/assets/css/PagedList.css" rel="stylesheet" />
+<script src="~/Content/assets/Chonse/chosen.jquery.js"></script>
+<link href="~/Content/assets/Chonse/chosen.css" rel="stylesheet" />
+
+@if (TempData["msgSuccess"] != null)
+{
+    @Html.Raw(TempData["msgSuccess"])
+}
+@if (TempData["msgError"] != null)
+{
+    @Html.Raw(TempData["msgError"])
+}
+
+@{
+    QLNhaThauEntities db_context = new QLNhaThauEntities();
+    int UpLoadID = Convert.ToInt32(ViewBag.IDUpload);
+    var Models = db_context.Uploads.Where(x => x.IDUpload == UpLoadID).ToList();
+    var Items = db_context.Uploads.Where(x => x.IDUpload == UpLoadID).FirstOrDefault();
+    var nd = db_context.NguoiDungs.Where(x => x.IDNguoiDung == MyAuthentication.IDNguoidung).SingleOrDefault();
+    var pbt = db_context.PhongBans.Where(x => x.IDPhongBan == nd.NhanVien.IDPhongBan).SingleOrDefault();
+}
+
+<div class="app-main__outer" style="padding:0%;">
+    <div class="app-main__inner" style="background-color:white;">
+        <div class="app-page-title" style="background-color: #1a4588; ">
+            <div class="page-title-wrapper">
+                <div class="page-title-heading">
+                    <div>
+                        <b style="color:white;">
+                            THỐNG KÊ SỐ LƯỢNG BẢO HỘ LAO ĐỘNG
+                        </b>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="tab-content">
+            <div class="row">
+                <div class="card col-lg-12">
+                    <div class="card-header">
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-hover" id="table" width="100%" cellpadding="0">
+                                <thead class="thead-light">
+                                    <tr>
+                                        <th width="30px">STT</th>
+                                        <th width="350px" class="text-center"> Tên trang bị </th>
+                                        <th width="150px" class="text-center"> Số lượng </th>
+                                        <th width="150px" class="text-center"> Size </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @{
+                                        int pageno = (int)Model.PageNumber;
+                                        int itemperpage = (int)Model.PageSize;
+                                        int RowNo = ((pageno - 1) * itemperpage) + 1;
+                                    }
+                                    @{
+
+                                        List<int> al = new List<int>();
+                                        List<int> Sz = new List<int>();
+                                    }
+                                    @foreach (var item in Model)
+                                    {
+                                        al.Add((int)item.BHLDID);
+                                        Sz.Add((int)item.Size);
+
+                                    }
+                                    @{
+                                        List<int> dissize = Sz.Distinct().ToList();
+                                        List<int> distinct = al.Distinct().ToList();
+                                        foreach (var dis in distinct)
+                                        {
+                                            foreach (var size in dissize)
+                                            {
+                                                var TenTB = db_context.BHLDDKs.Where(x => x.BHLDID == dis && x.Size == size).FirstOrDefault();
+                                                var sum = Model.Where(x => x.BHLDID == dis && x.Size == size).Sum(x => x.Soluong);
+                                                if (TenTB != null)
+                                                {
+                                                    if (sum != 0)
+                                                    {
+                                                        <tr>
+                                                            <td class="text-center"> @RowNo@{RowNo++;}</td>
+                                                            @{
+                                                                var TenBHLD = db_context.TrangBiDKs.Where(x => x.IDTBDK == dis).SingleOrDefault();
+                                                            }
+                                                            <td>@TenBHLD.TenTrangBi</td>
+                                                            <td class="text-center">
+                                                                @sum
+                                                            </td>
+                                                            @{
+                                                                var TenSize = db_context.Sizes.Where(x => x.IDSize == size).SingleOrDefault();
+                                                            }
+                                                            @if (TenSize == null)
+                                                            {
+                                                                <td class="text-center" style="background-color: red;">
+                                                                    <span style="color: white;">
+                                                                        Kiểm tra lại Size ở danh sách cấp phát BHLĐ
+                                                                    </span>
+                                                                </td>
+                                                            }
+                                                            else
+                                                            {
+                                                                <td class="text-center">
+                                                                    @TenSize.TenSize
+                                                                </td>
+                                                            }
+                                                        </tr>
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        @if (nd.IDQuyen != 4)
+        {
+            <div class="app-page-title" style="background-color: #1a4588;">
+                <div class="page-title-wrapper">
+                    <div class="page-title-heading">
+                        <div>
+                            <b style="color: white;">
+                                THÔNG TIN LUÂN CHUYỂN
+                            </b>
+
+                        </div>
+                        <div style="position: absolute; right: 0px;">
+                            <a class="" title="Chưa trình ký" href="@Url.Content("~/FileApprove/" + System.IO.Path.GetFileName(Items.FilePath))">
+                                <span class="btn-transition btn btn-light" style="width:120px;"><i class="fa fa-file-excel">&nbsp;</i>&nbsp;Tài liệu</span>
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="tab-content">
+                <div class="row">
+                    <div class="card col-lg-12">
+                        <div class="card-header">
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive" style="height: 290px;">
+                                <table class="table table-bordered table-hover" id="table" width="100%" cellpadding="0">
+                                    <thead class="thead-light">
+                                        <tr>
+                                            <th width="150px" class="text-center">Người xử lý</th>
+                                            <th width="250px" class="text-center">Chức vụ</th>
+                                            <th width="150px" class="text-center">Bộ phận</th>
+                                            <th width="100px" class="text-center">Ngày xử lý</th>
+                                            <th width="100px" class="text-center">Tình trạng</th>
+                                        </tr>
+                                    </thead>
+                                    @{
+
+                                                                        <tbody>
+                                                                            @foreach (var item in Models)
+                                                                            {
+                                                                                <tr>
+                                                                                    @{
+                                                                                        var IDNhanVien = db_context.NhanViens.Where(x => x.ID == item.NhanVien_TK).FirstOrDefault();
+                                                                                        if (IDNhanVien != null)
+                                                                                        {
+                                                                                            var ViTri_DB = db_context.ThoiHanBHLDDKs.Where(x => x.NhanSuID == IDNhanVien.ID).FirstOrDefault();
+
+                                                                                            var IDViTri = db_context.ViTriTheoDinhBiens.Where(x => x.IDVT == ViTri_DB.VTLVID).FirstOrDefault();
+                                                                                            if (IDViTri != null)
+                                                                                            {
+                                                                                                <td>@IDNhanVien.MaNV: @IDNhanVien.HoTen</td>
+                                                                                                <td>@IDViTri.TenViTri.ToString()</td>
+
+                                                                                            }
+
+                                                                                        }
+                                                                                        else
+                                                                                        {
+                                                                                            <td>
+                                                                                            </td>
+                                                                                            <td>
+                                                                                            </td>
+                                                                                        }
+                                                                                        <td class="text-center">
+                                                                                            @{
+                                                                                                var PhonngBan_DB = db_context.PhongBans.Where(x => x.IDPhongBan == Items.PhongBanID).FirstOrDefault();
+                                                                                            }
+                                                                                            @PhonngBan_DB.TenPhongBan
+                                                                                        </td>
+                                                                                        <td class="text-center">
+                                                                                            @{
+                                                                                                string bp = item.NgayTK.ToString();
+                                                                                                DateTime NgayTK = DateTime.Parse(bp);
+
+                                                                                            }
+                                                                                            @NgayTK.ToString("dd-MM-yyyy")
+                                                                                        </td>
+                                                                                        <td class="text-center">
+                                                                                            <span>Đã xử lý</span>
+                                                                                        </td>
+
+
+                                                                                    }
+
+                                                                                </tr>
+                                                                            }
+                                                                            @foreach (var item in Models)
+                                                                            {
+                                                                                if (item.TPBP != 0)
+                                                                                {
+                                                                                    <tr>
+                                                                                        @{
+                                                                                            var IDNhanVien = db_context.NhanViens.Where(x => x.ID == item.TPBP).FirstOrDefault();
+                                                                                            var ViTri_DB = db_context.ThoiHanBHLDDKs.Where(x => x.NhanSuID == IDNhanVien.ID).FirstOrDefault();
+                                                                                            var PhonngBan_DB = db_context.PhongBans.Where(x => x.IDPhongBan == IDNhanVien.IDPhongBan).FirstOrDefault();
+                                                                                            if (ViTri_DB != null)
+                                                                                            {
+                                                                                                var IDViTri = db_context.ViTriTheoDinhBiens.Where(x => x.IDVT == ViTri_DB.VTLVID).FirstOrDefault();
+
+                                                                                                <td>@IDNhanVien.MaNV: @IDNhanVien.HoTen</td>
+                                                                                                <td>@IDViTri.TenViTri.ToString()</td>
+                                                                                                <td class="text-center">@PhonngBan_DB.TenPhongBan</td>
+                                                                                                if (item.NgayKDBP == DateTime.Parse("1/1/0001") || item.NgayKDBP == null)
+                                                                                                {
+                                                                                                    <td></td>
+                                                                                                }
+                                                                                                else
+                                                                                                {
+                                                                                                    <td class="text-center">
+
+                                                                                                        @{
+                                                                                                            string bp = item.NgayKDBP.ToString();
+                                                                                                            DateTime NgayKDBP = DateTime.Parse(bp);
+
+                                                                                                        }
+                                                                                                        @NgayKDBP.ToString("dd-MM-yyyy")
+                                                                                                    </td>
+                                                                                                }
+
+                                                                                                <td class="text-center">
+                                                                                                    @if (item.TKTPBP == 1)
+                                                                                                    {
+
+                                                                                                        <span>Đã xử lý</span>
+                                                                                                    }
+                                                                                                    else if (item.TKTPBP == 0)
+                                                                                                    {
+                                                                                                        <span>Chưa xử lý</span>
+                                                                                                    }
+                                                                                                    else if (item.TKTPBP == 2)
+                                                                                                    {
+                                                                                                        <span>Không duyệt</span>
+                                                                                                    }
+
+                                                                                                </td>
+                                                                                            }
+                                                                                            else
+                                                                                            {
+                                                                                                <td>@IDNhanVien.MaNV: @IDNhanVien.HoTen</td>
+                                                                                                <td>
+                                                                                                    <span>
+                                                                                                        Trưởng Phó BP/NM
+                                                                                                    </span>
+                                                                                                </td>
+                                                                                                <td class="text-center">@PhonngBan_DB.TenPhongBan</td>
+                                                                                                if (item.NgayKDBP == DateTime.Parse("1/1/0001") || item.NgayKDBP == null)
+                                                                                                {
+                                                                                                    <td></td>
+                                                                                                }
+                                                                                                else
+                                                                                                {
+                                                                                                    <td class="text-center">
+
+                                                                                                        @{
+                                                                                                            string bp = item.NgayKDBP.ToString();
+                                                                                                            DateTime NgayKDBP = DateTime.Parse(bp);
+
+                                                                                                        }
+                                                                                                        @NgayKDBP.ToString("dd-MM-yyyy")
+                                                                                                    </td>
+                                                                                                }
+
+                                                                                                <td class="text-center">
+                                                                                                    @if (item.TKTPBP == 1)
+                                                                                                    {
+
+                                                                                                        <span>Đã xử lý</span>
+                                                                                                    }
+                                                                                                    else if (item.TKTPBP == 0)
+                                                                                                    {
+                                                                                                        <span>Chưa xử lý</span>
+                                                                                                    }
+                                                                                                    else if (item.TKTPBP == 2)
+                                                                                                    {
+                                                                                                        <span>Không duyệt</span>
+                                                                                                    }
+
+                                                                                                </td>
+                                                                                            }
+
+                                                                                        }
+
+                                                                                    </tr>
+                                                                                }
+
+                                                                            }
+                                                                            @foreach (var item in Models)
+                                                                            {
+                                                                                <tr>
+
+                                                                                    @{
+                                                                                        var IDNhanVien = db_context.NhanViens.Where(x => x.ID == item.NVAT).FirstOrDefault();
+                                                                                        var ViTri_DB = db_context.ThoiHanBHLDDKs.Where(x => x.NhanSuID == IDNhanVien.ID).FirstOrDefault();
+                                                                                        var PhonngBan_DB = db_context.PhongBans.Where(x => x.IDPhongBan == IDNhanVien.IDPhongBan).FirstOrDefault();
+                                                                                        if (IDNhanVien != null)
+                                                                                        {
+                                                                                            var IDViTri = db_context.ViTriTheoDinhBiens.Where(x => x.IDVT == ViTri_DB.VTLVID).FirstOrDefault();
+
+                                                                                            <td>@IDNhanVien.MaNV: @IDNhanVien.HoTen</td>
+                                                                                            <td>@IDViTri.TenViTri.ToString()</td>
+                                                                                            <td class="text-center">@PhonngBan_DB.TenPhongBan</td>
+                                                                                            if (item.NgayKDNVAT == DateTime.Parse("1/1/0001") || item.NgayKDNVAT == null)
+                                                                                            {
+                                                                                                <td></td>
+                                                                                            }
+                                                                                            else
+                                                                                            {
+                                                                                                <td class="text-center">
+
+                                                                                                    @{
+                                                                                                        string bp = item.NgayKDNVAT.ToString();
+                                                                                                        DateTime NgayKDBP = DateTime.Parse(bp);
+
+                                                                                                    }
+                                                                                                    @NgayKDBP.ToString("dd-MM-yyyy")
+                                                                                                </td>
+                                                                                            }
+
+                                                                                            <td class="text-center">
+                                                                                                @if (item.TKNVAT == 1)
+                                                                                                {
+
+                                                                                                    <span>Đã xử lý</span>
+                                                                                                }
+                                                                                                else if (item.TKNVAT == 0)
+                                                                                                {
+                                                                                                    <span>Chưa xử lý</span>
+                                                                                                }
+                                                                                                else if (item.TKNVAT == 2)
+                                                                                                {
+                                                                                                    <span>Không duyệt</span>
+                                                                                                }
+
+                                                                                            </td>
+                                                                                        }
+                                                                                        else
+                                                                                        {
+                                                                                            <td></td>
+                                                                                            <td></td>
+                                                                                            <td class="text-center"></td>
+                                                                                            <td class="text-center">
+                                                                                            </td>
+                                                                                            <td class="text-center">
+                                                                                            </td>
+                                                                                        }
+
+                                                                                    }
+
+                                                                                </tr>
+                                                                            }
+                                                                            @foreach (var item in Models)
+                                                                            {
+                                                                                if (item.TPAT != 0)
+                                                                                {
+                                                                                    <tr>
+
+                                                                                        @{
+                                                                                            var IDNhanVien = db_context.NhanViens.Where(x => x.ID == item.TPAT).FirstOrDefault();
+                                                                                            var ViTri_DB = db_context.ThoiHanBHLDDKs.Where(x => x.NhanSuID == IDNhanVien.ID).FirstOrDefault();
+                                                                                            var PhonngBan_DB = db_context.PhongBans.Where(x => x.IDPhongBan == IDNhanVien.IDPhongBan).FirstOrDefault();
+                                                                                            if (IDNhanVien != null)
+                                                                                            {
+                                                                                                var IDViTri = db_context.ViTriTheoDinhBiens.Where(x => x.IDVT == ViTri_DB.VTLVID).FirstOrDefault();
+
+                                                                                                <td>@IDNhanVien.MaNV: @IDNhanVien.HoTen</td>
+                                                                                                <td>@IDViTri.TenViTri.ToString()</td>
+                                                                                                <td class="text-center">@PhonngBan_DB.TenPhongBan</td>
+
+                                                                                                if (item.NgayKDTPAT == DateTime.Parse("1/1/0001") || item.NgayKDTPAT == null)
+                                                                                                {
+                                                                                                    <td></td>
+                                                                                                }
+                                                                                                else
+                                                                                                {
+                                                                                                    <td class="text-center">
+
+                                                                                                        @{
+                                                                                                            string bp = item.NgayKDTPAT.ToString();
+                                                                                                            DateTime NgayKDBP = DateTime.Parse(bp);
+
+                                                                                                        }
+                                                                                                        @NgayKDBP.ToString("dd-MM-yyyy")
+                                                                                                    </td>
+                                                                                                }
+
+                                                                                                <td class="text-center">
+                                                                                                    @if (item.TKTPAT == 1)
+                                                                                                    {
+
+                                                                                                        <span>Đã xử lý</span>
+                                                                                                    }
+                                                                                                    else if (item.TKTPAT == 0)
+                                                                                                    {
+                                                                                                        <span>Chưa xử lý</span>
+                                                                                                    }
+                                                                                                    else if (item.TKTPAT == 2)
+                                                                                                    {
+                                                                                                        <span>Không duyệt</span>
+                                                                                                    }
+
+                                                                                                </td>
+                                                                                            }
+                                                                                            else
+                                                                                            {
+                                                                                                <td></td>
+                                                                                                <td></td>
+                                                                                                <td class="text-center"></td>
+                                                                                                <td class="text-center">
+                                                                                                </td>
+                                                                                                <td class="text-center">
+                                                                                                </td>
+                                                                                            }
+
+                                                                                        }
+
+                                                                                    </tr>
+                                                                                }
+
+                                                                            }
+                                                                        </tbody>
+                                    }
+
+
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+
+    </div>
+</div>
+
+
+

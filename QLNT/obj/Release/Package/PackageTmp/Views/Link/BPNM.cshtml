@@ -1,0 +1,616 @@
+﻿
+@{
+    ViewBag.Title = "BPNM";
+    Layout = "~/Views/Shared/_Layout_Pulish.cshtml";
+}
+
+<link href="~/Content/assets/css/PagedList.css" rel="stylesheet" />
+
+@using QLNT.Models.Protection;
+@model PagedList.IPagedList<FilenewstaffValidation>
+@using PagedList.Mvc
+@using QLNT.Models
+
+<link href="~/Content/assets/css/PagedList.css" rel="stylesheet" />
+<script src="~/Content/assets/Chonse/chosen.jquery.js"></script>
+<link href="~/Content/assets/Chonse/chosen.css" rel="stylesheet" />
+<script src="@Url.Content("~/Scripts/jquery.validate.min.js")" type="text/javascript"></script>
+<script src="@Url.Content("~/Scripts/jquery.validate.unobtrusive.min.js")" type="text/javascript"></script>
+@{
+    QLNhaThauEntities db_context = new QLNhaThauEntities();
+}
+@if (TempData["msgSuccess"] != null)
+{
+    @Html.Raw(TempData["msgSuccess"])
+}
+@if (TempData["msgError"] != null)
+{
+    @Html.Raw(TempData["msgError"])
+}
+
+<style>
+    #btn-add {
+        margin-right: 5px;
+    }
+
+    #btn-Down {
+        margin-right: 5px;
+    }
+
+    #btsearch {
+        margin-left: 5px;
+    }
+
+    #btn-Export {
+        margin-left: 5px;
+    }
+
+    #btn-save {
+        margin-left: 5px;
+    }
+
+    body {
+        width: 100%;
+        height: 100%;
+    }
+
+    a:active, a:hover {
+        outline: 0;
+        text-decoration: none;
+    }
+
+    a:hover {
+        color: #ff407b;
+    }
+
+    .button_create {
+        float: right;
+        margin-bottom: 15px;
+    }
+
+    .icon_action {
+        cursor: pointer;
+        margin-left: 10px;
+    }
+
+    .center-td {
+        text-align: center;
+        vertical-align: middle;
+    }
+
+    ul#selectedValue {
+        list-style: none;
+        position: absolute;
+        padding: 0;
+        margin: 0;
+        list-style-type: none;
+        background-color: #f2f2f2;
+    }
+
+        ul#selectedValue li.ui-menu-item {
+            padding: 2px 5px;
+        }
+
+            ul#selectedValue li.ui-menu-item:hover {
+                background-color: #ccc
+            }
+
+            ul#selectedvalue li.ui-menu-item a:link, a:active, a:visited, a:hover {
+                text-decoration: none;
+                color: black;
+            }
+
+    #table tr[disabled] td::after {
+        position: absolute;
+        content: '';
+        top: 0;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: rgba(0, 0, 0, 0.2);
+    }
+
+    /*sxxxx*/
+    .switch {
+        position: relative;
+        display: inline-block;
+        width: 90px;
+        height: 34px;
+    }
+
+        .switch input {
+            display: none;
+        }
+
+    .slider {
+        position: absolute;
+        cursor: pointer;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: #ca2222;
+        -webkit-transition: .4s;
+        transition: .4s;
+    }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 26px;
+            width: 26px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            -webkit-transition: .4s;
+            transition: .4s;
+        }
+
+    input:checked + .slider {
+        background-color: #2ab934;
+    }
+
+    input:focus + .slider {
+        box-shadow: 0 0 1px #2196F3;
+    }
+
+    input:checked + .slider:before {
+        -webkit-transform: translateX(55px);
+        -ms-transform: translateX(55px);
+        transform: translateX(55px);
+    }
+
+    /*------ ADDED CSS ---------*/
+    .on {
+        display: none;
+    }
+
+    .on, .off {
+        color: white;
+        position: absolute;
+        transform: translate(-50%,-50%);
+        top: 50%;
+        left: 50%;
+        font-size: 10px;
+        font-family: Verdana, sans-serif;
+    }
+
+    input:checked + .slider .on {
+        display: block;
+    }
+
+    input:checked + .slider .off {
+        display: none;
+    }
+
+    /*--------- END --------*/
+
+    /* Rounded sliders */
+    .slider.round {
+        border-radius: 34px;
+    }
+
+        .slider.round:before {
+            border-radius: 50%;
+        }
+
+    .selected {
+        background: #0bf;
+    }
+</style>
+
+
+<div class="app-main__outer">
+    <div class="app-main__inner">
+
+        <div class="app-page-title">
+            <div class="page-title-wrapper">
+                <div class="page-title-heading">
+                    <div class="page-title-icon">
+                        <i class="pe-7s-notebook icon-gradient bg-grow-early">
+                        </i>
+                    </div>
+                    <div>
+                        Danh sách tháng phê duyệt - trình ký
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="tab-content">
+            <div class="row">
+                <div class="card col-lg-12">
+                    <div class="card-header">
+                        <span style="width:80%; padding-bottom: 10px;">
+                            <div class="row" style="margin-top:10px;">
+                                <span class="text-center" style="margin-top: 8px">Từ ngày :</span>
+                                <div class="col-md-3">
+                                    @Html.TextBox("begind", null, new { @id = "begind", @type = "date", @class = "form-control" })
+                                </div>
+                                <span class="text-center" style="margin-top: 8px">Đến ngày :</span>
+                                <div class="col-md-3">
+                                    @Html.TextBox("endd", null, new { @id = "endd", @type = "date", @class = "form-control" })
+                                </div>
+                                <div class="col-md-1">
+                                    <button type="button" style="width: 100px;" id="btsearch" class="btn btn-primary pull-left"><i class="fa fa-search">&nbsp;</i>&nbsp;Tìm kiếm </button>
+                                </div>
+                            </div>
+                        </span>
+                        <span class="m-l-auto">
+                            &nbsp;
+                            <button type="button" style=" width: 101px" id="btn-add" class="btn btn-primary pull-right"><i class="fa fa-plus">&nbsp;</i>&nbsp;Thêm mới </button>
+                            <div class="modal fade" id="myModal_add" role="dialog" data-url='@Url.Action("Create","Filenewstaff")'></div>
+                        </span>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-hover" id="table" width="100%" cellpadding="0">
+                                <thead class="thead-light">
+                                    <tr>
+                                        <th width="30px">STT</th>
+                                        <th width="130px" class="text-center"> Nội dung </th>
+                                        <th width="150px" class="text-center"> Phòng ban </th>
+                                        <th width="100px" class="text-center"> Người tạo </th>
+                                        <th width="150px" class="text-center"> Người xử lý </th>
+                                        <th width="100px" class="text-center"> Ngày lên trình ký </th>
+                                        <th width="80px" class="text-center"> Tình trạng </th>
+                                        <th width="150px" class="text-center"> Ghi chú </th>
+                                        <th width="80px" class="text-center"> Thao tác </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @{
+                                        int pageno = (int)Model.PageNumber;
+                                        int itemperpage = (int)Model.PageSize;
+                                        int RowNo = ((pageno - 1) * itemperpage) + 1;
+                                    }
+
+                                    @foreach (var item in Model)
+                                    {
+                                        <tr>
+                                            <td class="text-center"> @RowNo@{RowNo++;}</td>
+
+                                            @if (item.TenFile == 1)
+                                            {
+                                                <td><span>Danh sách tháng nhân viên</span></td>
+                                            }
+                                            else
+                                            {
+                                                <td><span>Danh sách tháng theo tổ</span></td>
+                                            }
+                                            <td>@item.TenPB</td>
+                                            @{
+                                                var IDNhanVien = db_context.NhanViens.Where(x => x.ID == item.NhanVien_TK).FirstOrDefault();
+                                                if (IDNhanVien != null)
+                                                {
+                                                    <td>
+                                                        @IDNhanVien.HoTen
+                                                    </td>
+                                                }
+                                                else
+                                                {
+                                                    <td>
+                                                    </td>
+                                                }
+                                            }
+                                            @if (item.TKTPBP == 0 && item.TKNVAT == 0 && item.TKTPAT == 0)
+                                            {
+                                                var ID_BP = db_context.NhanViens.Where(x => x.ID == item.TPBP).FirstOrDefault();
+                                                if (ID_BP != null)
+                                                {
+                                                    var ViTri_DB = db_context.ThoiHanBHLDDKs.Where(x => x.NhanSuID == ID_BP.ID).FirstOrDefault();
+                                                    var IDViTri = db_context.ViTriTheoDinhBiens.Where(x => x.IDVT == ViTri_DB.VTLVID).FirstOrDefault();
+                                                    <td>
+                                                        @ID_BP.HoTen : @IDViTri.TenViTri
+                                                    </td>
+                                                }
+                                                else
+                                                {
+                                                    <td>
+                                                    </td>
+                                                }
+                                            }
+                                            else if (item.TKTPBP == 1 && item.TKNVAT == 0 && item.TKTPAT == 0 || item.TKNVAT == 0 && item.TKTPAT == 0 && item.PhongBanID == 31 || item.TKTPBP == 1 && item.TKNVAT == 2 && item.TKTPAT == 0)
+                                            {
+                                                var ID_NV = db_context.NhanViens.Where(x => x.ID == item.NVAT).FirstOrDefault();
+                                                if (ID_NV != null)
+                                                {
+                                                    var ViTri_DB = db_context.ThoiHanBHLDDKs.Where(x => x.NhanSuID == ID_NV.ID).FirstOrDefault();
+                                                    var IDViTri = db_context.ViTriTheoDinhBiens.Where(x => x.IDVT == ViTri_DB.VTLVID).FirstOrDefault();
+                                                    <td>
+                                                        @ID_NV.HoTen : @IDViTri.TenViTri
+                                                    </td>
+                                                }
+                                                else
+                                                {
+                                                    <td>
+                                                    </td>
+                                                }
+
+                                            }
+                                            else if (item.TKTPBP == 1 && item.TKNVAT == 1 && item.TKTPAT == 0 || item.TKNVAT == 1 && item.TKTPAT == 0 && item.PhongBanID == 31 || item.TKTPBP == 1 && item.TKNVAT == 1 && item.TKTPAT == 2)
+                                            {
+                                                var ID_AT = db_context.NhanViens.Where(x => x.ID == item.TPAT).FirstOrDefault();
+                                                if (ID_AT != null)
+                                                {
+                                                    var ViTri_DB = db_context.ThoiHanBHLDDKs.Where(x => x.NhanSuID == ID_AT.ID).FirstOrDefault();
+                                                    var IDViTri = db_context.ViTriTheoDinhBiens.Where(x => x.IDVT == ViTri_DB.VTLVID).FirstOrDefault();
+                                                    <td>
+                                                        @ID_AT.HoTen :  @IDViTri.TenViTri
+                                                    </td>
+                                                }
+                                                else
+                                                {
+                                                    <td></td>
+                                                }
+
+                                            }
+                                            else if (item.TKTPBP == 1 && item.TKNVAT == 1 && item.TKTPAT == 1 || item.TKNVAT == 1 && item.TKTPAT == 1 && item.PhongBanID == 31)
+                                            {
+                                                <td>Hoàn tất</td>
+                                            }
+
+                                            <td class="text-center">@item.NgayTK.ToString("dd-MM-yyyy")</td>
+                                            <td style=" width: 100px; text-align: center;">
+                                                @if (item.TPBP == 0 && item.NVAT == 0 && item.TPAT == 0)
+                                                {
+                                                    <a class="" title="Chưa trình ký" onclick="return confirm('Bạn chưa trình ký danh sách')">
+                                                        <span class="btn-transition btn btn-light" style="width:120px;">Chưa trình ký</span>
+                                                    </a>
+                                                }
+                                                else
+                                                {
+                                                    if (item.TKTPBP == 1 && item.TKNVAT == 1 && item.TKTPAT == 1 || item.TKNVAT == 1 && item.TKTPAT == 1 && item.PhongBanID == 31)
+                                                    {
+                                                        <a class="" title="Hoàn tất" href="@Url.Action("Show", "Filenewstaff", new {  IDUpload = item.IDUpload, IDPhongBan = item.PhongBanID, NgayXuat = item.NgayTK})">
+                                                            <span class="btn-transition btn btn-success" style="width:120px;">Hoàn tất</span>
+                                                        </a>
+                                                    }
+                                                    else if (item.TKTPBP == 2 || item.TKNVAT == 2 || item.TKTPAT == 2)
+                                                    {
+                                                        <a class="" title="Đã hủy" href="@Url.Action("Show", "Filenewstaff", new {  IDUpload = item.IDUpload, IDPhongBan = item.PhongBanID, NgayXuat = item.NgayTK})">
+                                                            <span class="btn-transition btn btn-danger" style="width:120px;">Đã hủy</span>
+                                                        </a>
+                                                    }
+                                                    else if (item.TKTPBP == 0 || item.TKNVAT == 0 || item.TKTPAT == 0)
+                                                    {
+                                                        <a class="" title="Đang thực hiện" href="@Url.Action("Show", "Filenewstaff", new {  IDUpload = item.IDUpload, IDPhongBan = item.PhongBanID, NgayXuat = item.NgayTK})">
+                                                            <span class="btn-transition btn btn-warning" style="width:120px;">Đang thực hiện</span>
+                                                        </a>
+                                                    }
+
+                                                }
+
+
+
+                                            </td>
+                                            <td>@item.GhiChu</td>
+
+                                            <td class="text-center">
+                                                @if (Session["TK"] != null)
+                                                {
+                                                    QLNT.Models.NguoiDung user = ((QLNT.Models.NguoiDung)Session["TK"]);
+                                                    if (item.TPBP == 0 && item.NVAT == 0 && item.TPAT == 0)
+                                                    {
+                                                        <a class="fa fa-trash icon_action" ,title="Xóa" href="@Url.Action("Delete", "Filenewstaff", new { id = item.IDUpload,begind = Request.QueryString["begind"], endd = Request.QueryString["endd"] })"
+                                                           onclick="return confirm('Bạn muốn xóa: @item.FilePath')" title="Xóa"></a>
+
+                                                        <a id="btn-edit_@item.IDUpload" title="Sửa"><i class="fa fa-edit"></i></a>
+                                                        <div class="modal fade" id="myModale_@item.IDUpload" role="dialog" data-url='@Url.Action("Edit","Filenewstaff", new { id = item.IDUpload,begind = Request.QueryString["begind"], endd = Request.QueryString["endd"] })'></div>
+                                                        <script type="text/javascript">
+                                                        $("#btn-edit_@item.IDUpload").click(function () {
+                                                            var url = $('#myModale_@item.IDUpload').data('url');
+                                                            $.get(url, function (data) {
+                                                                $("#myModale_@item.IDUpload").html(data);
+                                                                $("#ModalTitle").html("Cập nhật thông tin");
+                                                                $("#myModale_@item.IDUpload").modal('show');
+                                                            });
+                                                        });
+                                                        </script>
+                                                        <a id="btn-Info_@item.IDUpload" href="#" title="Trình ký" class="btn-action"><i class="fa fa-paper-plane"></i> </a>
+                                                        <div class="modal " id="myModaleInfo_@item.IDUpload" role="dialog" data-url='@Url.Action("CheckInformation", "Filenewstaff", new { id = item.IDUpload, idpb = item.PhongBanID})'></div>
+                                                        <script type="text/javascript">
+                                                                            $('#btn-Info_@item.IDUpload').click(function () {
+                                                                                var url = $('#myModaleInfo_@item.IDUpload').data('url');
+                                                                                $.get(url, function (data) {
+                                                                                    $("#myModaleInfo_@item.IDUpload").html(data);
+                                                                                    $("#ModalTitle").html("Trình ký danh sách");
+                                                                                    $("#myModaleInfo_@item.IDUpload").modal('show');
+                                                                                });
+                                                                            });
+                                                        </script>
+                                                        if (item.TenFile == 1)
+                                                        {
+                                                            <a title="BHLĐ chi tiết" class="fa fa-list-ul" id="@item.IDUpload" href="@Url.Action("Index","Detail_Filenewstaff", new { id = item.IDUpload, idpb = item.PhongBanID, idl = item.TenFile})"></a>
+                                                        }
+                                                        else
+                                                        {
+                                                            <a title="BHLĐ chi tiết" class="fa fa-list-ul" id="@item.IDUpload" href="@Url.Action("Indes","Detail_Filenewstaff", new { id = item.IDUpload, idpb = item.PhongBanID, idl = item.TenFile})"></a>
+                                                        }
+
+                                                    }
+                                                    else
+                                                    {
+                                                        if (item.TKTPAT != 1)
+                                                        {
+                                                            <a title="Hủy trình ký" class="btn-action" href="@Url.Action("Cancel", "Filenewstaff", new { id = item.IDUpload})"
+                                                               onclick="return confirm('Bạn muốn hủy trình ký')">
+                                                                <i class="fa fa-ban" aria-hidden="true"></i>
+                                                            </a>
+                                                        }
+                                                        if (user.IDChucVu == 2 || user.IDChucVu == 7)
+                                                        {
+                                                            <a id="btn-edit_@item.IDUpload" title="Sửa"><i class="fa fa-edit"></i></a>
+                                                            <div class="modal fade" id="myModale_@item.IDUpload" role="dialog" data-url='@Url.Action("Edit","Filenewstaff", new { id = item.IDUpload,begind = Request.QueryString["begind"], endd = Request.QueryString["endd"] })'></div>
+                                                            <script type="text/javascript">
+                                                        $("#btn-edit_@item.IDUpload").click(function () {
+                                                            var url = $('#myModale_@item.IDUpload').data('url');
+                                                            $.get(url, function (data) {
+                                                                $("#myModale_@item.IDUpload").html(data);
+                                                                $("#ModalTitle").html("Cập nhật thông tin");
+                                                                $("#myModale_@item.IDUpload").modal('show');
+                                                            });
+                                                        });
+                                                            </script>
+                                                        }
+                                                        if (item.TenFile == 1)
+                                                        {
+                                                            <a title="BHLĐ chi tiết" class="fa fa-list-ul" id="@item.IDUpload" href="@Url.Action("Index","Detail_Filenewstaff", new { id = item.IDUpload, idpb = item.PhongBanID, idl = item.TenFile})"></a>
+                                                        }
+                                                        else
+                                                        {
+                                                            <a title="BHLĐ chi tiết" class="fa fa-list-ul" id="@item.IDUpload" href="@Url.Action("Indes","Detail_Filenewstaff", new { id = item.IDUpload, idpb = item.PhongBanID, idl = item.TenFile})"></a>
+                                                        }
+                                                    }
+                                                    if (user.IDQuyen == 1)
+                                                    {
+                                                        <a id="btn-edit-approve_@item.IDUpload" title="Sửa phê duyệt"><i class="fa fa-random"></i></a>
+                                                        <div class="modal fade" id="myModale-approve_@item.IDUpload" role="dialog" data-url='@Url.Action("EditApprove","Filenewstaff", new { id = item.IDUpload,begind = Request.QueryString["begind"], endd = Request.QueryString["endd"]})'></div>
+                                                        <script type="text/javascript">
+                                                        $("#btn-edit-approve_@item.IDUpload").click(function () {
+                                                            var url = $('#myModale-approve_@item.IDUpload').data('url');
+                                                            $.get(url, function (data) {
+                                                                $("#myModale-approve_@item.IDUpload").html(data);
+                                                                $("#ModalTitle").html("Cập nhật thông tin");
+                                                                $("#myModale-approve_@item.IDUpload").modal('show');
+                                                            });
+                                                        });
+                                                        </script>
+
+                                                    }
+                                                }
+
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                            <div class="pager">
+                                @Html.PagedListPager(Model, page => Url.Action("Index", "Filenewstaff", new { page, begind = Request.QueryString["begind"], endd = Request.QueryString["endd"], IDPhongBan = Request.QueryString["IDPhongBan"], ID = Request.QueryString["ID"] }))
+                                <span class="pageoff">Trang @(Model.PageCount < Model.PageNumber ? 0 : Model.PageNumber) / @Model.PageCount</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div id="layoutAuthentication_footer">
+        <footer class="py-4 bg-light mt-auto">
+            <div class="container-fluid">
+                <div class="d-flex align-items-center justify-content-between small">
+                    <div class="text-muted">Copyright &copy; Ban Công nghệ thông tin @DateTime.Now.Year</div>
+                    <div>
+                        <a href="https://www.hoaphat.com.vn/">Công ty CP Thép Hòa Phát Dung Quất</a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+</div>
+<script>
+    $(document).ready(function () {
+        let button = document.querySelector("#btn-save");
+        button.disabled = true;
+    });
+</script>
+
+<script type="text/javascript">
+    //Thêm mới
+    $('#btn-add').click(function () {
+        var url = $('#myModal_add').data('url');
+        $.get(url, function (data) {
+            $("#myModal_add").html(data);
+            $("#ModalTitle").html("Thêm mới danh sách cấp phát");
+            $("#myModal_add").modal('show');
+        });
+    });
+
+    //Tải biểu mẫu
+    $('#btn-Down').click(function () {
+        var url = $('#myModaldown').data('url');
+        $.get(url, function (data) {
+            $("#myModal").html(data);
+            $("#myModal").modal('show');
+        });
+    });
+
+     //Select One
+    $('#btn-save').click(function () {
+        $.ajax({
+            url: '/Demarcation/Save',
+            contentType: 'application/json; charset=utf-8',
+            dataType: 'json',
+            type: 'POST',
+            data: JSON.stringify(changeTogle),
+            traditional: true,
+            beforeSend: function () {
+            },
+            success: function (result) {
+            }
+        });
+    });
+
+    // Cập nhật nhiều
+    $('#btn-update-bulk').click(function () {
+        var url = $('#myModal_bulk').data('url');
+        $.get(url, function (data) {
+            $("#myModal_bulk").html(data);
+            $("#ModalTitle").html("Cập nhập đồng loạt");
+            $("#myModal_bulk").modal('show');
+        });
+    });
+
+    //search by time
+    $("#btsearch").on('click', function () {
+        console.log("a");
+     var IDPhongBan = $('#IDPhongBan').val();
+     var begind = Date.parse($('#begind').val());
+     var endd = Date.parse($('#endd').val());
+
+        window.location.href = '@Url.Action("Index", "Filenewstaff")?IDPhongBan=' + IDPhongBan + '&begind=' + $('#begind').val() + '&endd=' + $('#endd').val();
+
+    });
+
+    $("#IDPhongBan").chosen({
+        width: "100%"
+    });
+
+        //Show datetime current
+    $(document).ready(function () {
+        var dateNewFormat, onlyDate, today = new Date();
+
+        dateNewFormat = today.getFullYear() + '-';
+        if (today.getMonth() >= 9) {
+
+            dateNewFormat += (today.getMonth() + 1);
+        }
+        else {
+            dateNewFormat += '0' + (today.getMonth() + 1);
+        }
+
+        onlyDate = today.getDate();
+        if (onlyDate.toString().length == 2) {
+
+            dateNewFormat += "-" + onlyDate;
+        }
+        else {
+            dateNewFormat += '-0' + onlyDate;
+        }
+        if ($('#begind').val() == '') {
+            $('#begind').val(dateNewFormat);
+        }
+        if ($('#endd').val() == '') {
+            $('#endd').val(dateNewFormat);
+        }
+    });
+</script>
+@*@section Scripts {
+        @Scripts.Render("~/bundles/jqueryval")
+    }*@
+
+
+

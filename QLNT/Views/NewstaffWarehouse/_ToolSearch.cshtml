@@ -1,0 +1,36 @@
+﻿@*@using QLNT.Models
+@model StaffingValidation*@
+@using QLNT.Models
+@model PagedList.IPagedList<StaffingValidation>
+@using PagedList.Mvc
+
+@using (Html.BeginForm())
+
+{
+    var aa = Model;
+
+    <div class="container">
+        <div class="row" style="margin-top:10px;">
+            <div class="col-md-2">
+                @Html.DropDownList("PBList", null, "---------- Phòng Ban ----------", new { id = "IDPhongBan", @class = "form-control", })
+            </div>
+            <span class="text-center" style="margin-top: 8px">Từ ngày</span>
+            <div class="col-md-2 pull-left">
+                @Html.TextBox("begind", null, new { @id = "begind", @type = "date", @class = "form-control" })
+            </div>
+            <span class="text-center" style="margin-top: 8px">Đến ngày</span>
+            <div class="col-md-2">
+                @Html.TextBox("endd", null, new { @id = "endd", @type = "date", @class = "form-control" })
+            </div>
+            <div class="col-md-3">
+                <label for="date_end" style="visibility:hidden">End Date</label>
+                <input type="submit" value="Tìm kiếm" class="btn btn-primary pull-left" id="btnsearch" />
+            </div>
+        </div>
+        <div class="row">
+            <h1></h1>
+        </div>
+    </div>
+
+}
+

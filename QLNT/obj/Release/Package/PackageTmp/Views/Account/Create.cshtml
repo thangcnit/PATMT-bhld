@@ -1,0 +1,94 @@
+﻿@model QLNT.Models.User.NguoiDungValidation
+<script src="~/Content/assets/Chonse/chosen.jquery.js"></script>
+<link href="~/Content/assets/Chonse/chosen.css" rel="stylesheet" />
+@using (Html.BeginForm("Create", "Account", FormMethod.Post, new { enctype = "multipart/form-data" }))
+{
+    @Html.AntiForgeryToken()
+    <div class="modal-dialog" id="form">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 id="ModalTitle"></h5>
+                <a href="#" class="close" data-dismiss="modal">&times;</a>
+            </div>
+            <div class="modal-body">
+
+                <div class="form-row">
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            <label class="small mb-1">Mã nhân viên</label>
+                            @Html.DropDownListFor(model => model.NhanVienID, ViewBag.NVList as SelectList, "--Tên đăng nhập--", new { @id = "NhanVienID", @class = "form-control" })
+                            @Html.ValidationMessageFor(model => model.NhanVienID, "", new { @class = "text-danger" })
+
+                        </div>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="col-md-6">
+                        <label class="small mb-1">Quyền đăng nhập</label>
+
+                        @Html.DropDownListFor(model => model.IDQuyen, ViewBag.QList as SelectList, "--Quyền đăng nhập--", new { @id = "QuyenID", @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.IDQuyen, "", new { @class = "text-danger" })
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="small mb-1">Chức vụ</label>
+                        @Html.DropDownListFor(model => model.IDChucVu, ViewBag.CVList as SelectList, "--Chức vụ--", new { @id = "ChucVuID", @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.IDChucVu, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            <label class="small mb-1">Ban dự án (Nếu có)</label>
+                            @Html.DropDownListFor(model => model.PhongBanDAID, ViewBag.DAList as SelectList, "--Ban dự án--", new { @id = "PhongBanID", @class = "form-control" })
+                            @Html.ValidationMessageFor(model => model.PhongBanDAID, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+                </div>
+                &nbsp;
+                <div class="col-md-12" style="margin-left: 170px;">
+                    <input type="submit" value="Thêm mới" class="btn btn-primary" id="btninsert" />
+                </div>
+            </div>
+        </div>
+    </div>
+}
+<style>
+    .button_submit {
+        float: right;
+        margin-bottom: 15px;
+    }
+
+    .button_cancel {
+        float: right;
+        margin-right: 15px
+    }
+
+    .margin-checkbox {
+        margin-right: 30px;
+    }
+</style>
+<script>
+    $("#NhanVienID").chosen({
+        width: "100%"
+    });
+    $("#QuyenID").chosen({
+        width: "100%"
+    });
+    $("#ChucVuID").chosen({
+        width: "100%"
+    });
+    $("#PhongBanID").chosen({
+        width: "100%"
+    });
+</script>
+
+
+
+
+
+
+
+
+
+

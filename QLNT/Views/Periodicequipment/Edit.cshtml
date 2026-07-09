@@ -1,0 +1,98 @@
+﻿@model QLNT.Models.Protection.PeriodicequipmentValidation
+<script src="~/Content/assets/Chonse/chosen.jquery.js"></script>
+<link href="~/Content/assets/Chonse/chosen.css" rel="stylesheet" />
+@using (Html.BeginForm("Edit", "Periodicequipment", FormMethod.Post, new { enctype = "multipart/form-data" }))
+{
+    @Html.AntiForgeryToken()
+    <div class="modal-dialog" id="form">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h6 id="ModalTitle"></h6>
+                <a href="#" class="close" data-dismiss="modal">&times;</a>
+            </div>
+            @Html.HiddenFor(model => model.IDTBDK)
+            <div class="modal-body">
+
+                <fieldset id="SubmitForm">
+                    <div class="form-row">
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label class="small mb-1">Tên Trang Bị Bảo Hộ Lao Động</label>
+                                @Html.EditorFor(model => model.TenTrangBi, new { htmlAttributes = new { @class = "form-control", placeholder = "Tên Loại Bảo Hộ Lao Động", @id = "TenBHLD" } })
+                                @Html.ValidationMessageFor(model => model.TenTrangBi, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label class="small mb-1">Đơn vị tính</label>
+                                @Html.EditorFor(model => model.DonViTinh, new { htmlAttributes = new { @class = "form-control", placeholder = "Đơn vị tính", @id = "DonViTinh" } })
+                                @Html.ValidationMessageFor(model => model.DonViTinh, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label class="small mb-1">Giá tiền</label>
+                                @Html.EditorFor(model => model.GiaTien, new { htmlAttributes = new { @class = "form-control", placeholder = "Đơn vị tính", @id = "DonViTinh" } })
+                                @Html.ValidationMessageFor(model => model.GiaTien, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                    </div>
+                    @{
+                        var selectListCavet = new SelectList(
+                              new List<SelectListItem> {
+                                        new SelectListItem { Value = "1" , Text = "Trang bị định kỳ" },
+                                        new SelectListItem { Value = "2" , Text = "Trang bị tiêu hao" }
+                                                            }, "Value", "Text");
+                    }
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            <label class="small mb-1">Loại xóa danh sách</label>
+                            @Html.DropDownListFor(model => model.TBID, selectListCavet as SelectList, "--Chọn--", new { @class = "form-control" })
+                            @Html.ValidationMessageFor(model => model.TBID, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+                    &nbsp;
+                    <div class="btn-margin-top text-center">
+                        <input type="submit" value="Xác nhận" class="btn btn-success button_submit" />
+                        <input type="reset" value="Hủy" class="btn btn-danger button_cancel" data-dismiss="modal" />
+                    </div>
+                </fieldset>
+
+            </div>
+
+
+        </div>
+    </div>
+}
+<style>
+    .button_submit {
+        float: right;
+        margin-bottom: 15px;
+    }
+
+    .button_cancel {
+        float: right;
+        margin-right: 15px
+    }
+
+    .margin-checkbox {
+        margin-right: 30px;
+    }
+</style>
+<script type="text/javascript">
+    $("#PhongBanID").chosen({
+        width: "100%"
+    });
+    $("#NhaThauID").chosen({
+        width: "100%"
+    });
+</script>
+
+
+
+
+
+
+
+
+

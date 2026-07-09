@@ -1,0 +1,626 @@
+﻿
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<link href="~/Content/assets/css/PagedList.css" rel="stylesheet" />
+
+@using QLNT.Models
+@model PagedList.IPagedList<ConsumptionValidation>
+@using PagedList.Mvc
+
+<link href="~/Content/assets/css/PagedList.css" rel="stylesheet" />
+<script src="~/Content/assets/Chonse/chosen.jquery.js"></script>
+<link href="~/Content/assets/Chonse/chosen.css" rel="stylesheet" />
+
+@if (TempData["msgSuccess"] != null)
+{
+    @Html.Raw(TempData["msgSuccess"])
+}
+@if (TempData["msgError"] != null)
+{
+    @Html.Raw(TempData["msgError"])
+}
+<style>
+    #btn-add {
+        margin-right: 5px;
+    }
+
+    #btn-Down {
+        margin-right: 5px;
+    }
+
+    #btsearch {
+        margin-left: 5px;
+    }
+
+    #btn-Export {
+        margin-left: 5px;
+    }
+
+    #btn-save {
+        margin-left: 5px;
+    }
+
+    body {
+        width: 100%;
+        height: 100%;
+    }
+
+    a:active, a:hover {
+        outline: 0;
+        text-decoration: none;
+    }
+
+    a:hover {
+        color: #ff407b;
+    }
+
+    .button_create {
+        float: right;
+        margin-bottom: 15px;
+    }
+
+    .icon_action {
+        cursor: pointer;
+        margin-left: 10px;
+    }
+
+    .center-td {
+        text-align: center;
+        vertical-align: middle;
+    }
+
+    ul#selectedValue {
+        list-style: none;
+        position: absolute;
+        padding: 0;
+        margin: 0;
+        list-style-type: none;
+        background-color: #f2f2f2;
+    }
+
+        ul#selectedValue li.ui-menu-item {
+            padding: 2px 5px;
+        }
+
+            ul#selectedValue li.ui-menu-item:hover {
+                background-color: #ccc
+            }
+
+            ul#selectedvalue li.ui-menu-item a:link, a:active, a:visited, a:hover {
+                text-decoration: none;
+                color: black;
+            }
+
+    #table tr[disabled] td::after {
+        position: absolute;
+        content: '';
+        top: 0;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: rgba(0, 0, 0, 0.2);
+    }
+
+    /*sxxxx*/
+    .switch {
+        position: relative;
+        display: inline-block;
+        width: 90px;
+        height: 34px;
+    }
+
+        .switch input {
+            display: none;
+        }
+
+    .slider {
+        position: absolute;
+        cursor: pointer;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: #ca2222;
+        -webkit-transition: .4s;
+        transition: .4s;
+    }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 26px;
+            width: 26px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            -webkit-transition: .4s;
+            transition: .4s;
+        }
+
+    input:checked + .slider {
+        background-color: #2ab934;
+    }
+
+    input:focus + .slider {
+        box-shadow: 0 0 1px #2196F3;
+    }
+
+    input:checked + .slider:before {
+        -webkit-transform: translateX(55px);
+        -ms-transform: translateX(55px);
+        transform: translateX(55px);
+    }
+
+    /*------ ADDED CSS ---------*/
+    .on {
+        display: none;
+    }
+
+    .on, .off {
+        color: white;
+        position: absolute;
+        transform: translate(-50%,-50%);
+        top: 50%;
+        left: 50%;
+        font-size: 10px;
+        font-family: Verdana, sans-serif;
+    }
+
+    input:checked + .slider .on {
+        display: block;
+    }
+
+    input:checked + .slider .off {
+        display: none;
+    }
+
+    /*--------- END --------*/
+
+    /* Rounded sliders */
+    .slider.round {
+        border-radius: 34px;
+    }
+
+        .slider.round:before {
+            border-radius: 50%;
+        }
+
+    .selected {
+        background: #0bf;
+    }
+</style>
+
+@{
+    QLNhaThauEntities db_context = new QLNhaThauEntities();
+    var nd = db_context.NguoiDungs.Where(x => x.IDNguoiDung == MyAuthentication.IDNguoidung).SingleOrDefault();
+    var pbt = db_context.PhongBans.Where(x => x.IDPhongBan == nd.NhanVien.IDPhongBan).SingleOrDefault();
+    int Check = Convert.ToInt32(ViewBag.Check);
+}
+
+<div class="app-main__outer">
+    <div class="app-main__inner">
+
+        <div class="app-page-title">
+            <div class="page-title-wrapper">
+                <div class="page-title-heading">
+                    <div class="page-title-icon">
+                        <i class="pe-7s-notebook icon-gradient bg-grow-early">
+                        </i>
+                    </div>
+                    <div>
+                        @if (nd.IDQuyen == 1 || nd.IDQuyen == 8)
+                        {
+                            <b>
+                                Danh sách cấp phát Tiêu hao
+                            </b>
+                        }
+                        else
+                        {
+                            <b>
+                                Danh sách cấp phát Tiêu hao - @pbt.TenPhongBan
+                            </b>
+
+                        }
+                    </div>
+                    <div style="position: absolute; right: 0px;padding-top: 4%;">
+                        @if (Session["TK"] != null)
+                        {
+                            QLNT.Models.NguoiDung user = ((QLNT.Models.NguoiDung)Session["TK"]);
+                            if (user.IDQuyen == 1 || user.IDQuyen == 8 || user.IDQuyen == 16)
+                            {
+                                <button type="button" id="btn-Import" class="btn btn-success pull-right"><i class="fa fa-file-excel">&nbsp;</i>&nbsp;Import Excel </button>
+                                <div class="modal fade" id="myModalImport" role="dialog" data-url='@Url.Action("ImportExcel","Consumption")'></div>
+
+                                <button type="button" id="btn-update-enough" class="btn btn-info pull-right" style="margin-right:5px;"><i class="fa fa-align-justify" aria-hidden="true">&nbsp;</i>&nbsp; Cập nhật tình trạng</button>
+                                <div class="modal fade" id="myModal_enough" role="dialog" data-url='@Url.Action("UpdateBulk","Consumption")'></div>
+                            }
+                        
+                        }
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="tab-content">
+            <div class="row">
+                <div class="card col-lg-12">
+                    <div class="card-header">
+                        <span style="width:60%; padding-bottom: 10px;">
+                            <div class="row" style="margin-top:10px;">
+
+                                <div class="col-md-3">
+                                    @Html.DropDownList("PBList", null, "Phòng ban/ Bộ phận", new { id = "IDPhongBan", @class = "form-control", })
+                                </div>
+                                <span class="text-center" style="margin-top: 8px">Từ ngày :</span>
+                                <div class="col-md-2">
+                                    @Html.TextBox("begind", null, new { @id = "begind", @type = "date", @class = "form-control" })
+                                </div>
+                                <span class="text-center" style="margin-top: 8px">Đến ngày :</span>
+                                <div class="col-md-2">
+                                    @Html.TextBox("endd", null, new { @id = "endd", @type = "date", @class = "form-control" })
+                                </div>
+
+                                <div class="col-md-1">
+                                    <button type="button" style="width: 100px;" id="btsearch" class="btn btn-primary pull-left"><i class="fa fa-search">&nbsp;</i>&nbsp;Tìm kiếm </button>
+                                </div>
+                            </div>
+                        </span>
+                        <span class="m-l-auto">
+                            <button type="button" id="btn-Export" class="btn btn-primary pull-right"><i class="fa fa-file-excel">&nbsp;</i>&nbsp;Xuất Excel</button>
+                            &nbsp;
+                            @if (nd.IDQuyen == 1 || nd.IDQuyen == 8 || nd.IDQuyen == 16)
+                            {
+                                <button type="button" style=" margin-right:5px;" id="btn-delete" class="btn btn-primary pull-right"><i class="fa fa-ban" aria-hidden="true">&nbsp;</i>&nbsp;Xóa dữ liệu</button>
+                                <div class="modal fade" id="myModal_delete" role="dialog" data-url='@Url.Action("DeleteAll","Consumption")'></div>
+
+
+                                @*<button type="button" style=" margin-right:5px;" id="btn-Upday" class="btn btn-primary pull-right"><i class="fa fa-calendar" aria-hidden="true">&nbsp;</i>&nbsp;Cập nhật ngày</button>
+                                <div class="modal fade" id="myModal_Upday" role="dialog" data-url='@Url.Action("UpDay","Consumption")'></div>*@
+
+                                <button type="button" style=" margin-right:5px;" id="btn-deletep-tb" class="btn btn-primary pull-right"><i class="fa fa-ban" aria-hidden="true">&nbsp;</i>&nbsp;Xóa trang bị</button>
+                                <div class="modal fade" id="myModal_delete-tb" role="dialog" data-url='@Url.Action("Delete_TB","Consumption")'></div>
+                            }
+                            else
+                            {
+                                if (Check == 0)
+                                {
+                                    <button type="button" style=" margin-right:5px;" id="btn-delete" class="btn btn-primary pull-right"><i class="fa fa-ban" aria-hidden="true">&nbsp;</i>&nbsp;Xóa dữ liệu</button>
+                                    <div class="modal fade" id="myModal_delete" role="dialog" data-url='@Url.Action("DeleteAll","Consumption")'></div>
+
+
+                                    @*<button type="button" style=" margin-right:5px;" id="btn-Upday" class="btn btn-primary pull-right"><i class="fa fa-calendar" aria-hidden="true">&nbsp;</i>&nbsp;Cập nhật ngày</button>
+                                    <div class="modal fade" id="myModal_Upday" role="dialog" data-url='@Url.Action("UpDay","Consumption")'></div>*@
+
+                                    <button type="button" style=" margin-right:5px;" id="btn-deletep-tb" class="btn btn-primary pull-right"><i class="fa fa-ban" aria-hidden="true">&nbsp;</i>&nbsp;Xóa trang bị</button>
+                                    <div class="modal fade" id="myModal_delete-tb" role="dialog" data-url='@Url.Action("Delete_TB","Consumption")'></div>
+                                }
+
+                            }
+
+                        </span>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-hover" id="table" width="100%" cellpadding="0">
+                                <thead class="thead-light">
+                                    <tr>
+                                        <th width="30px">STT</th>
+                                        <th width="130px" class="text-center"> Mã nhân viên </th>
+                                        <th width="200px" class="text-center"> Họ tên </th>
+                                        <th width="200px" class="text-center"> Phòng ban </th>
+                                        <th width="200px" class="text-center"> Tổ làm việc </th>
+                                        <th width="200px" class="text-center"> Vị trí làm việc </th>
+                                        <th width="130px" class="text-center"> Ngày Lên DS </th>
+                                        <th width="130px" class="text-center"> Ngày nhận </th>
+                                        <th width="100px" class="text-center"> Tình trạng </th>
+                                        @if (Session["TK"] != null)
+                                        {
+                                            QLNT.Models.NguoiDung user = ((QLNT.Models.NguoiDung)Session["TK"]);
+                                            if (user.IDQuyen == 1 || user.IDQuyen == 2 || user.IDQuyen == 8 || user.IDQuyen == 16)
+                                            {
+                                                <th width="150px" class="text-center"> Phê duyệt </th>
+                                            }
+                                            else
+                                            {
+                                                <th width="100px" class="text-center"> Phê duyệt </th>
+                                            }
+                                        }
+                                        <th width="100px" class="text-center"> Thao tác </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @{
+                                        int pageno = (int)Model.PageNumber;
+                                        int itemperpage = (int)Model.PageSize;
+                                        int RowNo = ((pageno - 1) * itemperpage) + 1;
+                                    }
+
+                                    @foreach (var item in Model)
+                                    {
+                                        <tr>
+                                            <td class="text-center"> @RowNo@{RowNo++;}</td>
+                                            <td>@item.MaNV </td>
+                                            <td>@item.HoTen</td>
+                                            <td>@item.TenPhongBan</td>
+                                            <td>@item.TenTo</td>
+                                            <td>@item.TenVTLV</td>
+                                            <td class="text-center">@item.NgayXuat.ToString("dd-MM-yyyy")</td>
+                                            @if (item.NgayTN == DateTime.Parse("1/1/0001"))
+                                            {
+                                                <td></td>
+                                            }
+                                            else
+                                            {
+                                                <td class="text-center">@item.NgayTN.ToString("dd-MM-yyyy")</td>
+                                            }
+                                            <td>
+                                                @if (item.TinhTrangID == 1)
+                                                {
+                                                    <a class="" title="Đã nhận">
+                                                        <span class="btn-transition btn btn-success" style="width:120px;">Đã nhận</span>
+                                                    </a>
+                                                }
+                                                else
+                                                {
+                                                    <a class="" title="Chưa nhận">
+                                                        <span class="btn-transition btn btn-danger" style="width:120px;">Chưa nhận</span>
+                                                    </a>
+                                                }
+
+                                            </td>
+                                            <td>
+                                                @if (item.PheDuyetID == 1)
+                                                {
+                                                    <a class="" title="Đang xử lý">
+                                                        <span class="btn-transition btn btn-danger" style="width:120px;">Đang xử lý</span>
+                                                    </a>
+                                                }
+                                                else if (item.PheDuyetID == 2)
+                                                {
+                                                    <a class="" title="Đã xử lý">
+                                                        <span class="btn-transition btn btn-success" style="width:120px;">Đã xử lý</span>
+                                                    </a>
+                                                }
+                                                else if (item.PheDuyetID == 0)
+                                                {
+                                                    <a class="" title="Chưa trình ký">
+                                                        <span class="btn-transition btn btn-light" style="width:120px;">Chưa trình ký</span>
+                                                    </a>
+                                                }
+                                            </td>
+                                            <td class="center-td">
+                                                @if (Session["TK"] != null)
+                                                {
+                                                    QLNT.Models.NguoiDung user = ((QLNT.Models.NguoiDung)Session["TK"]);
+                                                    if (user.IDQuyen == 1 || user.IDQuyen == 8 || user.IDQuyen == 16)
+                                                    {
+                                                        <a class="fa fa-trash icon_action" ,title="Xóa" href="@Url.Action("Delete", "Consumption", new { id = item.IDDBTH,begind = Request.QueryString["begind"], endd = Request.QueryString["endd"]})"
+                                                           onclick="return confirm('Bạn muốn xóa CBNV có tên: @item.HoTen')" title="Xóa"></a>
+
+                                                        <a id="btn-edit_@item.IDDBTH" title="Sửa"><i class="fa fa-edit"></i></a>
+                                                        <div class="modal fade" id="myModale_@item.IDDBTH" role="dialog" data-url='@Url.Action("Edit","Consumption", new { id = item.IDDBTH,begind = Request.QueryString["begind"], endd = Request.QueryString["endd"] })'></div>
+                                                        <script type="text/javascript">
+                                                    $("#btn-edit_@item.IDDBTH").click(function () {
+                                                        var url = $('#myModale_@item.IDDBTH').data('url');
+                                                        $.get(url, function (data) {
+                                                            $("#myModale_@item.IDDBTH").html(data);
+                                                            $("#ModalTitle").html("Cập nhật thông tin");
+                                                            $("#myModale_@item.IDDBTH").modal('show');
+                                                        });
+                                                    });
+                                                        </script>
+
+                                                        <a title="BHLĐ chi tiết" class="fa fa-list-ul" id="@item.IDDBTH" href="@Url.Action("Index","Consumabledetails", new { id = item.IDDBTH })"></a>
+                                                    }
+                                                    else
+                                                    {
+                                                        if (item.PheDuyetID == 0)
+                                                        {
+                                                            <a class="fa fa-trash icon_action" ,title="Xóa" href="@Url.Action("Delete", "Consumption", new { id = item.IDDBTH,begind = Request.QueryString["begind"], endd = Request.QueryString["endd"]})"
+                                                               onclick="return confirm('Bạn muốn xóa CBNV có tên: @item.HoTen')" title="Xóa"></a>
+
+                                                            <a id="btn-edit_@item.IDDBTH" title="Sửa"><i class="fa fa-edit"></i></a>
+                                                            <div class="modal fade" id="myModale_@item.IDDBTH" role="dialog" data-url='@Url.Action("Edit","Consumption", new { id = item.IDDBTH,begind = Request.QueryString["begind"], endd = Request.QueryString["endd"] })'></div>
+                                                                        <script type="text/javascript">
+                                                                $("#btn-edit_@item.IDDBTH").click(function () {
+                                                                    var url = $('#myModale_@item.IDDBTH').data('url');
+                                                                    $.get(url, function (data) {
+                                                                        $("#myModale_@item.IDDBTH").html(data);
+                                                                        $("#ModalTitle").html("Cập nhật thông tin");
+                                                                        $("#myModale_@item.IDDBTH").modal('show');
+                                                                    });
+                                                                });
+                                                            </script>
+
+                                                            <a title="BHLĐ chi tiết" class="fa fa-list-ul" id="@item.IDDBTH" href="@Url.Action("Index","Consumabledetails", new { id = item.IDDBTH })"></a>
+                                                        }
+                                                        else
+                                                        {
+                                                            <a title="BHLĐ chi tiết" class="fa fa-list-ul" id="@item.IDDBTH" href="@Url.Action("Index","Consumabledetails", new { id = item.IDDBTH })"></a>
+
+                                                        }
+                                                    }
+                                                }
+
+
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                            <div class="pager">
+                                @Html.PagedListPager(Model, page => Url.Action("Index", "Consumption", new { page, begind = Request.QueryString["begind"], endd = Request.QueryString["endd"], IDPhongBan = Request.QueryString["IDPhongBan"], ID = Request.QueryString["ID"] }))
+                                <span class="pageoff">Trang @(Model.PageCount < Model.PageNumber ? 0 : Model.PageNumber) / @Model.PageCount</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div id="layoutAuthentication_footer">
+        <footer class="py-4 bg-light mt-auto">
+            <div class="container-fluid">
+                <div class="d-flex align-items-center justify-content-between small">
+                    <div class="text-muted">Copyright &copy; Ban Công nghệ thông tin @DateTime.Now.Year</div>
+                    <div>
+                        <a href="https://www.hoaphat.com.vn/">Công ty CP Thép Hòa Phát Dung Quất</a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+</div>
+<script>
+    $(document).ready(function () {
+        let button = document.querySelector("#btn-save");
+        button.disabled = true;
+    });
+</script>
+<script type="text/javascript">
+    $('#btn-update-enough').click(function () {
+        var url = $('#myModal_enough').data('url');
+        $.get(url, function (data) {
+            $("#myModal_enough").html(data);
+            $("#ModalTitle").html("Cập nhật đủ");
+            $("#myModal_enough").modal('show');
+        });
+    });
+
+    $('#btn-Upday').click(function () {
+        var url = $('#myModal_Upday').data('url');
+        $.get(url, function (data) {
+            $("#myModal_Upday").html(data);
+            $("#ModalTitle").html("Cập nhật ngày ");
+            $("#myModal_Upday").modal('show');
+        });
+    });
+
+    $('#btn-delete').click(function () {
+        var url = $('#myModal_delete').data('url');
+        $.get(url, function (data) {
+            $("#myModal_delete").html(data);
+            $("#ModalTitle").html("Xóa danh sách tháng");
+            $("#myModal_delete").modal('show');
+        });
+    });
+
+    $('#btn-deletep-tb').click(function () {
+        var url = $('#myModal_delete-tb').data('url');
+        $.get(url, function (data) {
+            $("#myModal_delete-tb").html(data);
+            $("#ModalTitle").html("Xóa danh sách trang bị tiêu hao");
+            $("#myModal_delete-tb").modal('show');
+        });
+    }); 
+
+    $('#btn-add').click(function () {
+        var url = $('#myModal_add').data('url');
+        $.get(url, function (data) {
+            $("#myModal_add").html(data);
+            $("#ModalTitle").html("Thêm định biên tiêu hao");
+            $("#myModal_add").modal('show');
+        });
+    });
+    $('#btn-Import').click(function () {
+        var url = $('#myModalImport').data('url');
+        $.get(url, function (data) {
+            $("#myModalImport").html(data);
+            $("#ModalTitle").html("IMPORT DANH SÁCH TIÊU HAO");
+            $("#myModalImport").modal('show');
+        });
+    });
+
+    $('#btn-Down').click(function () {
+        var url = $('#my_Modaldown').data('url');
+        $.get(url, function (data) {
+            $("#my_Modaldown").html(data);
+            $("#my_Modaldown").modal('show');
+
+        });
+    });
+    //search by time
+    $("#btsearch").on('click', function () {
+        console.log("a");
+     var IDPhongBan = $('#IDPhongBan').val();
+     var begind = Date.parse($('#begind').val());
+     var endd = Date.parse($('#endd').val());
+     var ID = $('#ID').val();
+
+        window.location.href = '@Url.Action("Index", "Consumption")?IDPhongBan=' + IDPhongBan + '&begind=' + $('#begind').val() + '&endd=' + $('#endd').val() + '&ID=' + ID;
+
+    });
+
+    // Select One
+    $('#btn-save').click(function () {
+        $.ajax({
+            url: '/Consumption/Save',
+            contentType: 'application/json; charset=utf-8',
+            dataType: 'json',
+            type: 'POST',
+            data: JSON.stringify(changeTogle),
+            traditional: true,
+            beforeSend: function () {
+            },
+            success: function (result) {
+            }
+        });
+    });
+
+    $('#btn-update-bulk').click(function () {
+        var url = $('#myModal_bulk').data('url');
+        $.get(url, function (data) {
+            $("#myModal_bulk").html(data);
+            $("#ModalTitle").html("Cập nhập đồng loạt");
+            $("#myModal_bulk").modal('show');
+        });
+    });
+        $('#btn-Export').click(function () {
+        window.location.href = '@Url.Action("ExportToExcel", "Consumption")?IDPhongBan=' + $('#IDPhongBan').val() + '&begind=' + $('#begind').val() + '&endd=' + $('#endd').val();
+
+    });
+
+    $("#IDPhongBan").chosen({
+        width: "100%"
+    });
+    $("#ID").chosen({
+        width: "100%"
+    });
+    $("#IDViTri").chosen({
+        width: "100%"
+    });
+    //Show datetime current
+    $(document).ready(function () {
+        var dateNewFormat, onlyDate, today = new Date();
+
+        dateNewFormat = today.getFullYear() + '-';
+        if (today.getMonth() >= 9) {
+
+            dateNewFormat += (today.getMonth() + 1);
+        }
+        else {
+            dateNewFormat += '0' + (today.getMonth() + 1);
+        }
+
+        onlyDate = today.getDate();
+        if (onlyDate.toString().length == 2) {
+
+            dateNewFormat += "-" + onlyDate;
+        }
+        else {
+            dateNewFormat += '-0' + onlyDate;
+        }
+        if ($('#begind').val() == '') {
+            $('#begind').val(dateNewFormat);
+        }
+        if ($('#endd').val() == '') {
+            $('#endd').val(dateNewFormat);
+        }
+    });
+</script>
+

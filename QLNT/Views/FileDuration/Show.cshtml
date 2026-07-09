@@ -1,0 +1,406 @@
+﻿
+@{
+    ViewBag.Title = "Show";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<link href="~/Content/assets/css/PagedList.css" rel="stylesheet" />
+
+@using QLNT.Models.Protection;
+@model PagedList.IPagedList<FileDurationValidation>
+@using PagedList.Mvc
+@using QLNT.Models;
+
+
+<link href="~/Content/assets/css/PagedList.css" rel="stylesheet" />
+<script src="~/Content/assets/Chonse/chosen.jquery.js"></script>
+<link href="~/Content/assets/Chonse/chosen.css" rel="stylesheet" />
+<script src="@Url.Content("~/Scripts/jquery.validate.min.js")" type="text/javascript"></script>
+<script src="@Url.Content("~/Scripts/jquery.validate.unobtrusive.min.js")" type="text/javascript"></script>
+
+@if (TempData["msgSuccess"] != null)
+{
+    @Html.Raw(TempData["msgSuccess"])
+}
+@if (TempData["msgError"] != null)
+{
+    @Html.Raw(TempData["msgError"])
+}
+
+<style>
+    #btn-add {
+        margin-right: 5px;
+    }
+
+    #btn-Down {
+        margin-right: 5px;
+    }
+
+    #btsearch {
+        margin-left: 5px;
+    }
+
+    #btn-Export {
+        margin-left: 5px;
+    }
+
+    #btn-save {
+        margin-left: 5px;
+    }
+
+    body {
+        width: 100%;
+        height: 100%;
+    }
+
+    a:active, a:hover {
+        outline: 0;
+        text-decoration: none;
+    }
+
+    a:hover {
+        color: #ff407b;
+    }
+
+    .button_create {
+        float: right;
+        margin-bottom: 15px;
+    }
+
+    .icon_action {
+        cursor: pointer;
+        margin-left: 10px;
+    }
+
+    .center-td {
+        text-align: center;
+        vertical-align: middle;
+    }
+
+    ul#selectedValue {
+        list-style: none;
+        position: absolute;
+        padding: 0;
+        margin: 0;
+        list-style-type: none;
+        background-color: #f2f2f2;
+    }
+
+        ul#selectedValue li.ui-menu-item {
+            padding: 2px 5px;
+        }
+
+            ul#selectedValue li.ui-menu-item:hover {
+                background-color: #ccc
+            }
+
+            ul#selectedvalue li.ui-menu-item a:link, a:active, a:visited, a:hover {
+                text-decoration: none;
+                color: black;
+            }
+
+    #table tr[disabled] td::after {
+        position: absolute;
+        content: '';
+        top: 0;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: rgba(0, 0, 0, 0.2);
+    }
+
+    /*sxxxx*/
+    .switch {
+        position: relative;
+        display: inline-block;
+        width: 90px;
+        height: 34px;
+    }
+
+        .switch input {
+            display: none;
+        }
+
+    .slider {
+        position: absolute;
+        cursor: pointer;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: #ca2222;
+        -webkit-transition: .4s;
+        transition: .4s;
+    }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 26px;
+            width: 26px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            -webkit-transition: .4s;
+            transition: .4s;
+        }
+
+    input:checked + .slider {
+        background-color: #2ab934;
+    }
+
+    input:focus + .slider {
+        box-shadow: 0 0 1px #2196F3;
+    }
+
+    input:checked + .slider:before {
+        -webkit-transform: translateX(55px);
+        -ms-transform: translateX(55px);
+        transform: translateX(55px);
+    }
+
+    /*------ ADDED CSS ---------*/
+    .on {
+        display: none;
+    }
+
+    .on, .off {
+        color: white;
+        position: absolute;
+        transform: translate(-50%,-50%);
+        top: 50%;
+        left: 50%;
+        font-size: 10px;
+        font-family: Verdana, sans-serif;
+    }
+
+    input:checked + .slider .on {
+        display: block;
+    }
+
+    input:checked + .slider .off {
+        display: none;
+    }
+
+    /*--------- END --------*/
+
+    /* Rounded sliders */
+    .slider.round {
+        border-radius: 34px;
+    }
+
+        .slider.round:before {
+            border-radius: 50%;
+        }
+
+    .selected {
+        background: #0bf;
+    }
+</style>
+
+
+<div class="app-main__outer">
+    <div class="app-main__inner">
+
+        <div class="app-page-title">
+            <div class="page-title-wrapper">
+                <div class="page-title-heading">
+                    <div class="page-title-icon">
+                        <i class="pe-7s-notebook icon-gradient bg-grow-early">
+                        </i>
+                    </div>
+                    <div>
+                        Tình trạng cấp phê duyêt Thợi hạn cấp phát
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="tab-content">
+            <div class="row">
+                <div class="card col-lg-12">
+                    <div class="card-header">
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            @{
+                                int pageno = (int)Model.PageNumber;
+                                int itemperpage = (int)Model.PageSize;
+                                int RowNo = ((pageno - 1) * itemperpage) + 1;
+                            }
+                            <table class="table table-bordered table-hover" id="table" width="100%" cellpadding="0">
+                                <thead class="thead-light">
+                                    <tr>
+                                        <th class="text-center" width="30px">STT</th>
+                                        <th width="200px" class="text-center">Người xử lý</th>
+                                        <th width="100px" class="text-center">Chức vụ</th>
+                                        <th width="100px" class="text-center">Bộ phận</th>
+                                        <th width="100px" class="text-center">Ngày xử lý</th>
+                                        <th width="200px" class="text-center">Tình trạng</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+
+                                    @foreach (var item in Model)
+                                    {
+                                        if (item.TPBP != 0)
+                                        {
+                                            <tr>
+                                                <td class="text-center"> @RowNo@{RowNo++;}</td>
+                                                @{
+                                                    QLNhaThauEntities db_context = new QLNhaThauEntities();
+                                                    var IDNhanVien = db_context.NhanViens.Where(x => x.ID == item.TPBP).FirstOrDefault();
+                                                    var IDViTri = db_context.Vitris.Where(x => x.IDViTri == IDNhanVien.IDViTri).FirstOrDefault();
+
+                                                    <td>@IDNhanVien.MaNV: @IDNhanVien.HoTen</td>
+                                                    <td>@IDViTri.TenViTri.ToString()</td>
+                                                    <td class="text-center">@item.TenPB</td>
+                                                    <td class="text-center">
+
+                                                        @{
+                                                            string bp = item.NgayKDBP.ToString();
+                                                            DateTime NgayKDBP = DateTime.Parse(bp);
+
+                                                        }
+                                                        @NgayKDBP.ToString("dd-MM-yyyy")
+                                                    </td>
+                                                    <td class="text-center">
+                                                        @if (item.TKTPBP == 1)
+                                                        {
+
+                                                            <span>Đã duyệt</span>
+                                                        }
+                                                        else if (item.TKTPBP == 0)
+                                                        {
+                                                            <span>Chưa xử lý</span>
+                                                        }
+                                                        else if (item.TKTPBP == 2)
+                                                        {
+                                                            <span>Không duyệt</span>
+                                                        }
+
+                                                    </td>
+                                                }
+
+                                            </tr>
+                                        }
+
+                                    }
+                                    @foreach (var item in Model)
+                                    {
+                                        <tr>
+                                            <td class="text-center"> @RowNo@{RowNo++;}</td>
+                                            @{
+                                                QLNhaThauEntities db_context = new QLNhaThauEntities();
+                                                var IDNhanVien = db_context.NhanViens.Where(x => x.ID == item.NVAT).FirstOrDefault();
+                                                var IDViTri = db_context.Vitris.Where(x => x.IDViTri == IDNhanVien.IDViTri).FirstOrDefault();
+
+                                                <td>@IDNhanVien.MaNV: @IDNhanVien.HoTen</td>
+                                                <td>@IDViTri.TenViTri.ToString()</td>
+                                                <td class="text-center">@item.TenPB</td>
+                                                <td class="text-center">
+
+                                                    @{
+                                                        string bp = item.NgayKDNVAT.ToString();
+                                                        DateTime NgayKDBP = DateTime.Parse(bp);
+
+                                                    }
+                                                    @NgayKDBP.ToString("dd-MM-yyyy")
+                                                </td>
+                                                <td class="text-center">
+                                                    @if (item.TKNVAT == 1)
+                                                    {
+
+                                                        <span>Đã duyệt</span>
+                                                    }
+                                                    else if (item.TKNVAT == 0)
+                                                    {
+                                                        <span>Chưa xử lý</span>
+                                                    }
+                                                    else if (item.TKNVAT == 2)
+                                                    {
+                                                        <span>Không duyệt</span>
+                                                    }
+
+                                                </td>
+                                            }
+
+                                        </tr>
+                                    }
+                                    @foreach (var item in Model)
+                                    {
+                                        <tr>
+                                            <td class="text-center"> @RowNo@{RowNo++;}</td>
+                                            @{
+                                                QLNhaThauEntities db_context = new QLNhaThauEntities();
+                                                var IDNhanVien = db_context.NhanViens.Where(x => x.ID == item.TPAT).FirstOrDefault();
+                                                var IDViTri = db_context.Vitris.Where(x => x.IDViTri == IDNhanVien.IDViTri).FirstOrDefault();
+
+                                                <td>@IDNhanVien.MaNV: @IDNhanVien.HoTen</td>
+                                                <td>@IDViTri.TenViTri.ToString()</td>
+                                                <td class="text-center">@item.TenPB</td>
+                                                <td class="text-center">
+
+                                                    @{
+                                                        string bp = item.NgayKDTPAT.ToString();
+                                                        DateTime NgayKDBP = DateTime.Parse(bp);
+
+                                                    }
+                                                    @NgayKDBP.ToString("dd-MM-yyyy")
+                                                </td>
+                                                <td class="text-center">
+                                                    @if (item.TKTPAT == 1)
+                                                    {
+
+                                                        <span>Đã duyệt</span>
+                                                    }
+                                                    else if (item.TKTPAT == 0)
+                                                    {
+                                                        <span>Chưa xử lý</span>
+                                                    }
+                                                    else if (item.TKTPAT == 2)
+                                                    {
+                                                        <span>Không duyệt</span>
+                                                    }
+
+                                                </td>
+                                            }
+
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                            <div class="pager">
+                                @Html.PagedListPager(Model, page => Url.Action("Index", "FileDuration", new { page, begind = Request.QueryString["begind"], endd = Request.QueryString["endd"], IDPhongBan = Request.QueryString["IDPhongBan"], ID = Request.QueryString["ID"] }))
+                                <span class="pageoff">Trang @(Model.PageCount < Model.PageNumber ? 0 : Model.PageNumber) / @Model.PageCount</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div id="layoutAuthentication_footer">
+        <footer class="py-4 bg-light mt-auto">
+            <div class="container-fluid">
+                <div class="d-flex align-items-center justify-content-between small">
+                    <div class="text-muted">Copyright &copy; Ban Công nghệ thông tin @DateTime.Now.Year</div>
+                    <div>
+                        <a href="https://www.hoaphat.com.vn/">Công ty CP Thép Hòa Phát Dung Quất</a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+</div>
+<script>
+    $(document).ready(function () {
+        let button = document.querySelector("#btn-save");
+        button.disabled = true;
+    });
+</script>
+
+
+

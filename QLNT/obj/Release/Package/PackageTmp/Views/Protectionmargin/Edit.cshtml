@@ -1,0 +1,98 @@
+﻿@model QLNT.Models.ProtectionmarginValidation
+<script src="~/Content/assets/Chonse/chosen.jquery.js"></script>
+<link href="~/Content/assets/Chonse/chosen.css" rel="stylesheet" />
+@using (Html.BeginForm("Edit", "Protectionmargin", FormMethod.Post, new { enctype = "multipart/form-data" }))
+{
+    @Html.AntiForgeryToken()
+    <div class="modal-dialog" id="form">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h6 id="ModalTitle"></h6>
+                <a href="#" class="close" data-dismiss="modal">&times;</a>
+            </div>
+            @Html.HiddenFor(model => model.IDDBDK)
+            <div class="modal-body">
+
+                <fieldset id="SubmitForm">
+                    <div class="form-row">
+                        <div class="col-md-6">
+                            <label class="small mb-1">Phòng Ban</label>
+                            @Html.DropDownList("IDPhongBan", null, new { @id = "IDPhongBan", @class = "form-control" })
+                            @Html.ValidationMessageFor(model => model.IDPhongBan, "", new { @class = "text-danger" })
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label class="small mb-1">Phân Xưởng</label>
+                                @Html.DropDownList("IDPX", null, new { @id = "IDPX", @class = "form-control" })
+                                @Html.ValidationMessageFor(model => model.IDPX, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label class="small mb-1">Tổ làm việc</label>
+                                @Html.DropDownList("IDT", null, new { @id = "IDT", @class = "form-control" })
+                                @Html.ValidationMessageFor(model => model.IDT, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label class="small mb-1">Vị trí làm việc</label>
+                                @Html.DropDownList("IDVT", null, new { @id = "IDVT", @class = "form-control" })
+                                @Html.ValidationMessageFor(model => model.IDVT, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                    </div>
+                    &nbsp;
+                    <div class="btn-margin-top text-center">
+                        <input type="submit" value="Xác nhận" class="btn btn-success button_submit" />
+                        <input type="reset" value="Hủy" class="btn btn-danger button_cancel" data-dismiss="modal" />
+                    </div>
+                </fieldset>
+
+            </div>
+
+
+        </div>
+    </div>
+}
+<style>
+    .button_submit {
+        float: right;
+        margin-bottom: 15px;
+    }
+
+    .button_cancel {
+        float: right;
+        margin-right: 15px
+    }
+
+    .margin-checkbox {
+        margin-right: 30px;
+    }
+</style>
+<script type="text/javascript">
+    $("#IDPhongBan").chosen({
+        width: "100%"
+    });
+    $("#IDPX").chosen({
+        width: "100%"
+    });
+    $("#IDT").chosen({
+        width: "100%"
+    });
+    $("#IDVT").chosen({
+        width: "100%"
+    });
+</script>
+
+
+
+
+
+
+
+
+

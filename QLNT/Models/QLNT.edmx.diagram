@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="b8d90174dde34df3b202171543543330" Name="Diagram1" ZoomLevel="59">
+        <EntityTypeShape EntityType="QLNhaThauModel.BHLD_T" Width="1.5" PointX="0.75" PointY="8.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLNhaThauModel.BHLDB" Width="1.5" PointX="12.5" PointY="6.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLNhaThauModel.BHLDBSTH" Width="1.5" PointX="2.75" PointY="8.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLNhaThauModel.BHLDDK" Width="1.5" PointX="12.5" PointY="10.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLNhaThauModel.BHLDTH" Width="1.5" PointX="12.5" PointY="14.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLNhaThauModel.BHLDTK" Width="1.5" PointX="4.75" PointY="8.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLNhaThauModel.BHLĐXuat" Width="1.5" PointX="5.25" PointY="19.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLNhaThauModel.ChucVu" Width="1.5" PointX="6.75" PointY="8.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLNhaThauModel.Cong" Width="1.5" PointX="17.75" PointY="10.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLNhaThauModel.DinhBien_T" Width="1.5" PointX="8.75" PointY="2.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLNhaThauModel.DinhBienBHLDDK" Width="1.5" PointX="0.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLNhaThauModel.DinhBienBHLDDKCT" Width="1.5" PointX="3" PointY="4.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLNhaThauModel.DinhBienBHLDTH" Width="1.5" PointX="3.75" PointY="1" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLNhaThauModel.DinhBienBHLDTHCT" Width="1.5" PointX="6" PointY="4.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLNhaThauModel.DinhBienB" Width="1.5" PointX="10.25" PointY="6.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLNhaThauModel.DinhBienBSTH" Width="1.5" PointX="0.75" PointY="11.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLNhaThauModel.DinhBienDK" Width="1.5" PointX="10.25" PointY="10.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLNhaThauModel.DinhBienNV" Width="1.5" PointX="3" PointY="19" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLNhaThauModel.DinhBienTH" Width="1.5" PointX="10.25" PointY="15.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLNhaThauModel.DinhBienTK" Width="1.5" PointX="2.75" PointY="11.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLNhaThauModel.DKKhach" Width="1.5" PointX="20" PointY="15.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLNhaThauModel.DKKhachCT" Width="1.5" PointX="22.25" PointY="16.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLNhaThauModel.DSKhach" Width="1.5" PointX="4.75" PointY="11.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLNhaThauModel.GiaHanHD" Width="1.5" PointX="17" PointY="7" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLNhaThauModel.HopDong" Width="1.5" PointX="14.75" PointY="7.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLNhaThauModel.KeHoach_BHLD" Width="1.5" PointX="6.75" PointY="11.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLNhaThauModel.KeQuaHoc" Width="1.5" PointX="20" PointY="8" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLNhaThauModel.LoaiBHLD" Width="1.5" PointX="0.75" PointY="5" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLNhaThauModel.LoaiBoSung" Width="1.5" PointX="10.75" PointY="2.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLNhaThauModel.LoaiCapPhat" Width="1.5" PointX="17.75" PointY="20" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLNhaThauModel.LoaiTrangBi" Width="1.5" PointX="12.75" PointY="2.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLNhaThauModel.MaVatTu" Width="1.5" PointX="0.75" PointY="15.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLNhaThauModel.NghiViec" Width="1.5" PointX="2.75" PointY="15.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLNhaThauModel.NguoiDung" Width="1.5" PointX="10.25" PointY="20.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLNhaThauModel.NhanVien" Width="1.5" PointX="8" PointY="17.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLNhaThauModel.NhanVienNT" Width="1.5" PointX="17.75" PointY="2.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLNhaThauModel.NhaThau" Width="1.5" PointX="17.75" PointY="16.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLNhaThauModel.PCHN" Width="1.5" PointX="14.75" PointY="2.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLNhaThauModel.PCHN_HopDong" Width="1.5" PointX="17" PointY="13.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLNhaThauModel.PhanQuyen" Width="1.5" PointX="14.75" PointY="16.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLNhaThauModel.PhanXuongTheoDinhBien" Width="1.5" PointX="14.75" PointY="19.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLNhaThauModel.PheDuyet" Width="1.5" PointX="19.75" PointY="11.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLNhaThauModel.PheDuyetBHLD" Width="1.5" PointX="19.75" PointY="20.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLNhaThauModel.PheDuyetTH" Width="1.5" PointX="12.5" PointY="17" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLNhaThauModel.PhongBan" Width="1.5" PointX="0.75" PointY="19.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLNhaThauModel.Quyen" Width="1.5" PointX="14.75" PointY="22.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLNhaThauModel.Size" Width="1.5" PointX="16.75" PointY="22.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLNhaThauModel.ThoiHanBHLĐ_T" Width="1.5" PointX="0.75" PointY="23.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLNhaThauModel.ThoiHanBHLĐ_T_CT" Width="1.5" PointX="2.75" PointY="23.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLNhaThauModel.ThoiHanBHLDDK" Width="1.5" PointX="10.25" PointY="24.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLNhaThauModel.ThoiHanBHLDDKCT" Width="1.5" PointX="12.5" PointY="24" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLNhaThauModel.ThoiHanBHLDTH" Width="1.5" PointX="10.25" PointY="28.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLNhaThauModel.ThoiHanBHLDTHCT" Width="1.5" PointX="12.5" PointY="28.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLNhaThauModel.ThuHoiBHLD" Width="1.5" PointX="10.25" PointY="32.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLNhaThauModel.ThuHoiBHLDCT" Width="1.5" PointX="12.5" PointY="33.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLNhaThauModel.TinhTrangLV" Width="1.5" PointX="5.75" PointY="16.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLNhaThauModel.TinhTrangNBHLD" Width="1.5" PointX="21.75" PointY="11.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLNhaThauModel.TinhTrangSD" Width="1.5" PointX="21.75" PointY="20.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLNhaThauModel.TinhTrangTH" Width="1.5" PointX="21.75" PointY="23.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLNhaThauModel.TinhTrangTT" Width="1.5" PointX="22.75" PointY="2.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLNhaThauModel.ToLamViec" Width="1.5" PointX="22.75" PointY="5.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLNhaThauModel.ToTheoDinhBien" Width="1.5" PointX="22.75" PointY="8.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLNhaThauModel.TrangBiBHLD" Width="1.5" PointX="18.75" PointY="24.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLNhaThauModel.TrangBiDK" Width="1.5" PointX="10.25" PointY="36.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLNhaThauModel.TrangBiTH" Width="1.5" PointX="4.75" PointY="25.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLNhaThauModel.TTLV" Width="1.5" PointX="6.75" PointY="25.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLNhaThauModel.Upload" Width="1.5" PointX="23.75" PointY="11.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLNhaThauModel.UploadDuration" Width="1.5" PointX="14.75" PointY="25.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLNhaThauModel.VanBan" Width="1.5" PointX="23.75" PointY="19.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLNhaThauModel.ViPham" Width="1.5" PointX="20" PointY="3.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLNhaThauModel.Vitri" Width="1.5" PointX="5.75" PointY="22.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLNhaThauModel.ViTriLamViec" Width="1.5" PointX="23.75" PointY="23.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLNhaThauModel.ViTriTheoDinhBien" Width="1.5" PointX="24.75" PointY="2.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLNhaThauModel.TinhTrangTrinhKy" Width="1.5" PointX="24.75" PointY="5.5" IsExpanded="true" />
+        <AssociationConnector Association="QLNhaThauModel.FK_BHLDBS_DinhBienBS" ManuallyRouted="false" />
+        <AssociationConnector Association="QLNhaThauModel.FK_BHLDDK_DinhBienDK" ManuallyRouted="false" />
+        <AssociationConnector Association="QLNhaThauModel.FK_BHLDTH_DinhBienTH" ManuallyRouted="false" />
+        <AssociationConnector Association="QLNhaThauModel.FK_BHLĐXuat_DinhBienNV" ManuallyRouted="false" />
+        <AssociationConnector Association="QLNhaThauModel.FK_DKKhach_Cong" ManuallyRouted="false" />
+        <AssociationConnector Association="QLNhaThauModel.FK_DinhBienChiTiet_DinhBienBHLD" ManuallyRouted="false" />
+        <AssociationConnector Association="QLNhaThauModel.FK_DinhBien_LoaiBHLD" ManuallyRouted="false" />
+        <AssociationConnector Association="QLNhaThauModel.FK_DinhBienBHLDTHCT_DinhBienBHLDTH" ManuallyRouted="false" />
+        <AssociationConnector Association="QLNhaThauModel.FK_DinhBienBHLDTHCT_LoaiBHLD" ManuallyRouted="false" />
+        <AssociationConnector Association="QLNhaThauModel.FK_DinhBienBS_NhanVien" ManuallyRouted="false" />
+        <AssociationConnector Association="QLNhaThauModel.FK_DinhBienDK_NhanVien" ManuallyRouted="false" />
+        <AssociationConnector Association="QLNhaThauModel.FK_DinhBienNV_PhongBan" ManuallyRouted="false" />
+        <AssociationConnector Association="QLNhaThauModel.FK_DinhBienTH_NhanVien" ManuallyRouted="false" />
+        <AssociationConnector Association="QLNhaThauModel.FK_PheDuyetTH_DinhBienTH" ManuallyRouted="false" />
+        <AssociationConnector Association="QLNhaThauModel.FK_DKKhach_LoaiKhach" ManuallyRouted="false" />
+        <AssociationConnector Association="QLNhaThauModel.FK_DKKhach_NhaThau" ManuallyRouted="false" />
+        <AssociationConnector Association="QLNhaThauModel.FK_DKKhachCT_DKKhach" ManuallyRouted="false" />
+        <AssociationConnector Association="QLNhaThauModel.FK_GiaHanHD_HopDong" ManuallyRouted="false" />
+        <AssociationConnector Association="QLNhaThauModel.FK_KeQuaHoc_HopDong" ManuallyRouted="false" />
+        <AssociationConnector Association="QLNhaThauModel.FK_PCHN_HopDong_HopDong" ManuallyRouted="false" />
+        <AssociationConnector Association="QLNhaThauModel.FK_ViPham_HopDong" ManuallyRouted="false" />
+        <AssociationConnector Association="QLNhaThauModel.FK_KeQuaHoc_NhanVienNT" ManuallyRouted="false" />
+        <AssociationConnector Association="QLNhaThauModel.FK_KeQuaHoc_NhaThau" ManuallyRouted="false" />
+        <AssociationConnector Association="QLNhaThauModel.FK_NguoiDung_NhanVien1" ManuallyRouted="false" />
+        <AssociationConnector Association="QLNhaThauModel.FK_NhanVien_PhongBan" ManuallyRouted="false" />
+        <AssociationConnector Association="QLNhaThauModel.FK_NhanVien_TinhTrangLV" ManuallyRouted="false" />
+        <AssociationConnector Association="QLNhaThauModel.FK_NhanVien_Vitri1" ManuallyRouted="false" />
+        <AssociationConnector Association="QLNhaThauModel.FK_ThoiHanBHLDDK_NhanVien" ManuallyRouted="false" />
+        <AssociationConnector Association="QLNhaThauModel.FK_ThoiHanBHLDTH_NhanVien" ManuallyRouted="false" />
+        <AssociationConnector Association="QLNhaThauModel.FK_ThuHoiBHLD_NhanVien" ManuallyRouted="false" />
+        <AssociationConnector Association="QLNhaThauModel.FK_ViPham_NhanVienNT" ManuallyRouted="false" />
+        <AssociationConnector Association="QLNhaThauModel.FK_ViPham_NhaThau" ManuallyRouted="false" />
+        <AssociationConnector Association="QLNhaThauModel.FK_ThoiHanBHLDDKCT_ThoiHanBHLDDK" ManuallyRouted="false" />
+        <AssociationConnector Association="QLNhaThauModel.FK_ThoiHanBHLDTHCT_ThoiHanBHLDTH" ManuallyRouted="false" />
+        <AssociationConnector Association="QLNhaThauModel.FK_ThuHoiBHLDCT_ThuHoiBHLD" ManuallyRouted="false" />
+        <AssociationConnector Association="QLNhaThauModel.FK_ThuHoiBHLDCT_TrangBiDK" ManuallyRouted="false" />
+        <EntityTypeShape EntityType="QLNhaThauModel.CapNhatThuHoi" Width="1.5" PointX="25.375" PointY="7.75" />
+        <EntityTypeShape EntityType="QLNhaThauModel.CapNhatThuHoiSVTT" Width="1.5" PointX="21.375" PointY="25.75" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

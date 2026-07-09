@@ -1,0 +1,41 @@
+﻿@model QLNT.Models.PeriodicalperiodValidation
+@using (Html.BeginForm("AddSize", "ShowPeriod", FormMethod.Post, new { enctype = "multipart/form-data" }))
+{
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 id="ModalTitle">ADD SIZE</h5>
+            </div>
+            <div class="modal-body">
+                @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+                <fieldset id="SubmitForm">
+                    <div class="form-group">
+                        <label class="small mb-1" for="inputLastName">Tên Size</label>
+                        <input style="height: 41px;" type="text" id="tenSize" name="tenSize" class="form-control" />
+                    </div>
+                   
+                    <div class="form-group">
+                        <a href="@Url.Action("DownExcelFile_ImportExcel", "ShowPeriod")" style="font-size:10px;"> <i class="fa fa-download" aria-hidden="true"></i> Tải biểu mẫu Import </a>
+                        <input type="submit" value="Thêm mới" id="btnSubmit" class="btn btn-primary pull-right" />
+                    </div>
+                </fieldset>
+
+            </div>
+        </div>
+    </div>
+}
+<script>
+
+    $("#btnSubmit").on('click', function () {
+        
+                return true;
+        }
+    });
+</script>
+
+
+
+
+
+
+

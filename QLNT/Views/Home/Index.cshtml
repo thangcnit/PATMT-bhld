@@ -1,0 +1,341 @@
+﻿
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@using QLNT.Models;
+@{
+    QLNhaThauEntities db_context = new QLNhaThauEntities();
+}
+@if (TempData["msgSuccess"] != null)
+{
+    @Html.Raw(TempData["msgSuccess"])
+}
+@if (TempData["msgError"] != null)
+{
+    @Html.Raw(TempData["msgError"])
+}
+<script src="https://code.highcharts.com/highcharts.js"></script>
+<script src="https://code.highcharts.com/modules/exporting.js"></script>
+<script src="https://code.highcharts.com/modules/export-data.js"></script>
+<script src="https://code.highcharts.com/modules/accessibility.js"></script>
+<link href="~/Content/assets/css/PagedList.css" rel="stylesheet" />
+<script src="~/Content/assets/Chonse/chosen.jquery.js"></script>
+<link href="~/Content/assets/Chonse/chosen.css" rel="stylesheet" />
+
+<link href="~/Content/assets/css/pe-icon-7-filled.css" rel="stylesheet" />
+<div class="app-main__outer">
+    @*<div id="layoutAuthentication_footer" style="width:100%">
+            <footer class="py-4 bg-light mt-auto">
+                <div class="container-fluid">
+                    <div class="d-flex align-items-center justify-content-between small">
+                        <div style="margin-left:38%;">
+                           <h5><b>BÁO CÁO CẤP PHÁT BẢO HỘ LAO ĐỘNG</b></h5>
+                        </div>
+                    </div>
+                </div>
+            </footer>
+        </div>*@
+    <div class="app-main__inner">
+        <div class="overview row" style="background-color: #f4f3ef;">
+            @{
+                DateTime now = DateTime.Now;
+                var begind = new DateTime(now.Year, now.Month, 1);
+                var end = begind.AddMonths(1).AddDays(-1);
+                var nvm = db_context.DinhBienNVs.Where(x => x.NgayXuat >= begind && x.NgayXuat <= end).ToList().Count;
+                var dk = db_context.DinhBienDKs.Where(x => x.NgayXuat >= begind && x.NgayXuat <= end).ToList().Count;
+                var dkct = db_context.BHLDDKs.Where(x => x.DinhBienDK.NgayXuat >= begind && x.DinhBienDK.NgayXuat <= end).Count();
+                var th = db_context.DinhBien_T.Where(x => x.NgayXuat >= begind && x.NgayXuat <= end).ToList().Count;
+                var thct = db_context.BHLDTHs.Where(x => x.DinhBienTH.NgayXuat >= begind && x.DinhBienTH.NgayXuat <= end).Count();
+                var thuhoi = db_context.ThuHoiBHLDs.Where(x => x.NgayTH >= begind && x.NgayTH <= end).ToList().Count;
+            }
+            <div class="col-lg-7">
+                <div class="card mb-4" style=" border: double;">
+                    <div class="card-header with-elements">
+                        <h6 class="card-header-title mb-0">
+                            <b>
+                                Bảo hộ lao động - Tháng: @now.Month
+                            </b>
+                        </h6>
+                    </div>
+                    <div class="card-body">
+                        <figure class="highcharts-figure">
+                            <div id="all" style="height:300px"></div>
+                            <p class="highcharts-description">
+                            </p>
+                        </figure>
+
+                        <script>
+                            $(document).ready(function () {
+                                $.getJSON("/Home/GetAll", function (data) {
+
+                                    var Qr1 = []
+                                    var Qr2 = []
+                                    var Qr3 = []
+                                    var Qr4 = []
+
+                                    Qr1.push(data.query1);
+                                    Qr2.push(data.query2);
+                                    Qr3.push(data.query3);
+                                    Qr4.push(data.query4);
+                                    Highcharts.chart('all', {
+                                        title: {
+                                            text: '',
+                                            /*align: 'C'*/
+                                        },
+                                        subtitle: {
+                                        },
+                                        xAxis: {
+                                            categories: ['Định kỳ theo CBNV', 'Định kỳ theo Tổ', 'Nhân viên mới', 'Thu hồi']
+                                        },
+                                        series: [{
+                                            type: 'column',
+                                            name: 'Unemployed',
+                                            colorByPoint: true,
+                                            data: [Qr1, Qr2, Qr3, Qr4],
+                                            showInLegend: false
+                                        }]
+                                    });
+                                });
+                            });
+                        </script>
+                    </div>
+                </div>
+
+            </div>
+            <div class="col-lg-5">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="card mb-4" style="padding:5%; border: double;">
+                            <div class="card-body">
+                                <div class="d-flex align-items-center justify-content-between">
+                                    <div class="col-8">
+                                        <h2 class="mb-2"> @nvm </h2>
+                                        <a href="@Url.Action("Index", "Staffing")"><p class="text-muted mb-0"><span class="badge badge-primary">NHÂN VIÊN MỚI</span> Tháng: @now.Month</p></a>
+
+                                    </div>
+                                    <div class="col-4 text-right">
+                                        <i style="font-size: 3rem; background-color: #3f6ad8;" class="pe-7s-add-user icon-gradient bg-grow-early"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card mb-4" style="padding: 5%; border: double;">
+                            <div class="card-body">
+                                <div class="d-flex align-items-center justify-content-between">
+                                    <div class="col-8">
+                                        <h2 class="mb-2">@dk</h2>
+                                        <a href="@Url.Action("Index", "Demarcation")"><p class="text-muted mb-0"><span class="badge badge-success">Định kỳ CBNV</span> Tháng: @now.Month</p></a>
+
+                                    </div>
+                                    <div class="col-4 text-right">
+                                        <i style="font-size: 3rem; background-color: #3ac47d; " class="pe-7s-notebook icon-gradient bg-grow-early"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card mb-4" style="padding: 5%; border: double;">
+                            <div class="card-body">
+                                <div class="d-flex align-items-center justify-content-between">
+                                    <div class="col-8">
+                                        <h2 class="mb-2"> @th <small></small></h2>
+                                        <a href="@Url.Action("Index", "Consumption")"><p class="text-muted mb-0"><span class="badge badge-danger">Định kỳ Tổ</span> Tháng: @now.Month</p></a>
+
+                                    </div>
+                                    <div class="col-4 text-right">
+                                        <i style="font-size: 3rem; background-color: #d92550; " class="pe-7s-note icon-gradient bg-grow-early"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card mb-4" style="padding: 5%; border: double;">
+                            <div class="card-body">
+                                <div class="d-flex align-items-center justify-content-between">
+                                    <div class="col-8">
+                                        <h2 class="mb-2">@thuhoi</h2>
+                                        <p class="text-muted mb-0"><span class="badge badge-warning">BHLĐ Thu hồi</span> Tháng: @now.Month</p>
+                                    </div>
+                                    <div class="col-4 text-right">
+                                        <i style="font-size: 3rem; background-color: #f7b924; " class="pe-7s-right-arrow icon-gradient bg-grow-early"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-12">
+                        <div class="card d-flex w-100 mb-4">
+                            <div class="row no-gutters row-bordered row-border-light">
+                                <div class="d-flex col-md-6 align-items-center" style=" border: double;">
+                                    <div class="card-body">
+                                        <div class="row align-items-center mb-3">
+                                            <div class="col-4" style="text-align:center;">
+                                                <i style="font-size: 3rem; background-color: #ff4a21; " class="pe-7s-box1 icon-gradient bg-grow-early"></i>
+                                            </div>
+                                            <div class="col">
+                                                <h5 class="mb-0 text-muted"><span class="text-primary"> Tổng số trang bị </span></h5>
+                                                <h4 class="mt-3 mb-0">@dkct<i class="ion ion-md-arrow-round-down ml-3 text-danger"></i></h4>
+
+                                            </div>
+                                        </div>
+                                        <a href="@Url.Action("Index", "CompleteapprovalDK")"><p class="text-muted mb-0"><span class="badge badge-warning" style="background-color: #ff4a21;">Cấp phát BHLĐ Định kỳ</span> Tháng: @now.Month</p></a>
+
+                                    </div>
+                                </div>
+                                <div class="d-flex col-md-6 align-items-center" style=" border: double;">
+                                    <div class="card-body">
+                                        <div class="row align-items-center mb-3">
+                                            <div class="col-4" style="text-align:center;">
+                                                <i style="font-size: 3rem; background-color: #d3ff21; " class="pe-7s-box2 icon-gradient bg-grow-early"></i>
+                                            </div>
+                                            <div class="col">
+                                                <h5 class="mb-0 text-muted"><span class="text-primary"> Tổng số trang bị </span></h5>
+                                                <h4 class="mt-3 mb-0">@thct<i class="ion ion-md-arrow-round-up ml-3 text-success"></i></h4>
+                                            </div>
+                                        </div>
+                                        <a href="@Url.Action("Index", "CompleteapprovalTH")">   <p class="text-muted mb-0"><span class="badge badge-warning" style="background-color: #d3ff21;">Cấp phát BHLĐ Tiêu hao</span> Tháng: @now.Month</p></a>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-12">
+                <div class="card mb-4" style=" border: double;">
+                    <div class="card-header with-elements">
+                        <h6 class="card-header-title mb-0">
+                            <b>
+                                Chi tiết bảo hộ lao động BP/NM - Tháng: @now.Month
+                            </b>
+                        </h6>
+                    </div>
+                    <div class="card-body">
+                        <figure class="highcharts-figure">
+                            <div id="container" style="height:300px"></div>
+                            <p class="highcharts-description">
+                            </p>
+                        </figure>
+                        <script>
+                            $(document).ready(function () {
+                                $.getJSON("/Home/GetData", function (data) {
+
+                                    var Names = []
+                                    var Qr1 = []
+                                    var Qr2 = []
+                                    var Qr3 = []
+                                    var Qr4 = []
+
+                                    for (var i = 0; i < data.query.length; i++) {
+                                        Names.push(data.query[i]);
+                                    }
+                                    for (var i = 0; i < data.query1.length; i++) {
+                                        Qr1.push(data.query1[i]);
+
+                                    }
+                                    for (var i = 0; i < data.query2.length; i++) {
+                                        Qr2.push(data.query2[i]);
+
+                                    }
+                                    for (var i = 0; i < data.query3.length; i++) {
+                                        Qr3.push(data.query3[i]);
+
+                                    }
+                                    for (var i = 0; i < data.query4.length; i++) {
+                                        Qr4.push(data.query4[i]);
+
+                                    }
+                                    Highcharts.chart('container', {
+                                        chart: {
+                                            type: 'line'
+                                        },
+                                        credits: {
+                                            enabled: false
+                                        },
+                                        title: {
+                                            text: ''
+                                        },
+                                        tooltip: {
+                                            crosshairs: [true, true],
+                                            shared: true
+                                        },
+                                        exporting: {
+                                            enabled: false
+                                        },
+                                        xAxis: {
+                                            categories: Names
+                                        },
+                                        yAxis: {
+                                            title: {
+                                                text: 'Số Lượng'
+                                            }
+                                        },
+                                        plotOptions: {
+                                            line: {
+                                                dataLabels: {
+                                                    enabled: true
+                                                },
+                                                enableMouseTracking: false
+                                            }
+                                        },
+                                        series: [{
+                                            marker: {
+                                                enabled: false
+                                            },
+                                            name: 'Định kỳ CBNV',
+                                            data: Qr1
+                                        },
+                                        {
+                                            marker: {
+                                                enabled: false
+                                            },
+                                            name: 'Nhân viên mới',
+                                            data: Qr2
+                                        },
+                                        {
+                                            marker: {
+                                                enabled: false
+                                            },
+                                            name: 'Định kỳ Tổ',
+                                            data: Qr3
+                                        },
+                                        {
+                                            marker: {
+                                                enabled: false
+                                            },
+                                            name: 'Thu hồi',
+                                            data: Qr4
+                                        }]
+                                    });
+                                });
+                            });
+
+                        </script>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <div id="layoutAuthentication_footer">
+        <footer class="py-4 bg-light mt-auto">
+            <div class="container-fluid">
+                <div class="d-flex align-items-center justify-content-between small">
+                    <div class="text-muted"> <b>Copyright &copy; Ban Công nghệ thông tin @DateTime.Now.Year</b></div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+</div>
+
+
+
+       

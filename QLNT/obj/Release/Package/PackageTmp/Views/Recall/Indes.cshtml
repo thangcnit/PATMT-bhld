@@ -1,0 +1,292 @@
+﻿
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<link href="~/Content/assets/css/PagedList.css" rel="stylesheet" />
+
+@using QLNT.Models
+@model PagedList.IPagedList<QLNT.Models.Protection.GetCapNhatThuHoiModel>
+@using PagedList.Mvc
+@{
+    QLNhaThauEntities db_context = new QLNhaThauEntities();
+}
+<link href="~/Content/assets/css/PagedList.css" rel="stylesheet" />
+<script src="~/Content/assets/Chonse/chosen.jquery.js"></script>
+<link href="~/Content/assets/Chonse/chosen.css" rel="stylesheet" />
+
+@if (TempData["msgSuccess"] != null)
+{
+    @Html.Raw(TempData["msgSuccess"])
+}
+@if (TempData["msgError"] != null)
+{
+    @Html.Raw(TempData["msgError"])
+}
+<style>
+    #btn-add {
+        margin-right: 5px;
+    }
+
+    #btn-Down {
+        margin-right: 5px;
+    }
+
+    #btsearch {
+        margin-left: 5px;
+    }
+
+    #btn-Export {
+        margin-left: 5px;
+    }
+</style>
+
+
+<div class="app-main__outer">
+    <div class="app-main__inner">
+
+        <div class="app-page-title">
+            <div class="page-title-wrapper">
+                <div class="page-title-heading">
+                    <div class="page-title-icon">
+                        <i class="pe-7s-date icon-gradient bg-grow-early">
+                        </i>
+                    </div>
+                    <div>
+
+                        <b>
+                            Thu hồi chuyển đổi vị trí
+                        </b>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="tab-content">
+            <div class="row">
+                <div class="card col-lg-12" style="padding-bottom: 20px!important;">
+
+                    <div class="card-header">
+                        <span class="m-l-auto">
+                            @if (Session["TK"] != null)
+                            {
+                                QLNT.Models.NguoiDung user = ((QLNT.Models.NguoiDung)Session["TK"]);
+                                if (user.IDQuyen == 1 || user.IDQuyen == 4)
+                                {
+                                    <button type="button" id="btn-Import" class="btn btn-success pull-right"><i class="fa fa-file-excel-o">&nbsp;</i>&nbsp;Import Excel </button>
+                                    <div class="modal fade" id="myModalimport" role="dialog" data-url='@Url.Action("ImportExcel","Recall")'></div>
+                                }
+                            }
+
+
+                            &nbsp;
+                            <button type="button" id="btn-Export" class="btn btn-primary pull-right" style="margin-right:1%;"><i class="fa fa-file-excel">&nbsp;</i>&nbsp;Xuất Excel</button>
+                            &nbsp;
+                        </span>
+                    </div>
+
+                    <div class="card-header" style="border: none!important;">
+                        <div class="row" style="width:100%">
+                            <div class="col-md-12 col-lg-12">
+                                <div class="row" style="display: flex; justify-content: flex-start; align-items: end; padding: 20px 0 !important;">
+                                    <div class="col-md-4" style="padding-right: 0.5%;">
+                                        <span class="text-center">Bộ Phận :</span>
+                                        @Html.DropDownList("PBList", null, "Phòng ban/Bộ phận", new { id = "IDPhongBan", @class = "form-control", })
+                                    </div>
+
+
+                                    <div class="col-md-1.5" style="padding-right: 0.5%;">
+                                        <span class="text-center">Từ ngày :</span>
+                                        @Html.TextBox("begind", null, new { @id = "begind", @type = "date", @class = "form-control" })
+                                    </div>
+
+                                    <div class="col-md-1.5">
+                                        <span class="text-center">Đến ngày :</span>
+                                        @Html.TextBox("endd", null, new { @id = "endd", @type = "date", @class = "form-control" })
+                                    </div>
+                                    <div class="col-md-4">
+                                        <input type="text" id="txtsearch" name="" placeholder="Tìm kiếm" class="form-control" value="@ViewBag.search">
+
+                                    </div>
+                                    <div class="col-md-1">
+                                        <button class="btn btn-primary" id="btn-search"><i class="fa fa-search"></i> Tìm kiếm</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card-body" style="margin-top: 15px;">
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-hover" id="table" width="100%" cellpadding="0">
+                                <thead class="thead-light">
+                                    <tr>
+                                        <th width="30px">STT</th>
+                                        <th width="150px" class="text-center"> Mã nhân viên </th>
+                                        <th width="200px" class="text-center"> Họ tên </th>
+                                        <th width="250px" class="text-center"> Phòng ban </th>
+                                        @*<th width="250px" class="text-center"> Vị trí làm việc </th>*@
+                                        <th width="180px" class="text-center"> Ngày cập nhật </th>
+                                        <th width="250px" class="text-center"> Trang bị </th>
+                                        <th width="180px" class="text-center"> Size </th>
+                                        <th width="200px" class="text-center"> Số lượng </th>
+                                        <th width="200px" class="text-center"> Số lượng TH tiêu huỷ</th>
+                                        <th width="200px" class="text-center"> Số lượng TH tái chế</th>
+                                        <th width="100px" class="text-center"> Ghi Chú </th>
+                                        <th width="100px" class="text-center"> Thao tác </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @{
+                                        int pageno = (int)Model.PageNumber;
+                                        int itemperpage = (int)Model.PageSize;
+                                        int RowNo = ((pageno - 1) * itemperpage) + 1;
+                                    }
+
+                                    @foreach (var item in Model)
+                                    {
+                                        <tr>
+                                            <td class="text-center"> @RowNo@{RowNo++;}</td>
+                                            <td>@item.ma_nhan_vien </td>
+                                            <td>@item.ho_ten</td>
+                                            <td>@item.phong_ban</td>
+                                            <td class="text-center">@item.ngay_cap_nhat.ToString("dd-MM-yyyy")</td>
+                                            <td class="text-center">@item.ten_bhld</td>
+                                            <td class="text-center">@item.size</td>
+                                            <td class="text-center">@item.so_luong.ToString()</td>
+                                            <td class="text-center">@item.so_luong_tieu_huy.ToString()</td>
+                                            <td class="text-center">@item.so_luong_tai_che.ToString()</td>
+                                            <td class="text-center">@item.ghi_chu</td>
+
+
+                                            <td class="text-center">
+
+                                                @if (Session["TK"] != null)
+                                                {
+                                                    QLNT.Models.NguoiDung user = ((QLNT.Models.NguoiDung)Session["TK"]);
+                                                    if (user.IDQuyen == 1 || user.IDQuyen == 4)
+                                                    {
+                                                        <a class="fa fa-trash icon_action" ,title="Xóa" href="@Url.Action("Delete", "Recall", new { id = item.id,begind = Request.QueryString["begind"], endd = Request.QueryString["endd"], PhongBanID = Request.QueryString["IDPhongBan"],page =pageno })"
+                                                           onclick="return confirm('Bạn muốn xóa CBNV có tên: @item.ho_ten')" title="Xóa"></a>
+
+                                                        <a id="btn-edit_@item.id" title="Sửa"><i class="fa fa-edit"></i></a>
+                                                        <div class="modal fade" id="myModale_@item.id" role="dialog" data-url='@Url.Action("Update","Recall", new { id = item.id})'></div>
+
+                                                        <script type="text/javascript">
+                                                         $("#btn-edit_@item.id").click(function () {
+                                                             var url = $('#myModale_@item.id').data('url');
+                                                             $.get(url, function (data) {
+                                                                 $("#myModale_@item.id").html(data);
+                                                                 $("#ModalTitle").html("Cập nhật thông tin");
+                                                                 $("#myModale_@item.id").modal('show');
+                                                             });
+                                                         });
+                                                        </script>
+                                                    }
+                                                    else
+                                                    {
+                                                        <p></p>
+                                                    }
+
+                                                }
+
+
+                                            </td>
+                                            @*<td class="text-center">
+            <a title="BHLĐ chi tiết" class="fa fa-list-ul" id="@item.IDTHDK" href="@Url.Action("Index","Recalldetails", new { id = item.IDTHDK })"></a>
+        </td>*@
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                            <div class="pager">
+                                @Html.PagedListPager(Model, page => Url.Action("Index", "Recall", new { page, begind = Request.QueryString["begind"], endd = Request.QueryString["endd"], IDPhongBan = Request.QueryString["IDPhongBan"] }))
+                                <span class="pageoff">Trang @(Model.PageCount < Model.PageNumber ? 0 : Model.PageNumber) / @Model.PageCount</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div id="layoutAuthentication_footer">
+        <footer class="py-4 bg-light mt-auto">
+            <div class="container-fluid">
+                <div class="d-flex align-items-center justify-content-between small">
+                    <div class="text-muted">Copyright &copy; Ban Công nghệ thông tin @DateTime.Now.Year</div>
+                    <div>
+                        <a href="https://www.hoaphat.com.vn/">Công ty CP Thép Hòa Phát Dung Quất</a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+
+</div>
+
+
+
+
+<script type="text/javascript">
+    $('#btn-Import').click(function () {
+        var url = $('#myModalimport').data('url');
+        $.get(url, function (data) {
+            $("#myModalimport").html(data);
+            $("#ModalTitle").html("IMPORT DANH SÁCH");
+            $("#myModalimport").modal('show');
+        });
+    });
+
+    $('#btn-Export').click(function () {
+        var ID = $('#ID').val();
+        window.location.href = '@Url.Action("ExportToExcelThuHoi", "Recall")?begind=' + $('#begind').val() + '&endd=' + $('#endd').val() + '&IDPhongBan=' + $('#IDPhongBan').val();
+    });
+
+    $("#btn-search").on('click', function () {
+        var search = $('#txtsearch').val();
+        var begind = Date.parse($('#begind').val());
+        var endd = Date.parse($('#endd').val());
+        var ID = $('#ID').val();
+        window.location.href = '@Url.Action("Indes", "Recall")?search=' + search + '&begind=' + $('#begind').val() + '&endd=' + $('#endd').val() + '&ID=' + ID + '&IDPhongBan=' + $('#IDPhongBan').val();
+    });
+    $("#IDPhongBan").chosen({
+        width: "100%"
+    });
+    $("#ID").chosen({
+        width: "100%"
+    });
+
+    $(document).ready(function () {
+        var dateNewFormat, onlyDate, today = new Date();
+
+        dateNewFormat = today.getFullYear() + '-';
+        if (today.getMonth() >= 9) {
+
+            dateNewFormat += (today.getMonth() + 1);
+        }
+        else {
+            dateNewFormat += '0' + (today.getMonth() + 1);
+        }
+
+        onlyDate = today.getDate();
+        if (onlyDate.toString().length == 2) {
+
+            dateNewFormat += "-" + onlyDate;
+        }
+        else {
+            dateNewFormat += '-0' + onlyDate;
+        }
+        if ($('#begind').val() == '') {
+            $('#begind').val(dateNewFormat);
+        }
+        if ($('#endd').val() == '') {
+            $('#endd').val(dateNewFormat);
+        }
+    });
+
+</script>
+

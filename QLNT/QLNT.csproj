@@ -1,0 +1,1345 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props" Condition="Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" />
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>
+    </ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{7D5CA3C1-25DF-4AD0-8299-551090DA0142}</ProjectGuid>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>QLNT</RootNamespace>
+    <AssemblyName>QLNT</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <MvcBuildViews>false</MvcBuildViews>
+    <UseIISExpress>true</UseIISExpress>
+    <Use64BitIISExpress />
+    <IISExpressSSLPort>44352</IISExpressSSLPort>
+    <IISExpressAnonymousAuthentication />
+    <IISExpressWindowsAuthentication />
+    <IISExpressUseClassicPipelineMode />
+    <UseGlobalApplicationHostFile />
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="BouncyCastle.Crypto, Version=1.8.9.0, Culture=neutral, PublicKeyToken=0e99375e54769942">
+      <HintPath>..\packages\BouncyCastle.1.8.9\lib\BouncyCastle.Crypto.dll</HintPath>
+    </Reference>
+    <Reference Include="ClosedXML, Version=0.95.4.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\ClosedXML.0.95.4\lib\net46\ClosedXML.dll</HintPath>
+    </Reference>
+    <Reference Include="DocumentFormat.OpenXml, Version=2.7.2.0, Culture=neutral, PublicKeyToken=8fb06cb64d019a17, processorArchitecture=MSIL">
+      <HintPath>..\packages\DocumentFormat.OpenXml.2.7.2\lib\net46\DocumentFormat.OpenXml.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.2.0\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.2.0\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
+    <Reference Include="ExcelDataReader, Version=3.6.0.0, Culture=neutral, PublicKeyToken=93517dbe6a4012fa, processorArchitecture=MSIL">
+      <HintPath>..\packages\ExcelDataReader.3.6.0\lib\net45\ExcelDataReader.dll</HintPath>
+    </Reference>
+    <Reference Include="ExcelDataReader.DataSet, Version=3.6.0.0, Culture=neutral, PublicKeyToken=93517dbe6a4012fa, processorArchitecture=MSIL">
+      <HintPath>..\packages\ExcelDataReader.DataSet.3.6.0\lib\net35\ExcelDataReader.DataSet.dll</HintPath>
+    </Reference>
+    <Reference Include="ExcelNumberFormat, Version=1.0.10.0, Culture=neutral, PublicKeyToken=23c6f5d73be07eca, processorArchitecture=MSIL">
+      <HintPath>..\packages\ExcelNumberFormat.1.0.10\lib\net20\ExcelNumberFormat.dll</HintPath>
+    </Reference>
+    <Reference Include="itextsharp, Version=5.5.13.3, Culture=neutral, PublicKeyToken=8354ae6d2174ddca, processorArchitecture=MSIL">
+      <HintPath>..\packages\iTextSharp.5.5.13.3\lib\itextsharp.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.13.0.1\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="PagedList, Version=1.17.0.0, Culture=neutral, PublicKeyToken=abbb863e9397c5e1, processorArchitecture=MSIL">
+      <HintPath>..\packages\PagedList.1.17.0.0\lib\net40\PagedList.dll</HintPath>
+    </Reference>
+    <Reference Include="PagedList.Core, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\PagedList.Core.1.17.4\lib\net462\PagedList.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="Rotativa, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\Rotativa.1.7.3\lib\net461\Rotativa.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.IO.FileSystem.Primitives, Version=4.0.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.IO.FileSystem.Primitives.4.0.1\lib\net46\System.IO.FileSystem.Primitives.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.IO.Packaging, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.IO.Packaging.4.0.0\lib\net46\System.IO.Packaging.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.Web.DynamicData" />
+    <Reference Include="System.Web.Entity" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Web.Abstractions" />
+    <Reference Include="System.Web.Routing" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.EnterpriseServices" />
+    <Reference Include="Microsoft.Web.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.Web.Infrastructure.1.0.0.0\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Http">
+    </Reference>
+    <Reference Include="System.Net.Http.WebRequest">
+    </Reference>
+    <Reference Include="System.Web.Helpers, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.7\lib\net45\System.Web.Helpers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Mvc, Version=5.2.7.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.Mvc.5.2.7\lib\net45\System.Web.Mvc.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Optimization">
+      <HintPath>..\packages\Microsoft.AspNet.Web.Optimization.1.1.3\lib\net40\System.Web.Optimization.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.Razor.3.2.7\lib\net45\System.Web.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.7\lib\net45\System.Web.WebPages.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Deployment, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.7\lib\net45\System.Web.WebPages.Deployment.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.7\lib\net45\System.Web.WebPages.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="WebGrease">
+      <Private>True</Private>
+      <HintPath>..\packages\WebGrease.1.6.0\lib\WebGrease.dll</HintPath>
+    </Reference>
+    <Reference Include="Antlr3.Runtime">
+      <Private>True</Private>
+      <HintPath>..\packages\Antlr.3.5.0.2\lib\Antlr3.Runtime.dll</HintPath>
+    </Reference>
+    <Reference Include="WindowsBase" />
+    <Reference Include="X.PagedList, Version=9.1.2.0, Culture=neutral, PublicKeyToken=525ccaa9023f010c, processorArchitecture=MSIL">
+      <HintPath>..\packages\X.PagedList.9.1.2\lib\netstandard2.0\X.PagedList.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>..\packages\Newtonsoft.Json.12.0.2\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Http.Formatting">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.Client.5.2.7\lib\net45\System.Net.Http.Formatting.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Http">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.Core.5.2.7\lib\net45\System.Web.Http.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Http.WebHost">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.WebHost.5.2.7\lib\net45\System.Web.Http.WebHost.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CodeDom.Providers.DotNetCompilerPlatform">
+      <HintPath>..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\lib\net45\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="App_Start\BundleConfig.cs" />
+    <Compile Include="App_Start\FilterConfig.cs" />
+    <Compile Include="App_Start\RouteConfig.cs" />
+    <Compile Include="App_Start\WebApiConfig.cs" />
+    <Compile Include="Common\Encryptor.cs" />
+    <Compile Include="Controllers\Contractor\RegistrationController.cs" />
+    <Compile Include="Controllers\Contractor\RegistrationDetaiController.cs" />
+    <Compile Include="Controllers\Employee\EmployeeController.cs" />
+    <Compile Include="Controllers\HomeController.cs" />
+    <Compile Include="Controllers\Protection\AddnewConsumptionController.cs" />
+    <Compile Include="Controllers\Protection\AddnewConsumptionDetailsController.cs" />
+    <Compile Include="Controllers\Protection\AddnewConsumptionWarehouseController.cs" />
+    <Compile Include="Controllers\Protection\AddnewstaffController.cs" />
+    <Compile Include="Controllers\Protection\AddnewstaffDetailsController.cs" />
+    <Compile Include="Controllers\Protection\AddnewstaffWarehouseController.cs" />
+    <Compile Include="Controllers\Protection\AfterSigningController.cs" />
+    <Compile Include="Controllers\Protection\AfterSigning_DetailController.cs" />
+    <Compile Include="Controllers\Protection\ApproveTHController.cs" />
+    <Compile Include="Controllers\Protection\CompleteapprovalDKController.cs" />
+    <Compile Include="Controllers\Protection\CompleteapprovalNVMController.cs" />
+    <Compile Include="Controllers\Protection\CompleteapprovalTHController.cs" />
+    <Compile Include="Controllers\Protection\ConsumabledetailsController.cs" />
+    <Compile Include="Controllers\Protection\ConsumableequipmentController.cs" />
+    <Compile Include="Controllers\Protection\ConsumablewarehouseController.cs" />
+    <Compile Include="Controllers\Protection\ConsumedregularlyDetaiController.cs" />
+    <Compile Include="Controllers\Protection\ConsumptionController.cs" />
+    <Compile Include="Controllers\Protection\ConsumptionperiodController.cs" />
+    <Compile Include="Controllers\Protection\ConsumptionperiodDetaiController.cs" />
+    <Compile Include="Controllers\Protection\DemarcationController.cs" />
+    <Compile Include="Controllers\Protection\Detail_FilenewstaffController.cs" />
+    <Compile Include="Controllers\Protection\Detail_ShowConsumController.cs" />
+    <Compile Include="Controllers\Protection\Detail_ShowPeriodController.cs" />
+    <Compile Include="Controllers\Protection\FactoryController.cs" />
+    <Compile Include="Controllers\Protection\FileDurationController.cs" />
+    <Compile Include="Controllers\Protection\FilenewstaffController.cs" />
+    <Compile Include="Controllers\Protection\LinkController.cs" />
+    <Compile Include="Controllers\Protection\ListemployeeController.cs" />
+    <Compile Include="Controllers\Protection\MaterialcodeController.cs" />
+    <Compile Include="Controllers\Protection\NestController.cs" />
+    <Compile Include="Controllers\Protection\NewstaffController.cs" />
+    <Compile Include="Controllers\Protection\NewstaffWarehouseController.cs" />
+    <Compile Include="Controllers\Protection\PeriodicalperiodController.cs" />
+    <Compile Include="Controllers\Protection\PeriodicalperiodDetaiController.cs" />
+    <Compile Include="Controllers\Protection\PeriodicdetailsController.cs" />
+    <Compile Include="Controllers\Protection\PeriodicequipmentController.cs" />
+    <Compile Include="Controllers\Protection\PeriodicwarehouseController.cs" />
+    <Compile Include="Controllers\Protection\ProbationController.cs" />
+    <Compile Include="Controllers\Protection\ProtectionmarginController.cs" />
+    <Compile Include="Controllers\Protection\ProtectionmargindetailController.cs" />
+    <Compile Include="Controllers\Protection\ProtectiontypeController.cs" />
+    <Compile Include="Controllers\Protection\ConsumedregularlyController.cs" />
+    <Compile Include="Controllers\Protection\QuitController.cs" />
+    <Compile Include="Controllers\Protection\QuitDetaiController.cs" />
+    <Compile Include="Controllers\Protection\RecallController.cs" />
+    <Compile Include="Controllers\Protection\RecalldetailsController.cs" />
+    <Compile Include="Controllers\Protection\SafetySuppliesController.cs" />
+    <Compile Include="Controllers\Protection\ShowConsumController.cs" />
+    <Compile Include="Controllers\Protection\ShowPeriodController.cs" />
+    <Compile Include="Controllers\Protection\SignapprovalController.cs" />
+    <Compile Include="Controllers\Protection\SigndurationController.cs" />
+    <Compile Include="Controllers\Protection\StaffingController.cs" />
+    <Compile Include="Controllers\Protection\StatisticalBSDKController.cs" />
+    <Compile Include="Controllers\Protection\StatisticalBSTHController.cs" />
+    <Compile Include="Controllers\Protection\StatisticalController.cs" />
+    <Compile Include="Controllers\Protection\WarehouseConsumableController.cs" />
+    <Compile Include="Controllers\Protection\WarehouseNewstaffController.cs" />
+    <Compile Include="Controllers\Protection\WarehousePeriodicController.cs" />
+    <Compile Include="Controllers\Protection\WorkingpositionController.cs" />
+    <Compile Include="Controllers\User\AccountController.cs" />
+    <Compile Include="Controllers\User\LoginController.cs" />
+    <Compile Include="Controllers\User\QuyenController.cs" />
+    <Compile Include="Global.asax.cs">
+      <DependentUpon>Global.asax</DependentUpon>
+    </Compile>
+    <Compile Include="Models\BHLDB.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\BHLDBSTH.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\BHLDBS_searchByID_Result.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\BHLDDK.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\BHLDDK_searchByID_Result.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\BHLDTH.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\BHLDTH_searchByID_Result.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\BHLDTK.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\BHLD_T.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\BHLĐXuat.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\BHLĐXuat_searchByID_Result.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\CapNhatThuHoi.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\CapNhatThuHoiSVTT.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ChucVu.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Cong.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Cong_SearchByID_Result.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Cong_Select_Result.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Contractor\CheckInforNguoiDung.cs" />
+    <Compile Include="Models\Contractor\CheckInforRegistration.cs" />
+    <Compile Include="Models\Contractor\CongValidation.cs" />
+    <Compile Include="Models\Contractor\LoaiKhachValidation.cs" />
+    <Compile Include="Models\Contractor\NhaThauValidation.cs" />
+    <Compile Include="Models\Contractor\RegistrationDetaiValidation.cs" />
+    <Compile Include="Models\Contractor\RegistrationlistValidation.cs" />
+    <Compile Include="Models\Contractor\RegistrationValidation.cs" />
+    <Compile Include="Models\DinhBienB.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\DinhBienBHLDDK.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\DinhBienBHLDDKCT.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\DinhBienBHLDDK_searchByID_Result.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\DinhBienBHLDTH.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\DinhBienBHLDTHCT.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\DinhBienBHLDTHCT_searchByID_Result.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\DinhBienBHLDTH_searchByID_Result.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\DinhBienBSTH.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\DinhBienBS_searchByID_Result.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\DinhBienDK.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\DinhBienDK_searchByID_Result.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\DinhBienNV.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\DinhBienNV_searchByID_Result.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\DinhBienNV_Search_Result.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\DinhBienNV_Select1_Result.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\DinhBienNV_SelectNVM_Result.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\DinhBienNV_select_Result.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\DinhBienTH.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\DinhBienTH_searchByID_Result.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\DinhBienTK.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\DinhBien_T.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\DKKhach.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\DKKhachCT.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\DKKhachCT_searchByID_Result.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\DKKhach_SearchByID_Result.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\DSKhach.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Employee\Employees_API.cs" />
+    <Compile Include="Models\GiaHanHD.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GiaHanHopDong_SearchByID_Result.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GiaHanHopDong_select_Result.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\History_Select_Result.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\HopDong.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\HopDong_SearchByID_Result.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\HopDong_select_Result.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\IDKetQuaHoc_ByMaNV_Result.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\KeHoach_BHLD.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\KeQuaHoc.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\KetQuaHoc_SearchByID_Result.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\KetQuaHoc_select_Result.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LoaiBHLD.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LoaiBHLD_SearchByID_Result.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LoaiBoSung.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LoaiCapPhat.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LoaiTrangBi.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\MaVatTu.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\NghiViec.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\NghiViec_SearchByID_Result.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\NguoiDung.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\NguoiDung_get_IDPhanQuyen_Result.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\NguoiDung_Get_PhanQuyen_Result.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\NguoiDung_SearchByID_Result.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\NhanVien.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\NhanVienNT.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\NhanVienNT_SearchByID_Result.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\NhanVienNT_select_Result.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\NhanVien_searchByIDTK_Result.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\NhanVien_SearchByID_Result.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\NhanVien_search_DK_Result.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\NhanVien_search_nghiviec_Result.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\NhanVien_search_NVM_Result.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\NhanVien_search_THDK_Result.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\NhanVien_search_THTH_Result.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\NhanVien_search_thuhoi_Result.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\NhanVien_search_TH_Result.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\NhanVien_select_Result.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\NhaThau.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\NhaThau_list_Result.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Nhathau_SearchByID_Result.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\NhaThau_select_Result.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PCHN.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PCHN_HopDong.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PCHN_HopDong_SearchByID_Result.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PCHN_HopDong_select_Result.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PhanQuyen.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PhanQuyen_NDSelectAll_Result.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PhanQuyen_select_Result.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PhanXuongTheoDinhBien.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PheDuyet.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PheDuyetBHLD.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PheDuyetBHLD_searchByID_Result.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PheDuyetBHLD_select_Result.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PheDuyetTH.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PheDuyetTH_searchByID_Result.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PheDuyetTH_select_Result.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PheDuyet_SearchByID_Result.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PheDuyet_SelectAllAT_Result.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PheDuyet_SelectAllGH_Result.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PheDuyet_SelectAll_Result.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PheDuyet_selectAT_Result.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PheDuyet_selectGH_Result.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PheDuyet_selectTH_Result.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PheDuyet_select_Result.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PhongBan.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Protection\AddCapNhatThuHoiModel.cs" />
+    <Compile Include="Models\Protection\AddnewConsumptionDetailValidation.cs" />
+    <Compile Include="Models\Protection\AddnewConsumptionValidation.cs" />
+    <Compile Include="Models\Protection\AddnewstaffDetailsValidation.cs" />
+    <Compile Include="Models\Protection\AddnewstaffValidation.cs" />
+    <Compile Include="Models\Protection\AddSizeModel.cs" />
+    <Compile Include="Models\Protection\ApproveTHValidation.cs" />
+    <Compile Include="Models\Protection\ApproveValidation.cs" />
+    <Compile Include="Models\Protection\CheckInforConsumption.cs" />
+    <Compile Include="Models\Protection\CheckInforProtection.cs" />
+    <Compile Include="Models\Protection\CheckInforUser.cs" />
+    <Compile Include="Models\Protection\ConsumabledetailsValidation.cs" />
+    <Compile Include="Models\Protection\ConsumableequipmentValidation.cs" />
+    <Compile Include="Models\Protection\ConsumedregularlyDetaiValidation.cs" />
+    <Compile Include="Models\Protection\ConsumedregularlyValidation.cs" />
+    <Compile Include="Models\Protection\ConsumptionperiodDetaiValidation.cs" />
+    <Compile Include="Models\Protection\ConsumptionperiodValidation.cs" />
+    <Compile Include="Models\Protection\ConsumptionValidation.cs" />
+    <Compile Include="Models\Protection\DemarcationValidation.cs" />
+    <Compile Include="Models\Protection\Demarcation_WarehouseValidation.cs" />
+    <Compile Include="Models\Protection\ExportprotectionValidation.cs" />
+    <Compile Include="Models\Protection\FileDurationValidation.cs" />
+    <Compile Include="Models\Protection\FilenewstaffValidation.cs" />
+    <Compile Include="Models\Protection\GetCapNhatThuHoiModel.cs" />
+    <Compile Include="Models\Protection\MaterialcodeValidation.cs" />
+    <Compile Include="Models\Protection\MyAuthentication.cs" />
+    <Compile Include="Models\Protection\NestValidation.cs" />
+    <Compile Include="Models\Protection\NhanVienValidation.cs" />
+    <Compile Include="Models\Protection\PeriodicalDetailGetData.cs" />
+    <Compile Include="Models\Protection\PeriodicalGetDataModel.cs" />
+    <Compile Include="Models\Protection\PeriodicalperiodDetaiValidation.cs" />
+    <Compile Include="Models\Protection\PeriodicalperiodValidation.cs" />
+    <Compile Include="Models\Protection\PeriodicdetailsValidation.cs" />
+    <Compile Include="Models\Protection\PeriodicequipmentValidation.cs" />
+    <Compile Include="Models\Protection\PhongBanValidation.cs" />
+    <Compile Include="Models\Protection\ProtectionmargindetailValidation.cs" />
+    <Compile Include="Models\Protection\ProtectionmarginValidation.cs" />
+    <Compile Include="Models\Protection\ProtectiontypeValidation.cs" />
+    <Compile Include="Models\Protection\QuitValidation.cs" />
+    <Compile Include="Models\Protection\RecalldetailsValidation.cs" />
+    <Compile Include="Models\Protection\RecallValidation.cs" />
+    <Compile Include="Models\Protection\SizeValidation.cs" />
+    <Compile Include="Models\Protection\StaffingAfterChange.cs" />
+    <Compile Include="Models\Protection\StaffingValidation.cs" />
+    <Compile Include="Models\Protection\StatisticalValidation.cs" />
+    <Compile Include="Models\Protection\TinhTrangTHValidation.cs" />
+    <Compile Include="Models\Protection\TinhTrangLVValidation.cs" />
+    <Compile Include="Models\Protection\TinhTrangValidation.cs" />
+    <Compile Include="Models\Protection\UploadfileValidation.cs" />
+    <Compile Include="Models\Protection\VatTuAnToanModel.cs" />
+    <Compile Include="Models\Protection\ViTriValidation.cs" />
+    <Compile Include="Models\Protection\WorkingpositionValidation.cs" />
+    <Compile Include="Models\QLNT.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>QLNT.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\QLNT.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\QLNT.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>QLNT.edmx</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Quyen.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Quyen_SearchByID_Result.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Quyen_select_Result.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Size.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\TenNT_HopDong_Result.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ThoiHanBHLDDK.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ThoiHanBHLDDKCT.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ThoiHanBHLDDKCT_searchByID_Result.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ThoiHanBHLDDK_searchByID_Result.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ThoiHanBHLDDK_selectNV_Result.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ThoiHanBHLDTH.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ThoiHanBHLDTHCT.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ThoiHanBHLDTHCT_searchByID_Result.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ThoiHanBHLDTH_searchByID_Result.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ThoiHanBHLĐ_T.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ThoiHanBHLĐ_T_CT.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ThuHoiBHLD.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ThuHoiBHLDCT.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ThuHoiBHLDCT_searchByID_Result.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ThuHoiBHLD_searchByID_Result.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\TinhTrangLV.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\TinhTrangNBHLD.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\TinhTrangSD.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\TinhTrangTH.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\TinhTrangTrinhKy.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\TinhTrangTT.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ToLamViec.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ToTheoDinhBien.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\TrangBiBHLD.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\TrangBiDK.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\TrangBiDK_SearchByID_Result.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\TrangBiTH.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\TrangBiTH_SearchByID_Result.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\TTLV.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Upload.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\UploadDuration.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\UploadDuration_searchByID_Result.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Upload_searchByID_Result.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\User\NguoiDungValidation.cs" />
+    <Compile Include="Models\User\PhanQuyenValidation.cs" />
+    <Compile Include="Models\User\QuyenValidation.cs" />
+    <Compile Include="Models\User\UserLogin.cs" />
+    <Compile Include="Models\VanBan.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ViPham.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ViPham_searchByID_Result.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ViPham_select_Result.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Vitri.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ViTriLamViec.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ViTriTheoDinhBien.cs">
+      <DependentUpon>QLNT.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Content\assets\Chonse\chosen-sprite.png" />
+    <Content Include="Content\assets\Chonse\chosen.css" />
+    <Content Include="Content\assets\Chonse\chosen.jquery.js" />
+    <Content Include="Content\assets\css\PagedList.css" />
+    <Content Include="Content\assets\css\style_login.css" />
+    <Content Include="Content\assets\font-awesome\css\font-awesome.css" />
+    <Content Include="Content\assets\font-awesome\css\font-awesome.min.css" />
+    <Content Include="Content\assets\font-awesome\fonts\fontawesome-webfont.svg" />
+    <Content Include="Content\assets\font-awesome\HELP-US-OUT.txt" />
+    <Content Include="Content\assets\fonts\fa-solid-900.svg" />
+    <Content Include="Content\assets\fonts\Pe-icon-7-stroke.svg" />
+    <Content Include="Content\assets\images\achive-24.svg" />
+    <Content Include="Content\assets\images\avatars\2.jpg" />
+    <Content Include="Content\assets\images\avatars\adminlogo.jpg" />
+    <Content Include="Content\assets\images\bg1.jpg" />
+    <Content Include="Content\assets\images\bg2.jpg" />
+    <Content Include="Content\assets\images\bg3.jfif" />
+    <Content Include="Content\assets\images\bg4.jpg" />
+    <Content Include="Content\assets\images\bg7.jpg" />
+    <Content Include="Content\assets\images\bg9.jpg" />
+    <Content Include="Content\assets\images\elearning.jpg" />
+    <Content Include="Content\assets\images\exam-24.svg" />
+    <Content Include="Content\assets\images\gift-24.svg" />
+    <Content Include="Content\assets\images\ks-24.svg" />
+    <Content Include="Content\assets\images\lessons.png" />
+    <Content Include="Content\assets\images\link-24.svg" />
+    <Content Include="Content\assets\images\logo-inverse.png" />
+    <Content Include="Content\assets\images\logo.png" />
+    <Content Include="Content\assets\images\pdf-24.png" />
+    <Content Include="Content\assets\images\teacher-2.jpg" />
+    <Content Include="Content\assets\images\teacher-3.jpg" />
+    <Content Include="Content\assets\images\teacher.jpg" />
+    <Content Include="Content\assets\images\video-24.png" />
+    <Content Include="Content\assets\jwplayer8.js" />
+    <Content Include="Content\assets\plotly-latest.min.js" />
+    <Content Include="Content\assets\scripts\main.js" />
+    <Content Include="Content\bootstrap-theme.css" />
+    <Content Include="Content\bootstrap-theme.min.css" />
+    <Content Include="Content\bootstrap.css" />
+    <Content Include="Content\bootstrap.min.css" />
+    <Content Include="Content\bootstrap.min.js" />
+    <Content Include="Content\jquery-3.0.0.min.js" />
+    <Content Include="Content\main.css" />
+    <Content Include="favicon.ico" />
+    <Content Include="fonts\glyphicons-halflings-regular.svg" />
+    <Content Include="Global.asax" />
+    <Content Include="Content\Site.css" />
+    <Content Include="Images\admin.jpg" />
+    <Content Include="Images\admin.png" />
+    <Content Include="Images\aside-bg.jpg" />
+    <Content Include="Images\aside-left-bg.jpeg" />
+    <Content Include="Images\avatar\1.jpg" />
+    <Content Include="Images\avatar\1.png" />
+    <Content Include="Images\avatar\2.jpg" />
+    <Content Include="Images\avatar\3.jpg" />
+    <Content Include="Images\avatar\4.jpg" />
+    <Content Include="Images\avatar\5.jpg" />
+    <Content Include="Images\avatar\6.jpg" />
+    <Content Include="Images\avatar\64-1.jpg" />
+    <Content Include="Images\avatar\64-2.jpg" />
+    <Content Include="Images\bg_login.jpg" />
+    <Content Include="Images\bhld_login.PNG" />
+    <Content Include="Images\bh_login.jpg" />
+    <Content Include="Images\Bia_Login.jpg" />
+    <Content Include="Images\construction-person-icon.jpg" />
+    <Content Include="Images\contractor-admin.png" />
+    <Content Include="Images\flag\du.png" />
+    <Content Include="Images\flag\es.png" />
+    <Content Include="Images\flag\fr.png" />
+    <Content Include="Images\flag\it.png" />
+    <Content Include="Images\flag\us.png" />
+    <Content Include="Images\logo-color.png" />
+    <Content Include="Images\logo.png" />
+    <Content Include="Images\logoH50.png" />
+    <Content Include="Images\logo_color.png" />
+    <Content Include="Images\logo_white.png" />
+    <Content Include="Images\qlnt-bg.png" />
+    <Content Include="Models\QLNT.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>QLNT.edmx</DependentUpon>
+      <LastGenOutput>QLNT.Context.cs</LastGenOutput>
+    </Content>
+    <Content Include="Models\QLNT.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>QLNT.edmx</DependentUpon>
+      <LastGenOutput>QLNT.cs</LastGenOutput>
+    </Content>
+    <Content Include="Rotativa\help-wkhtmltoimage.txt" />
+    <Content Include="Rotativa\help-wkhtmltopdf.txt" />
+    <Content Include="Rotativa\wkhtmltoimage.exe" />
+    <Content Include="Rotativa\wkhtmltopdf.exe" />
+    <Content Include="Scripts\bootstrap.js" />
+    <Content Include="Scripts\bootstrap.min.js" />
+    <Content Include="Content\assets\font-awesome\fonts\fontawesome-webfont.eot" />
+    <Content Include="Content\assets\font-awesome\fonts\fontawesome-webfont.ttf" />
+    <Content Include="Content\assets\font-awesome\fonts\fontawesome-webfont.woff" />
+    <Content Include="Content\assets\font-awesome\fonts\fontawesome-webfont.woff2" />
+    <Content Include="Content\assets\font-awesome\fonts\FontAwesome.otf" />
+    <Content Include="Content\assets\font-awesome\less\animated.less" />
+    <Content Include="Content\assets\font-awesome\less\bordered-pulled.less" />
+    <Content Include="Content\assets\font-awesome\less\core.less" />
+    <Content Include="Content\assets\font-awesome\less\fixed-width.less" />
+    <Content Include="Content\assets\font-awesome\less\font-awesome.less" />
+    <Content Include="Content\assets\font-awesome\less\icons.less" />
+    <Content Include="Content\assets\font-awesome\less\larger.less" />
+    <Content Include="Content\assets\font-awesome\less\list.less" />
+    <Content Include="Content\assets\font-awesome\less\mixins.less" />
+    <Content Include="Content\assets\font-awesome\less\path.less" />
+    <Content Include="Content\assets\font-awesome\less\rotated-flipped.less" />
+    <Content Include="Content\assets\font-awesome\less\screen-reader.less" />
+    <Content Include="Content\assets\font-awesome\less\stacked.less" />
+    <Content Include="Content\assets\font-awesome\less\variables.less" />
+    <Content Include="Content\assets\font-awesome\scss\font-awesome.scss" />
+    <Content Include="Content\assets\font-awesome\scss\_animated.scss" />
+    <Content Include="Content\assets\font-awesome\scss\_bordered-pulled.scss" />
+    <Content Include="Content\assets\font-awesome\scss\_core.scss" />
+    <Content Include="Content\assets\font-awesome\scss\_fixed-width.scss" />
+    <Content Include="Content\assets\font-awesome\scss\_icons.scss" />
+    <Content Include="Content\assets\font-awesome\scss\_larger.scss" />
+    <Content Include="Content\assets\font-awesome\scss\_list.scss" />
+    <Content Include="Content\assets\font-awesome\scss\_mixins.scss" />
+    <Content Include="Content\assets\font-awesome\scss\_path.scss" />
+    <Content Include="Content\assets\font-awesome\scss\_rotated-flipped.scss" />
+    <Content Include="Content\assets\font-awesome\scss\_screen-reader.scss" />
+    <Content Include="Content\assets\font-awesome\scss\_stacked.scss" />
+    <Content Include="Content\assets\font-awesome\scss\_variables.scss" />
+    <Content Include="Content\assets\fonts\fa-solid-900.eot" />
+    <Content Include="Content\assets\fonts\fa-solid-900.ttf" />
+    <Content Include="Content\assets\fonts\fa-solid-900.woff" />
+    <Content Include="Content\assets\fonts\fa-solid-900.woff2" />
+    <Content Include="Content\assets\fonts\Pe-icon-7-stroke.eot" />
+    <Content Include="Content\assets\fonts\Pe-icon-7-stroke.ttf" />
+    <Content Include="Content\assets\fonts\Pe-icon-7-stroke.woff" />
+    <Content Include="App_Data\DinhKy.xlsx" />
+    <Content Include="App_Data\DinhKy_Temp.xlsx" />
+    <Content Include="App_Data\TieuHao.xlsx" />
+    <Content Include="App_Data\TieuHao_Temp.xlsx" />
+    <Content Include="App_Data\MauDKK.xlsx" />
+    <Content Include="App_Data\MauDKK_temp.xlsx" />
+    <Content Include="App_Data\NhanVienMoi_Temp.xlsx" />
+    <Content Include="App_Data\ThoiHanDK.xlsx" />
+    <Content Include="App_Data\ThoiHanDK_Temp.xlsx" />
+    <Content Include="App_Data\ThoiHanTH.xlsx" />
+    <Content Include="App_Data\ThoiHanTH_Temp.xlsx" />
+    <Content Include="App_Data\NhanVienMoi.xlsx" />
+    <Content Include="App_Data\BoSung.xlsx" />
+    <Content Include="App_Data\BoSung_Temp.xlsx" />
+    <Content Include="App_Data\SoTheoDoi.xlsx" />
+    <Content Include="App_Data\SoTheoDoi_Temp.xlsx" />
+    <Content Include="App_Data\PhieuNhapKho.xlsx" />
+    <Content Include="App_Data\PhieuNhapKho_Temp.xlsx" />
+    <Content Include="App_Data\CapPhatTX.xlsx" />
+    <Content Include="App_Data\CapPhatTX_Temp.xlsx" />
+    <Content Include="App_Data\DinhKy_TK.xlsx" />
+    <Content Include="App_Data\DinhKy_TK_Temp.xlsx" />
+    <Content Include="App_Data\BM_Export.xlsx" />
+    <Content Include="App_Data\BM_Export_Temp.xlsx" />
+    <Content Include="App_Data\DinhBienTo.xlsx" />
+    <Content Include="App_Data\DinhBienTo_Temp.xlsx" />
+    <Content Include="App_Data\BM_EX_BP.xlsx" />
+    <Content Include="App_Data\BM_EX_BP_Temp.xlsx" />
+    <Content Include="App_Data\BM_TheoDoiThuHoi.xlsx" />
+    <Content Include="App_Data\BM_TheoDoiThuHoi_Temp.xlsx" />
+    <Content Include="App_Data\BM_ThongKeBPNM.xlsx" />
+    <Content Include="App_Data\BM_ThongKeBPNM_Temp.xlsx" />
+    <Content Include="App_Browsers\qt.browser" />
+    <Content Include="App_Data\DS_PD_Temp.xlsx" />
+    <Content Include="App_Data\DS_PD.xlsx" />
+    <Content Include="App_Data\DS_PD_T.xlsx" />
+    <Content Include="App_Data\DS_PD_T_Temp.xlsx" />
+    <Content Include="App_Data\BM_TongTB_Temp.xlsx" />
+    <Content Include="App_Data\BM_TongTB.xlsx" />
+    <Content Include="App_Data\DS_PD_TH.xlsx" />
+    <Content Include="App_Data\DS_PD_TH_Temp.xlsx" />
+    <EntityDeploy Include="Models\QLNT.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>QLNT.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+    <Content Include="Models\QLNT.edmx.diagram">
+      <DependentUpon>QLNT.edmx</DependentUpon>
+    </Content>
+    <Content Include="App_Data\BM_ThongKeGiaTien.xlsx" />
+    <Content Include="App_Data\BM_ThongKeGiaTien_Temp.xlsx" />
+    <Content Include="App_Data\BM_ThongKeThHoi.xlsx" />
+    <Content Include="App_Data\BM_ThongKeThHoi_Temp.xlsx" />
+    <Content Include="Form files\BM_DinhBienViTri_BP.xlsx" />
+    <Content Include="Form files\BM_CapNhatTieuHao_BP.xlsx" />
+    <Content Include="Form files\BM_NVM_ChuyenVT.xlsx" />
+    <Content Include="Form files\BM_ThoiHan_To.xlsx" />
+    <Content Include="Form files\BM_IMPORT NM-BP_DK.xlsx" />
+    <Content Include="Form files\BM_IMPORT NM-BP_TH.xlsx" />
+    <Content Include="App_Data\BM_EX_BP_DK_Temp.xlsx" />
+    <Content Include="App_Data\BM_EX_DK_BP.xlsx" />
+    <None Include="Scripts\jquery-3.4.1.intellisense.js" />
+    <Content Include="Scripts\jquery-3.4.1.js" />
+    <Content Include="Scripts\jquery-3.4.1.min.js" />
+    <Content Include="Scripts\jquery-3.4.1.slim.js" />
+    <Content Include="Scripts\jquery-3.4.1.slim.min.js" />
+    <None Include="Scripts\jquery.validate-vsdoc.js" />
+    <Content Include="Scripts\jquery.validate.js" />
+    <Content Include="Scripts\jquery.validate.min.js" />
+    <Content Include="Scripts\jquery.validate.unobtrusive.js" />
+    <Content Include="Scripts\jquery.validate.unobtrusive.min.js" />
+    <Content Include="Scripts\modernizr-2.8.3.js" />
+    <Content Include="Views\Shared\footer.html" />
+    <Content Include="Views\Shared\header.html" />
+    <Content Include="Web.config" />
+    <Content Include="Web.Debug.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </Content>
+    <Content Include="Web.Release.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </Content>
+    <Content Include="Views\Web.config" />
+    <Content Include="Views\_ViewStart.cshtml" />
+    <Content Include="Views\Shared\Error.cshtml" />
+    <Content Include="Views\Shared\_Layout.cshtml" />
+    <Content Include="Views\Demarcation\CheckInformation.cshtml" />
+    <Content Include="Views\Demarcation\Create.cshtml" />
+    <Content Include="Views\Demarcation\DownExcelFile.cshtml" />
+    <Content Include="Views\Demarcation\Edit.cshtml" />
+    <Content Include="Views\Demarcation\ImportExcel.cshtml" />
+    <Content Include="Views\Demarcation\Index.cshtml" />
+    <Content Include="Views\Quyen\Create.cshtml" />
+    <Content Include="Views\Quyen\Edit.cshtml" />
+    <Content Include="Views\Quyen\Index.cshtml" />
+    <Content Include="Views\Protectiontype\Create.cshtml" />
+    <Content Include="Views\Protectiontype\Edit.cshtml" />
+    <Content Include="Views\Protectiontype\Index.cshtml" />
+    <Content Include="Views\Protectionmargin\Create.cshtml" />
+    <Content Include="Views\Protectionmargin\Edit.cshtml" />
+    <Content Include="Views\Protectionmargin\ImportExcel.cshtml" />
+    <Content Include="Views\Protectionmargin\Index.cshtml" />
+    <Content Include="Views\Protectionmargindetail\Create.cshtml" />
+    <Content Include="Views\Protectionmargindetail\Edit.cshtml" />
+    <Content Include="Views\Protectionmargindetail\Index.cshtml" />
+    <Content Include="Views\Consumedregularly\Create.cshtml" />
+    <Content Include="Views\Consumedregularly\DownExcelFile.cshtml" />
+    <Content Include="Views\Consumedregularly\Edit.cshtml" />
+    <Content Include="Views\Consumedregularly\ImportExcel.cshtml" />
+    <Content Include="Views\Consumedregularly\Index.cshtml" />
+    <Content Include="Views\ConsumedregularlyDetai\Create.cshtml" />
+    <Content Include="Views\ConsumedregularlyDetai\Edit.cshtml" />
+    <Content Include="Views\ConsumedregularlyDetai\Index.cshtml" />
+    <Content Include="Views\Periodicalperiod\Create.cshtml" />
+    <Content Include="Views\Periodicalperiod\Details.cshtml" />
+    <Content Include="Views\Periodicalperiod\DownExcelFile.cshtml" />
+    <Content Include="Views\Periodicalperiod\Edit.cshtml" />
+    <Content Include="Views\Periodicalperiod\ImportExcel.cshtml" />
+    <Content Include="Views\Periodicalperiod\Index.cshtml" />
+    <Content Include="Views\Periodicalperiod\_ToolSearch.cshtml" />
+    <Content Include="Views\PeriodicalperiodDetai\Create.cshtml" />
+    <Content Include="Views\PeriodicalperiodDetai\Edit.cshtml" />
+    <Content Include="Views\PeriodicalperiodDetai\Index.cshtml" />
+    <Content Include="Views\Consumptionperiod\Create.cshtml" />
+    <Content Include="Views\Consumptionperiod\DownExcelFile.cshtml" />
+    <Content Include="Views\Consumptionperiod\Edit.cshtml" />
+    <Content Include="Views\Consumptionperiod\ImportExcel.cshtml" />
+    <Content Include="Views\Consumptionperiod\Index.cshtml" />
+    <Content Include="Views\ConsumptionperiodDetai\Create.cshtml" />
+    <Content Include="Views\ConsumptionperiodDetai\Edit.cshtml" />
+    <Content Include="Views\ConsumptionperiodDetai\Index.cshtml" />
+    <Content Include="Views\Staffing\CheckInformation.cshtml" />
+    <Content Include="Views\Staffing\Create.cshtml" />
+    <Content Include="Views\Staffing\DownExcelFile.cshtml" />
+    <Content Include="Views\Staffing\Edit.cshtml" />
+    <Content Include="Views\Staffing\ImportExcel.cshtml" />
+    <Content Include="Views\Staffing\Index.cshtml" />
+    <Content Include="Views\Newstaff\Create.cshtml" />
+    <Content Include="Views\Newstaff\Edit.cshtml" />
+    <Content Include="Views\Newstaff\Index.cshtml" />
+    <Content Include="Views\NewstaffWarehouse\Index.cshtml" />
+    <Content Include="Views\NewstaffWarehouse\UpdateBulk.cshtml" />
+    <Content Include="Views\NewstaffWarehouse\_ToolSearch.cshtml" />
+    <Content Include="Views\Periodicdetails\Create.cshtml" />
+    <Content Include="Views\Periodicdetails\Edit.cshtml" />
+    <Content Include="Views\Periodicdetails\Index.cshtml" />
+    <Content Include="Views\Consumption\CheckInformation.cshtml" />
+    <Content Include="Views\Consumption\Create.cshtml" />
+    <Content Include="Views\Consumption\DownExcelFile.cshtml" />
+    <Content Include="Views\Consumption\Edit.cshtml" />
+    <Content Include="Views\Consumption\ImportExcel.cshtml" />
+    <Content Include="Views\Consumption\Index.cshtml" />
+    <Content Include="Views\Consumabledetails\Create.cshtml" />
+    <Content Include="Views\Consumabledetails\Edit.cshtml" />
+    <Content Include="Views\Consumabledetails\Index.cshtml" />
+    <Content Include="Views\Periodicwarehouse\Index.cshtml" />
+    <Content Include="Views\Periodicwarehouse\UpdateBulk.cshtml" />
+    <Content Include="Views\Periodicwarehouse\_ToolSearch.cshtml" />
+    <Content Include="Views\Consumablewarehouse\Index.cshtml" />
+    <Content Include="Views\Consumablewarehouse\UpdateBulk.cshtml" />
+    <Content Include="Views\Consumablewarehouse\_ToolSearch.cshtml" />
+    <Content Include="Views\Recall\Create.cshtml" />
+    <Content Include="Views\Recall\Edit.cshtml" />
+    <Content Include="Views\Recall\Index.cshtml" />
+    <Content Include="Views\Recalldetails\Create.cshtml" />
+    <Content Include="Views\Recalldetails\Edit.cshtml" />
+    <Content Include="Views\Recalldetails\Index.cshtml" />
+    <Content Include="Views\Statistical\Index.cshtml" />
+    <Content Include="Views\ApproveTH\Edit.cshtml" />
+    <Content Include="Views\ApproveTH\Index.cshtml" />
+    <Content Include="Views\CompleteapprovalDK\Index.cshtml" />
+    <Content Include="Views\CompleteapprovalTH\Index.cshtml" />
+    <Content Include="Views\Account\Edit.cshtml" />
+    <Content Include="Views\Account\Index.cshtml" />
+    <Content Include="Views\Login\Index.cshtml" />
+    <Content Include="Views\Home\Index.cshtml" />
+    <Content Include="Views\Filenewstaff\Index.cshtml" />
+    <Content Include="Views\Test\Index.cshtml" />
+    <Content Include="Views\Periodicequipment\Index.cshtml" />
+    <Content Include="Views\Consumableequipment\Index.cshtml" />
+    <Content Include="Views\Consumableequipment\Create.cshtml" />
+    <Content Include="Views\Consumableequipment\Edit.cshtml" />
+    <Content Include="Views\Periodicequipment\Create.cshtml" />
+    <Content Include="Views\Periodicequipment\Edit.cshtml" />
+    <Content Include="Views\Registration\Index.cshtml" />
+    <Content Include="Views\Registration\Create.cshtml" />
+    <Content Include="Views\Registration\Edit.cshtml" />
+    <Content Include="Views\Registration\CheckInformation.cshtml" />
+    <Content Include="Views\Registration\CheckInformationoften.cshtml" />
+    <Content Include="Views\Registration\ImportExcel.cshtml" />
+    <Content Include="Views\RegistrationDetai\Index.cshtml" />
+    <Content Include="Views\RegistrationDetai\Create.cshtml" />
+    <Content Include="Views\RegistrationDetai\Edit.cshtml" />
+    <Content Include="Views\Registration\DownExcelFile.cshtml" />
+    <Content Include="Views\Demarcation\UpdateBulk.cshtml" />
+    <Content Include="Views\Consumption\UpdateBulk.cshtml" />
+    <Content Include="Views\Quit\Index.cshtml" />
+    <Content Include="Views\Quit\Edit.cshtml" />
+    <Content Include="Views\QuitDetai\Index.cshtml" />
+    <Content Include="Views\Listemployee\Index.cshtml" />
+    <Content Include="Views\CompleteapprovalNVM\Index.cshtml" />
+    <Content Include="Views\Periodicwarehouse\UpdateSupplement.cshtml" />
+    <Content Include="Views\Consumablewarehouse\UpdateSupplement.cshtml" />
+    <Content Include="Views\Workingposition\Index.cshtml" />
+    <Content Include="Views\Workingposition\ImportExcel.cshtml" />
+    <Content Include="Views\Addnewstaff\Index.cshtml" />
+    <Content Include="Views\Addnewstaff\UpdateBulk.cshtml" />
+    <Content Include="Views\Addnewstaff\Create.cshtml" />
+    <Content Include="Views\Addnewstaff\Edit.cshtml" />
+    <Content Include="Views\AddnewstaffDetails\Index.cshtml" />
+    <Content Include="Views\AddnewstaffDetails\Create.cshtml" />
+    <Content Include="Views\AddnewstaffDetails\Edit.cshtml" />
+    <Content Include="Views\Addnewstaff\ImportExcel.cshtml" />
+    <Content Include="Views\Addnewstaff\DownExcelFile.cshtml" />
+    <Content Include="Views\AddnewstaffWarehouse\Index.cshtml" />
+    <Content Include="Views\AddnewstaffWarehouse\UpdateBulk.cshtml" />
+    <Content Include="Views\ShowPeriod\Index.cshtml" />
+    <Content Include="Views\ShowConsum\Index.cshtml" />
+    <Content Include="Views\Filenewstaff\Create.cshtml" />
+    <Content Include="Views\Filenewstaff\Edit.cshtml" />
+    <Content Include="Views\Signapproval\Index.cshtml" />
+    <Content Include="Views\Signapproval\Edit.cshtml" />
+    <Content Include="Views\Signapproval\EditAll.cshtml" />
+    <Content Include="Views\Signduration\Index.cshtml" />
+    <Content Include="Views\Signduration\Edit.cshtml" />
+    <Content Include="Views\ShowPeriod\ImportExcel.cshtml" />
+    <Content Include="Views\ShowConsum\ImportExcel.cshtml" />
+    <Content Include="Views\Listemployee\Edit.cshtml" />
+    <Content Include="Views\Nest\Index.cshtml" />
+    <Content Include="Views\Nest\ImportExcel.cshtml" />
+    <Content Include="Views\AddnewConsumption\Index.cshtml" />
+    <Content Include="Views\AddnewConsumptionDetails\Index.cshtml" />
+    <Content Include="Views\AddnewConsumptionDetails\Create.cshtml" />
+    <Content Include="Views\AddnewConsumptionWarehouse\Index.cshtml" />
+    <Content Include="Views\AddnewConsumptionWarehouse\UpdateBulk.cshtml" />
+    <Content Include="Views\Materialcode\Index.cshtml" />
+    <Content Include="Views\Materialcode\ImportExcel.cshtml" />
+    <Content Include="Views\Periodicdetails\Upload.cshtml" />
+    <Content Include="Views\Consumabledetails\Upload.cshtml" />
+    <Content Include="Views\FileDuration\Index.cshtml" />
+    <Content Include="Views\FileDuration\Edit.cshtml" />
+    <Content Include="Views\FileDuration\Create.cshtml" />
+    <Content Include="Views\Signduration\EditAll.cshtml" />
+    <Content Include="Views\Login\ChangePassword.cshtml" />
+    <Content Include="Views\Periodicwarehouse\Upload.cshtml" />
+    <Content Include="Views\Consumablewarehouse\Upload.cshtml" />
+    <Content Include="Views\Account\ImportExcel.cshtml" />
+    <Content Include="Views\Demarcation\DeleteAll.cshtml" />
+    <Content Include="Views\StatisticalBSDK\Index.cshtml" />
+    <Content Include="Views\StatisticalBSTH\Index.cshtml" />
+    <Content Include="Views\Filenewstaff\EditApprove.cshtml" />
+    <Content Include="Views\FileDuration\EditApprove.cshtml" />
+    <Content Include="Views\ShowPeriod\Updatedeadline.cshtml" />
+    <Content Include="Views\Workingposition\Nest.cshtml" />
+    <Content Include="Views\Workingposition\Edit.cshtml" />
+    <Content Include="Views\Nest\Edit.cshtml" />
+    <Content Include="Views\Account\Create.cshtml" />
+    <Content Include="Views\FileDuration\CheckInformation.cshtml" />
+    <Content Include="Views\Filenewstaff\CheckInformation.cshtml" />
+    <Content Include="Views\Detail_Filenewstaff\Index.cshtml" />
+    <Content Include="Views\WarehousePeriodic\Index.cshtml" />
+    <Content Include="Views\WarehousePeriodic\Upload.cshtml" />
+    <Content Include="Views\Filenewstaff\Show.cshtml" />
+    <Content Include="Views\Detail_ShowPeriod\Index.cshtml" />
+    <Content Include="Views\Detail_ShowPeriod\Edit.cshtml" />
+    <Content Include="Views\FileDuration\Show.cshtml" />
+    <Content Include="Views\WarehouseConsumable\Index.cshtml" />
+    <Content Include="Views\WarehouseConsumable\Upload.cshtml" />
+    <Content Include="Views\WarehousePeriodic\Edit.cshtml" />
+    <Content Include="Views\WarehouseNewstaff\Index.cshtml" />
+    <Content Include="Views\WarehouseNewstaff\Edit.cshtml" />
+    <Content Include="Views\Demarcation\UpDay.cshtml" />
+    <Content Include="Views\Signapproval\Approve.cshtml" />
+    <Content Include="Views\Signduration\Approve.cshtml" />
+    <Content Include="Views\Detail_ShowConsum\Index.cshtml" />
+    <Content Include="Views\Detail_ShowConsum\Edit.cshtml" />
+    <Content Include="Views\Staffing\Filter.cshtml" />
+    <Content Include="Views\WarehousePeriodic\Enough.cshtml" />
+    <Content Include="Views\Demarcation\Update.cshtml" />
+    <Content Include="Views\AfterSigning\Index.cshtml" />
+    <Content Include="Views\AfterSigning_Detail\Index.cshtml" />
+    <Content Include="Views\AfterSigning\DeleteAll.cshtml" />
+    <Content Include="Views\AfterSigning_Detail\Edit.cshtml" />
+    <Content Include="Views\Demarcation\Update_TK.cshtml" />
+    <Content Include="Views\Periodicalperiod\DeleteAll.cshtml" />
+    <Content Include="Views\Demarcation\History.cshtml" />
+    <Content Include="Views\Factory\Index.cshtml" />
+    <Content Include="Views\Factory\Edit.cshtml" />
+    <Content Include="Views\Factory\ImportExcel.cshtml" />
+    <Content Include="Views\Signapproval\Approve_DK.cshtml" />
+    <Content Include="Views\AfterSigning\UPDay.cshtml" />
+    <Content Include="Views\Probation\Index.cshtml" />
+    <Content Include="Views\Consumedregularly\Update.cshtml" />
+    <Content Include="Views\Consumedregularly\DeleteAll.cshtml" />
+    <Content Include="Views\Detail_Filenewstaff\Indes.cshtml" />
+    <Content Include="Views\WarehousePeriodic\Indes.cshtml" />
+    <Content Include="Views\Demarcation\History_T.cshtml" />
+    <Content Include="Views\ShowPeriod\UpDate.cshtml" />
+    <Content Include="Views\Recall\Indes.cshtml" />
+    <Content Include="Views\Recalldetails\Indes.cshtml" />
+    <Content Include="Views\Shared\Layout_Pulish.cshtml" />
+    <Content Include="Views\Link\Index.cshtml" />
+    <Content Include="Views\Link\BPNM.cshtml" />
+    <Content Include="Views\Link\Show.cshtml" />
+    <Content Include="Views\Filenewstaff\Show_T.cshtml" />
+    <Content Include="Views\Link\Index_T.cshtml" />
+    <Content Include="Views\Link\Show_T.cshtml" />
+    <Content Include="Views\Account\Signature.cshtml" />
+    <Content Include="Views\Detail_Filenewstaff\Edit.cshtml" />
+    <Content Include="Views\ShowConsum\Edit.cshtml" />
+    <Content Include="Views\Consumption\UpDay.cshtml" />
+    <Content Include="Views\Consumption\DeleteAll.cshtml" />
+    <Content Include="Views\Link\Index_TH.cshtml" />
+    <Content Include="Views\Link\Show_TH.cshtml" />
+    <Content Include="Views\WarehouseConsumable\Enough.cshtml" />
+    <Content Include="Views\Consumablewarehouse\Edit.cshtml" />
+    <Content Include="Views\Listemployee\Index_NVM.cshtml" />
+    <Content Include="Views\Listemployee\Edit_NVM.cshtml" />
+    <Content Include="Views\Recall\Index_TH_NVM.cshtml" />
+    <Content Include="Views\Newstaff\Index_CT_TH.cshtml" />
+    <Content Include="Views\Recalldetails\Index_CT_TH.cshtml" />
+    <Content Include="Views\Recalldetails\Edit_NVM.cshtml" />
+    <Content Include="Views\CompleteapprovalTH\Price.cshtml" />
+    <Content Include="Views\Consumedregularly\Update_TK.cshtml" />
+    <Content Include="Views\Link\ThongKe_DK_BPK.cshtml" />
+    <Content Include="Views\Demarcation\Delete_TB.cshtml" />
+    <Content Include="Views\Consumption\Delete_TB.cshtml" />
+    <Content Include="Views\Detail_ShowConsum\Create.cshtml" />
+    <Content Include="Views\Consumedregularly\Delete_TB.cshtml" />
+    <Content Include="Views\WarehousePeriodic\Upload_T.cshtml" />
+    <Content Include="Views\Protectionmargin\Approve_.cshtml" />
+    <Content Include="Views\ShowPeriod\Up.cshtml" />
+    <Content Include="Views\Consumption\History.cshtml" />
+    <Content Include="Views\Demarcation\Up_Timeout.cshtml" />
+    <Content Include="Views\Consumption\Up_Timeout.cshtml" />
+    <Content Include="Views\Filenewstaff\Create_New.cshtml" />
+    <Content Include="Views\Filenewstaff\Show_New_DK.cshtml" />
+    <Content Include="Views\Recall\Index_TH_SVTT.cshtml" />
+    <Content Include="Views\Demarcation\Up_Timeout_T.cshtml" />
+    <Content Include="Views\ShowPeriod\AddSize.cshtml" />
+    <Content Include="Views\Recall\ImportExcel.cshtml" />
+    <Content Include="Views\Recall\ImportExcel_SVTT.cshtml" />
+    <Content Include="Views\Recall\Update.cshtml" />
+    <Content Include="Views\Recall\UpdateSVTT.cshtml" />
+    <Content Include="Views\ShowPeriod\ImportExcelUpdate.cshtml" />
+    <Content Include="Views\Demarcation\ExportExcel.cshtml" />
+    <Content Include="Views\Consumption\ExportExcel.cshtml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="FileApprove\" />
+    <Folder Include="Views\Employee\" />
+    <Folder Include="Views\Periodicreplenishment\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="fonts\glyphicons-halflings-regular.woff2" />
+    <Content Include="fonts\glyphicons-halflings-regular.woff" />
+    <Content Include="fonts\glyphicons-halflings-regular.ttf" />
+    <Content Include="fonts\glyphicons-halflings-regular.eot" />
+    <Content Include="Content\bootstrap.min.css.map" />
+    <Content Include="Content\bootstrap.css.map" />
+    <Content Include="Content\bootstrap-theme.min.css.map" />
+    <Content Include="Content\bootstrap-theme.css.map" />
+    <None Include="packages.config" />
+    <Content Include="Scripts\jquery-3.4.1.slim.min.map" />
+    <Content Include="Scripts\jquery-3.4.1.min.map" />
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <Target Name="MvcBuildViews" AfterTargets="AfterBuild" Condition="'$(MvcBuildViews)'=='true'">
+    <AspNetCompiler VirtualPath="temp" PhysicalPath="$(WebProjectOutputDir)" />
+  </Target>
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>True</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>59344</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>https://localhost:44352/</IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <CustomServerUrl>
+          </CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props'))" />
+  </Target>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it.
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target> -->
+</Project>

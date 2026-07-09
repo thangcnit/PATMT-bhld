@@ -1,0 +1,89 @@
+﻿
+@model QLNT.Models.Protection.FilenewstaffValidation
+
+@using (Html.BeginForm("EditApprove", "Filenewstaff", FormMethod.Post, new { enctype = "multipart/form-data" }))
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(model => model.IDUpload)
+    @Html.HiddenFor(model => model.Begind)
+    @Html.HiddenFor(model => model.Endd)
+    @Html.HiddenFor(model => model.PhongBanID)
+    @Html.HiddenFor(model => model.NgayTK)
+    @Html.HiddenFor(model => model.FilePath)
+    @Html.HiddenFor(model => model.TenFile)
+    @Html.HiddenFor(model => model.FilePath)
+    @Html.HiddenFor(model => model.GhiChu)
+    <div class="modal-dialog" id="form">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 id="ModalTitle"></h5>
+                <a href="#" class="close" data-dismiss="modal">&times;</a>
+            </div>
+            <div class="modal-body">
+                <div class="form-row">
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            <label class="small mb-1">Trưởng phó BP/NM</label>
+                            @Html.DropDownList("TKTPBP", null, new { id = "IDLBHLD", @class = "form-control", })
+                            @Html.ValidationMessageFor(model => model.TKTPBP, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            <label class="small mb-1">Nhân viên an toàn</label>
+                            @Html.DropDownList("TKNVAT", null, new { id = "IDLBHLD", @class = "form-control", })
+                            @Html.ValidationMessageFor(model => model.TKNVAT, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            <label class="small mb-1">Trưởng phó P.ATMT</label>
+                            @Html.DropDownList("TKTPAT", null, new { id = "IDLBHLD", @class = "form-control", })
+                            @Html.ValidationMessageFor(model => model.TKTPAT, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+                </div>
+                &nbsp;
+                <div class="btn-margin-top text-center">
+                    <input type="submit" value="Xác nhận" class="btn btn-success button_submit" />
+                    <input type="reset" value="Hủy" class="btn btn-danger button_cancel" data-dismiss="modal" />
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+}
+<script type="text/javascript">
+    $("#PhongBanID").chosen({
+        width: "100%"
+    });
+    $("#TenFile").chosen({
+        width: "100%"
+    });
+</script>
+<style>
+    .button_submit {
+        float: right;
+        margin-bottom: 15px;
+    }
+
+    .button_cancel {
+        float: right;
+        margin-right: 15px
+    }
+
+    .margin-checkbox {
+        margin-right: 30px;
+    }
+</style>
+
+
+
+
+

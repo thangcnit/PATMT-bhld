@@ -1,0 +1,106 @@
+﻿
+@model QLNT.Models.Protection.FilenewstaffValidation
+
+@using (Html.BeginForm("Edit", "Filenewstaff", FormMethod.Post, new { enctype = "multipart/form-data" }))
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(model => model.IDUpload)
+    @Html.HiddenFor(model => model.Begind)
+    @Html.HiddenFor(model => model.Endd)
+    @Html.HiddenFor(model => model.TPBP)
+    @Html.HiddenFor(model => model.NVAT)
+    @Html.HiddenFor(model => model.TPAT)
+    <div class="modal-dialog" id="form">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 id="ModalTitle"></h5>
+                <a href="#" class="close" data-dismiss="modal">&times;</a>
+            </div>
+            <div class="modal-body">
+                <div class="form-row">
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            <label class="small mb-1">Phòng Ban</label>
+                            @Html.DropDownListFor(model => model.PhongBanID, ViewBag.PBList as SelectList, "--Bộ phận / Nhà máy--", new { @id = "PhongBanID", @class = "form-control" })
+                            @Html.ValidationMessageFor(model => model.PhongBanID, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            <label class="small mb-1">Ngày lên danh sách</label>
+                            @Html.EditorFor(model => model.NgayTK, new { @value = DateTime.Today, htmlAttributes = new { @class = "form-control", @type = "date", placeholder = "Ngày Xuất", @id = "NgayXuat", @Value = ViewBag.NTK } })
+                            @Html.ValidationMessageFor(model => model.NgayTK, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            <label class="small mb-1">Tên File</label>
+                            @Html.DropDownListFor(model => model.TenFile, ViewBag.TBList as SelectList, "--Tên loại bảo hộ lao động--", new { @id = "TenFile", @class = "form-control" })
+                            @Html.ValidationMessageFor(model => model.TenFile, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="col-md-12">
+                        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+                        <fieldset id="SubmitForm">
+                            <div class="form-group">
+                                @Html.EditorFor(model => model.FilePath, new { htmlAttributes = new { @class = "form-control", placeholder = "", @id = "FilePath", @readonly = "true" } })
+                                &nbsp;
+                                <input style="height: 41px;" type="file" id="ApproveFile" name="ApproveFile" class="form-control" onchange="checkfile(this);" />
+                            </div>
+                        </fieldset>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            <label class="small mb-1">Ghi chú</label>
+                            @Html.EditorFor(model => model.GhiChu, new { htmlAttributes = new { @class = "form-control", placeholder = "Ghi Chú", @id = "Ghichu" } })
+                            @Html.ValidationMessageFor(model => model.GhiChu, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+                </div>
+                &nbsp;
+                <div class="btn-margin-top text-center">
+                    <input type="submit" value="Xác nhận" class="btn btn-success button_submit" />
+                    <input type="reset" value="Hủy" class="btn btn-danger button_cancel" data-dismiss="modal" />
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+}
+<script type="text/javascript">
+    $("#PhongBanID").chosen({
+        width: "100%"
+    });
+    $("#TenFile").chosen({
+        width: "100%"
+    });
+</script>
+<style>
+    .button_submit {
+        float: right;
+        margin-bottom: 15px;
+    }
+
+    .button_cancel {
+        float: right;
+        margin-right: 15px
+    }
+
+    .margin-checkbox {
+        margin-right: 30px;
+    }
+</style>
+
+
+
+

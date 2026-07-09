@@ -1,0 +1,86 @@
+﻿@model QLNT.Models.ProtectionmargindetailValidation
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+    <div class="modal-dialog" id="form">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 id="ModalTitle"></h5>
+                <a href="#" class="close" data-dismiss="modal">&times;</a>
+            </div>
+            <div class="modal-body">
+                @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+                <div class="form-row">
+                    <div class="col-md-12">
+                        <label class="small mb-1"> Tên Trang Bị Bảo Hộ Lao Động </label>
+                        @Html.DropDownListFor(model => model.BHLDID, ViewBag.BHLDList as SelectList, "--Loại Bảo Hộ Lao Động--", new { @id = "BHLDID", @class = "form-control" })
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="col-md-6">
+                        <label class="small mb-1"> Số lượng </label>
+                        @Html.EditorFor(model => model.SoLuong, new { htmlAttributes = new { @class = "form-control", placeholder = " Số lượng ", @id = "SoLuong" } })
+                        @Html.ValidationMessageFor(model => model.SoLuong, "", new { @class = "text-danger" })
+                    </div>
+                    <div class="col-md-6">
+                        <label class="small mb-1"> Đơn vị tính </label>
+                        @Html.EditorFor(model => model.DVT, new { htmlAttributes = new { @class = "form-control", placeholder = "Đơn vị tính", @id = "DVT" } })
+                        @Html.ValidationMessageFor(model => model.DVT, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="col-md-12">
+                        <label class="small mb-1"> Thời hạn </label>
+                        @Html.EditorFor(model => model.ThoiHan, new { htmlAttributes = new { @class = "form-control", placeholder = " Thời Hạn ", @id = "ThoiHan" } })
+                        @Html.ValidationMessageFor(model => model.ThoiHan, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="col-md-12">
+                        <label class="small mb-1"> Ghi Chú </label>
+                        @Html.EditorFor(model => model.GhiChu, new { htmlAttributes = new { @class = "form-control", placeholder = " Ghi Chú ", @id = "GhiChu" } })
+                        @Html.ValidationMessageFor(model => model.GhiChu, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+                &nbsp;
+                <div class="col-md-12" style="margin-left: 170px;">
+                    <input @*id="button"*@ type="submit" value="Thêm mới" class="btn btn-primary" />
+                </div>
+            </div>
+        </div>
+    </div>
+}
+<script src="~/Content/assets/Chonse/chosen.jquery.js"></script>
+<link href="~/Content/assets/Chonse/chosen.css" rel="stylesheet" />
+<style>
+    .button_submit {
+        float: right;
+        margin-bottom: 15px;
+    }
+
+    .button_cancel {
+        float: right;
+        margin-right: 15px
+    }
+
+    .margin-checkbox {
+        margin-right: 30px;
+    }
+</style>
+<script>
+    var a = $('#NgayNV').val()
+    var b = $('#ThoiHan').val()
+    const d1 = new Date(a)
+    let d2 = moment(startdate, "MM-YYYY").add(b, 'months').format('MM-YYYY');
+    $("#BHLDID").chosen({
+        width: "100%"
+    }); 
+</script>
+
+
+
+
+
+
+
+

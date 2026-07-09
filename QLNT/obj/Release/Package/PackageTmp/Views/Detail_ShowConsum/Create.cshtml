@@ -1,0 +1,118 @@
+﻿@model QLNT.Models.ConsumptionperiodDetaiValidation
+<script src="~/Content/assets/Chonse/chosen.jquery.js"></script>
+<link href="~/Content/assets/Chonse/chosen.css" rel="stylesheet" />
+<style>
+    ul#selectedValue {
+        list-style: none;
+        position: absolute;
+        padding: 0;
+        margin: 0;
+        list-style-type: none;
+        background-color: #f2f2f2;
+        z-index: 10;
+    }
+
+        ul#selectedValue li.ui-menu-item {
+            padding: 2px 5px;
+        }
+
+            ul#selectedValue li.ui-menu-item:hover {
+                background-color: #ccc
+            }
+</style>
+@using (Html.BeginForm("Create", "Detail_ShowConsum", FormMethod.Post, new { enctype = "multipart/form-data" }))
+{
+    @Html.AntiForgeryToken()
+    <div class="modal-dialog" id="form">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 id="ModalTitle"></h5>
+                <a href="#" class="close" data-dismiss="modal">&times;</a>
+            </div>
+            <div class="modal-body">
+                <div class="form-row">
+                    <div class="col-md-12">
+                        <label class="small mb-1">Tên trang bị bảo hộ lao động</label>
+
+                        @Html.DropDownListFor(model => model.BHLDID, ViewBag.TBList as SelectList, "--Tên trang bị bao hộ lao động--", new { @id = "IDTBDK", @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.BHLDID, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="col-md-6">
+                        <label class="small mb-1"> Số lượng </label>
+                        @Html.EditorFor(model => model.SoLuong, new { htmlAttributes = new { @class = "form-control", placeholder = " Số lượng ", @id = "SoLuong" } })
+                        @Html.ValidationMessageFor(model => model.SoLuong, "", new { @class = "text-danger" })
+                    </div>
+                    <div class="col-md-6">
+                        <label class="small mb-1"> Size </label>
+                        @Html.EditorFor(model => model.ThoiHan, new { htmlAttributes = new { @class = "form-control", placeholder = "Thời hạn", @id = "SoLuong" } })
+                        @Html.ValidationMessageFor(model => model.ThoiHan, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="small mb-1">Thời hạn nhân trước</label>
+                            @Html.EditorFor(model => model.ThoiHanNT, new { @value = DateTime.Today, htmlAttributes = new { @class = "form-control", @type = "date", placeholder = "ThoiHanNT", @id = "NgayNV" } })
+                            @Html.ValidationMessageFor(model => model.ThoiHanNT, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="small mb-1">Thời hạn nhân tiếp theo</label>
+                            @Html.EditorFor(model => model.ThoiHanNTT, new { @value = DateTime.Today, htmlAttributes = new { @class = "form-control", @type = "date", placeholder = "ThoiHanNTT", @id = "ThoiHanNTT" } })
+                            @Html.ValidationMessageFor(model => model.ThoiHanNTT, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="col-md-12">
+                        <label class="small mb-1"> Ghi Chú </label>
+                        @Html.EditorFor(model => model.GhiChu, new { htmlAttributes = new { @class = "form-control", placeholder = " Ghi Chú ", @id = "GhiChu" } })
+                        @Html.ValidationMessageFor(model => model.GhiChu, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+                &nbsp;
+                <div class="col-md-12" style="margin-left: 170px;">
+                    <input type="submit" value="Thêm mới" class="btn btn-primary" id="btninsert" />
+                </div>
+            </div>
+        </div>
+    </div>
+}
+<style>
+    .button_submit {
+        float: right;
+        margin-bottom: 15px;
+    }
+
+    .button_cancel {
+        float: right;
+        margin-right: 15px
+    }
+
+    .margin-checkbox {
+        margin-right: 30px;
+    }
+</style>
+<script type="text/javascript">
+    $("#IDTBDK").chosen({
+        width: "100%"
+    });
+    $("#VTLVID").chosen({
+        width: "100%"
+    });
+    $("#ToID").chosen({
+        width: "100%"
+    });
+</script>
+
+
+
+
+
+
+
+
+

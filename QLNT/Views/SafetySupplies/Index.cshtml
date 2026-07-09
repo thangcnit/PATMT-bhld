@@ -1,0 +1,182 @@
+﻿
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<link href="~/Content/assets/css/PagedList.css" rel="stylesheet" />
+
+@using QLNT.Models.Protection;
+@model PagedList.IPagedList<PeriodicequipmentValidation>
+@using PagedList.Mvc
+@using QLNT.Models;
+<link href="~/Content/assets/css/PagedList.css" rel="stylesheet" />
+<script src="~/Content/assets/Chonse/chosen.jquery.js"></script>
+<link href="~/Content/assets/Chonse/chosen.css" rel="stylesheet" />
+
+@if (TempData["msgSuccess"] != null)
+{
+    @Html.Raw(TempData["msgSuccess"])
+}
+@if (TempData["msgError"] != null)
+{
+    @Html.Raw(TempData["msgError"])
+}
+
+@{ 
+    QLNhaThauEntities db_context = new QLNhaThauEntities();
+    var nd = db_context.NguoiDungs.Where(x => x.IDNguoiDung == MyAuthentication.IDNguoidung).SingleOrDefault();
+    var pbt = db_context.PhongBans.Where(x => x.IDPhongBan == nd.NhanVien.IDPhongBan).SingleOrDefault();
+}
+
+<div class="app-main__outer">
+    <div class="app-main__inner">
+
+        <div class="app-page-title">
+            <div class="page-title-wrapper">
+                <div class="page-title-heading">
+                    <div class="page-title-icon">
+                        <i class="pe-7s-expand1 icon-gradient bg-grow-early">
+                        </i>
+                    </div>
+                    <div>
+                        Công cụ dụng cụ - Vật tư an toàn
+                        <div class="page-title-subheading">
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="tab-content">
+            <div class="row">
+                <div class="card col-lg-12">
+                    <div class="card-header">
+                        <span style="width:65%; padding-bottom: 10px;">
+                            <div class="row" style="margin-top:10px;">
+                                <div class="col-md-5">
+                                    @Html.DropDownList("TBList", null, "Trang bị", new { id = "IDTB", @class = "form-control", })
+                                </div>
+                                <div class="col-md-1">
+                                    <button type="button" style="width: 100px;" id="btsearch" class="btn btn-primary pull-left"><i class="fa fa-search">&nbsp;</i>&nbsp;Tìm kiếm </button>
+                                </div>
+                            </div>
+                        </span>
+                        <span class="m-l-auto">
+                            @if (nd.IDQuyen == 1 || nd.IDQuyen == 8)
+                            {
+                                <button type="button" id="btn-add" class="btn btn-primary m-l-auto"><i class="fa fa-plus">&nbsp;</i>&nbsp;Thêm mới </button>
+                                <span class="modal fade" id="myModal" role="dialog" data-url='@Url.Action("Create","Periodicequipment",new{ id =  @Url.RequestContext.RouteData.Values["id"]})'></span>
+                            }
+
+                        </span>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-hover" id="table" width="100%" cellpadding="0">
+                                <thead class="thead-light">
+                                    <tr>
+                                        <th width="30px">STT</th>
+                                        <th class="text-center">Tên trang bị</th>
+                                        <th class="text-center" width="150px">Đơn vị tính</th>
+                                        <th class="text-center" width="150px">Loại trang bị</th>
+                                        @if (nd.IDQuyen == 1 || nd.IDQuyen == 8)
+                                        {
+                                            <th class="text-center" width="150px">Giá tiền</th>
+                                            <th class="text-center" width="150px">Thao tác</th>
+                                        }
+
+
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @{
+                                        int pageno = (int)Model.PageNumber;
+                                        int itemperpage = (int)Model.PageSize;
+                                        int RowNo = ((pageno - 1) * itemperpage) + 1;
+                                    }
+                                    @foreach (var item in Model)
+                                    {
+                                    <tr>
+                                        <td class="text-center"> @RowNo@{RowNo++;}</td>
+                                        <td>@item.TenTrangBi </td>
+                                        <td>@item.DonViTinh </td>
+                                        @if (@item.TBID == 1)
+                                        {
+                                            <td>Trang bị định kỳ</td>
+                                        }
+                                        else
+                                        {
+                                            <td>Trang bị tiêu hao</td>
+                                        }
+                                        @if (nd.IDQuyen == 1 || nd.IDQuyen == 8)
+                                        {
+                                            <td>@item.GiaTien.ToString("#,##0 VNĐ") </td>
+                                            <td class="text-center">
+                                                <a id="btn-edit_@item.IDTBDK" title="Sửa"><i class="fa fa-edit"></i></a>
+                                                <div class="modal fade" id="myModale_@item.IDTBDK" role="dialog" data-url='@Url.Action("Edit","Periodicequipment", new { id = item.IDTBDK })'></div>
+                                                <script type="text/javascript">
+                                                $("#btn-edit_@item.IDTBDK").click(function () {
+                                                    var url = $('#myModale_@item.IDTBDK').data('url');
+                                                    $.get(url, function (data) {
+                                                        $("#myModal").html(data);
+                                                        $("#ModalTitle").html("Cập nhật thông tin");
+                                                        $("#myModal").modal('show');
+                                                    });
+                                                });
+                                                </script>
+                                                <a class="fa fa-trash icon_action" , title="Xóa" href="@Url.Action("Delete", "Periodicequipment", new { id = item.IDTBDK })" onclick="return confirm('Bạn muốn xóa @item.TenTrangBi')"><i></i></a>
+                                            </td>
+                                        }
+
+                                    </tr>
+                                    }
+                                </tbody>
+                            </table>
+                            <div class="pager">
+                                @Html.PagedListPager(Model, page => Url.Action("Index", "Periodicequipment", new { page, IDPhongBan = Request.QueryString["IDPhongBan"] }))
+                                <span class="pageoff">Trang @(Model.PageCount < Model.PageNumber ? 0 : Model.PageNumber) / @Model.PageCount</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div id="layoutAuthentication_footer">
+        <footer class="py-4 bg-light mt-auto">
+            <div class="container-fluid">
+                <div class="d-flex align-items-center justify-content-between small">
+                    <div class="text-muted">Copyright &copy; Ban Công nghệ thông tin @DateTime.Now.Year</div>
+                    <div>
+                        <a href="https://www.hoaphat.com.vn/">Công ty CP Thép Hòa Phát Dung Quất</a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+</div>
+
+<script type="text/javascript">
+    $('#btn-add').click(function () {
+        var url = $('#myModal').data('url');
+        $.get(url, function (data) {
+            $("#myModal").html(data);
+            $("#ModalTitle").html("Thêm trang bị bảo hộ lao động");
+            $("#myModal").modal('show');
+        });
+    });
+            //search by time
+        $("#btsearch").on('click', function () {
+
+            var IDTB = $('#IDTB').val();
+            window.location.href = '@Url.Action("Index", "SafetySupplies")?IDTB=' + IDTB;
+
+        });
+    $("#IDTB").chosen({
+        width: "100%"
+    });
+</script>
+
